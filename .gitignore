@@ -1,1 +1,4 @@
 .vercel
+linkedin-studio/.env
+linkedin-studio/secrets/
+linkedin-studio/out/

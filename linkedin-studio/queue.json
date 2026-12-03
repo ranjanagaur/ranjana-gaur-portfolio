@@ -1,0 +1,132 @@
+{
+  "posts": [
+    {
+      "id": "writing-agent-keeps-the-pen",
+      "status": "draft",
+      "kicker": "Innovation",
+      "headline": "A writing agent that leaves the pen with the student",
+      "pull": "The teacher sets the boundary. The model follows it.",
+      "points": [
+        "Built from the teacher's own unit, task sheet, and UDL notes",
+        "Replies with a phrase, a question, or one sentence",
+        "Grading and family conversations stay with people"
+      ],
+      "footer": "Microsoft Education  ·  December 2026",
+      "alt": "Card titled A writing agent that leaves the pen with the student. Three notes: it is built from the teacher's own materials, it replies with a phrase or one sentence, and grading stays with people.",
+      "source": "https://www.microsoft.com/en-us/education/blog/2026/12/expanding-the-impact-of-ai-in-k12-education/",
+      "caption": "A writing agent that leaves the pen with the student.\n\nJade Warren, an inclusion teacher at The Cathedral College in Queensland, built an agent from her own unit resources, task sheet, and Universal Design for Learning notes.\n\nThe agent coaches. It replies with a short phrase, a question, or at most one sentence, and the student checks the idea and continues. Warren reports less aide time during drafting, and time to see almost every student in the lesson. Her line: \"It's given me more time to observe my class and to make sure they're on the right track.\"\n\nThe part I would copy into a school build:\n- The teacher sets the purpose, the instructions, and the materials.\n- The teacher also sets what the agent will not do.\n- Grading, special-education decisions, and family conversations stay with people.\n\nCEnet, the platform behind these agents, adds access controls and a review of flagged chats. The pedagogy comes from the teacher. The model follows that boundary.\n\nSource: Microsoft Education, December 2026\nhttps://www.microsoft.com/en-us/education/blog/2026/12/expanding-the-impact-of-ai-in-k12-education/\n\n#AIinEducation #Teaching #ClassroomAI"
+    },
+    {
+      "id": "where-the-model-loses",
+      "status": "draft",
+      "kicker": "Classroom note",
+      "headline": "Show where the model loses",
+      "pull": "The miss is the part worth teaching.",
+      "points": [
+        "Name where the data came from",
+        "Name what the model is allowed to decide",
+        "Name the miss, and the person who still checks it"
+      ],
+      "footer": "A note from the Class XII lab",
+      "alt": "Card titled Show where the model loses. Three notes: name the data source, name what the model may decide, and name the miss a person still checks.",
+      "source": "",
+      "caption": "A Class XII practical should show where the model loses.\n\nA score of 91 percent still misses about one case in ten. In a school project that case might be a student, a reading, or a sensor spike. The miss is the part worth teaching.\n\nBefore the screenshot, I ask for four lines:\n- Where the data came from\n- What the model is allowed to decide\n- The cases it gets wrong\n- The check a person still does\n\nThe Class XII studios in Gurugram, including AirScope, keep those lines visible. A chart that names its errors is a tool a student can defend in a viva.\n\n#ArtificialIntelligence #CBSE #Teaching"
+    },
+    {
+      "id": "fifteen-minute-screen",
+      "status": "draft",
+      "kicker": "Innovation",
+      "headline": "Fifteen minutes can change the queue. A person still decides.",
+      "pull": "A faster flag still needs a person to read it.",
+      "points": [
+        "Teacher-assisted speech tasks inside a story",
+        "About 15 minutes, against a tool that can take two hours",
+        "A flag sorts the queue. It is not a diagnosis."
+      ],
+      "footer": "The Manila Times  ·  1 December 2026",
+      "alt": "Card about a 15-minute teacher-assisted screening for Grade 2 learners. The flag sorts a queue and a specialist still makes the diagnosis.",
+      "source": "https://www.manilatimes.net/2026/12/01/tmt-newswire/deped-develops-ai-app-to-catch-early-learning-needs-in-just-15-minutes/2481003",
+      "caption": "Fifteen minutes can change who gets seen. A person still makes the decision.\n\nOn 1 December 2026 the Philippines Department of Education described Project SABAY, a teacher-assisted screening for Grade 2 learners. Children do short speech tasks inside a story: picture naming, word dictation, nonsense words, and spontaneous speech. The aim is to flag possible learning and communication difficulties in about 15 minutes. The older Multi-Factored Assessment Tool can take up to two hours per child.\n\nThe department describes specialist waiting lists that can stretch to a year, which is why a faster flag matters. It helps when a person still reads the result, and when the speech tasks have been tried in the languages children actually use. Data collection has been extended across the Visayas, Mindanao, and Luzon for that reason.\n\nA screening model sorts the queue. The diagnosis stays with a specialist.\n\nSource: The Manila Times, 1 December 2026\nhttps://www.manilatimes.net/2026/12/01/tmt-newswire/deped-develops-ai-app-to-catch-early-learning-needs-in-just-15-minutes/2481003\n\n#AIinEducation #Inclusion #EdTech"
+    },
+    {
+      "id": "the-model-finishes-a-sentence",
+      "status": "draft",
+      "kicker": "Know this",
+      "headline": "The model finishes a sentence. It does not open the library.",
+      "pull": "A likely sentence is not a source.",
+      "points": [
+        "A search or a printed source supplies the fact",
+        "The model may explain that source",
+        "If the link vanishes on refresh, there was no source"
+      ],
+      "footer": "A note on citations",
+      "alt": "Card explaining that a language model finishes a sentence and does not look up a library unless a source is attached.",
+      "source": "",
+      "caption": "A language model finishes a sentence. It does not open the library unless you attach one.\n\nThat is why a citation can look perfect and name a paper that was never published. The shape of a reference is common in the training text. The book itself may not be there.\n\nIn a Class XII project that depends on facts, I split the work:\n- A search, a dataset, or a printed source supplies the fact\n- The model may explain that source, in the student's words\n- The source stays on the page, with a title a person can find\n\nWhen the link disappears after a refresh, there was no source. There was a likely sentence.\n\n#AILiteracy #Teaching #ClassXII"
+    },
+    {
+      "id": "a-tutor-the-teacher-can-read",
+      "status": "draft",
+      "kicker": "Innovation",
+      "headline": "A tutor the teacher can read",
+      "pull": "Stop before the finished answer.",
+      "points": [
+        "Guiding questions, and the summary held back",
+        "Teachers can read the prompts",
+        "The learning gain is still being studied"
+      ],
+      "footer": "EducAIte announcement  ·  1 December 2026",
+      "alt": "Card titled A tutor the teacher can read. The tool asks questions, teachers can see prompts, and the learning gain is still being studied.",
+      "source": "https://www.prnewswire.com/news-releases/educaite-a-safe-ai-tool-for-k-12-students-built-by-teachers-302951973.html",
+      "caption": "A school rule has to start from what students already do.\n\nEducAIte's 1 December 2026 announcement cites The Jed Foundation: students already use general-purpose AI for homework, for advice, and sometimes when they feel sad, stressed, or alone.\n\nEducAIte is a K-12 tool from a team led by a former middle-school maths teacher, launching in 11 schools. It asks guiding questions, holds back the summary, and asks the student to show what they understood. Teachers can read the prompts, and they are alerted when a conversation raises a concern.\n\nThe University of Chicago is studying whether this changes learning. Until that result is public, the honest claim is about the design: a tutor a teacher can see, which stops before the finished answer.\n\nThree questions I would put on any school trial:\n- Can the teacher read the prompts?\n- Does the tool stop short of the final answer?\n- Who is told when a student sounds in distress?\n\nSource: EducAIte announcement, 1 December 2026\nhttps://www.prnewswire.com/news-releases/educaite-a-safe-ai-tool-for-k-12-students-built-by-teachers-302951973.html\n\n#AIinEducation #SchoolLeadership #AILiteracy"
+    },
+    {
+      "id": "three-boxes",
+      "status": "draft",
+      "kicker": "Know this",
+      "headline": "An agent is three boxes, with a model in the middle",
+      "pull": "Empty boxes are a chat window with a new name.",
+      "points": [
+        "What it may read: the unit, the dataset, the log",
+        "What it may answer: a hint, not the finished paragraph",
+        "What it must refuse: the grade, the parent note, a diagnosis"
+      ],
+      "footer": "A working definition for class",
+      "alt": "Card defining an agent as three boxes: what it may read, what it may answer, and what it must refuse.",
+      "source": "",
+      "caption": "An agent is three boxes, with a model in the middle.\n\n- What it may read. The unit sheet, the dataset, the sensor log. The open web is a separate decision.\n- What it may answer. A question, a hint, a check. The paragraph the student was asked to write stays with the student.\n- What it must refuse. The grade, the message to a parent, a medical or counselling judgement.\n\nEmpty boxes are a chat window with a new name.\n\nThe writing agents schools described this month were specified in that order. The teacher wrote the purpose, the instructions, and the boundary. The software followed the boundary.\n\n#AIinEducation #EdTech #ArtificialIntelligence"
+    },
+    {
+      "id": "demonstration-data",
+      "status": "draft",
+      "kicker": "Build note",
+      "headline": "A live demo can protect a real person",
+      "pull": "Demonstration data. A real system. Not a customer's file.",
+      "points": [
+        "Same record in the portal and on the employee desk",
+        "Public site uses demonstration data",
+        "A face or a marksheet needs a reason and a delete path"
+      ],
+      "footer": "Enterprise Connect  ·  demonstration data",
+      "alt": "Card about Enterprise Connect. The public site uses demonstration data so a class can study a client lifecycle without a real customer's file.",
+      "source": "https://ranjana-gaur.vercel.app/",
+      "caption": "A live demo can be a real system and still protect a real person.\n\nEnterprise Connect is the customer portal and employee desk I shipped so a class could follow one record from registration onward. Both desks read the same record. The public site runs on demonstration data. It is a working product shape. It is not a bank, and it does not hold a customer's file.\n\nThe same boundary belongs in student work. A face, a marksheet, or a clinic note needs a reason, a limit, and a place to delete it. Invented records take longer to prepare. They are easier to show, to submit, and to defend.\n\nBuild the lifecycle. Leave the person's life out of the repository.\n\nhttps://ranjana-gaur.vercel.app/\n\n#SoftwareEngineering #StudentProjects #Privacy"
+    },
+    {
+      "id": "a-sensor-has-a-bias",
+      "status": "draft",
+      "kicker": "Know this",
+      "headline": "Write the bias down before the forecast",
+      "pull": "Name the bias, then let the model forecast.",
+      "points": [
+        "Which sensor, how often, which room",
+        "Humidity and placement can move the number",
+        "Then the model is allowed to be wrong in public"
+      ],
+      "footer": "Class XII studios  ·  including AirScope",
+      "alt": "Card titled Write the bias down before the forecast. A sensor reading needs the device, the interval, the room, and the known bias before any model.",
+      "source": "",
+      "caption": "A sensor number is a measurement with a bias. It becomes an insight after someone writes the bias down.\n\nLow-cost air projects often stumble in the same place. The graph looks complete, and the logbook never says what the sensor cannot see. A particulate sensor drifts. Humidity can move an optical reading. A value by the window is a different fact from a value in the corridor.\n\nBefore any forecast, the project note needs four items:\n- Which sensor\n- How often it records\n- Which room\n- The bias you already know\n\nThen the model is allowed to be wrong in public. That viva is stronger than a perfect chart, because the student can explain the miss.\n\nThis is the standard inside the Class XII studios, including AirScope.\n\n#DataScience #ClassXII #AIinEducation"
+    }
+  ]
+}
