@@ -1,0 +1,902 @@
+{
+  "airscope": [
+    {
+      "file": "images/studios/airscope/01-overview.jpg",
+      "label": "Overview"
+    },
+    {
+      "file": "images/studios/airscope/02-live-aqi.jpg",
+      "label": "Live AQI"
+    },
+    {
+      "file": "images/studios/airscope/03-air-quality-map.jpg",
+      "label": "Air Quality Map"
+    },
+    {
+      "file": "images/studios/airscope/04-monitoring-stations.jpg",
+      "label": "Monitoring Stations"
+    },
+    {
+      "file": "images/studios/airscope/05-pollutant-analysis.jpg",
+      "label": "Pollutant Analysis"
+    },
+    {
+      "file": "images/studios/airscope/06-historical-trends.jpg",
+      "label": "Historical Trends"
+    },
+    {
+      "file": "images/studios/airscope/07-weather-correlation.jpg",
+      "label": "Weather Correlation"
+    },
+    {
+      "file": "images/studios/airscope/08-aqi-forecasting.jpg",
+      "label": "AQI Forecasting"
+    },
+    {
+      "file": "images/studios/airscope/09-hotspot-analysis.jpg",
+      "label": "Hotspot Analysis"
+    },
+    {
+      "file": "images/studios/airscope/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/airscope/11-data-and-model-performance.jpg",
+      "label": "Data and Model Performance"
+    },
+    {
+      "file": "images/studios/airscope/12-settings.jpg",
+      "label": "Settings"
+    }
+  ],
+  "trafficpulse": [
+    {
+      "file": "images/studios/trafficpulse/01-traffic-overview.jpg",
+      "label": "Traffic Overview"
+    },
+    {
+      "file": "images/studios/trafficpulse/02-live-traffic-data.jpg",
+      "label": "Live Traffic Data"
+    },
+    {
+      "file": "images/studios/trafficpulse/03-traffic-map.jpg",
+      "label": "Traffic Map"
+    },
+    {
+      "file": "images/studios/trafficpulse/04-road-network.jpg",
+      "label": "Road Network"
+    },
+    {
+      "file": "images/studios/trafficpulse/05-vehicle-classification.jpg",
+      "label": "Vehicle Classification"
+    },
+    {
+      "file": "images/studios/trafficpulse/06-peak-hour-analytics.jpg",
+      "label": "Peak Hour Analytics"
+    },
+    {
+      "file": "images/studios/trafficpulse/07-congestion-analysis.jpg",
+      "label": "Congestion Analysis"
+    },
+    {
+      "file": "images/studios/trafficpulse/08-traffic-forecasting.jpg",
+      "label": "Traffic Forecasting"
+    },
+    {
+      "file": "images/studios/trafficpulse/09-area-comparison.jpg",
+      "label": "Area Comparison"
+    },
+    {
+      "file": "images/studios/trafficpulse/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/trafficpulse/11-model-performance.jpg",
+      "label": "Model Performance"
+    },
+    {
+      "file": "images/studios/trafficpulse/12-settings.jpg",
+      "label": "Settings"
+    }
+  ],
+  "transitwise": [
+    {
+      "file": "images/studios/transitwise/01-mobility-dashboard.jpg",
+      "label": "Mobility Dashboard"
+    },
+    {
+      "file": "images/studios/transitwise/02-route-explorer.jpg",
+      "label": "Route Explorer"
+    },
+    {
+      "file": "images/studios/transitwise/03-bus-stop-finder.jpg",
+      "label": "Bus Stop Finder"
+    },
+    {
+      "file": "images/studios/transitwise/04-transport-map.jpg",
+      "label": "Transport Map"
+    },
+    {
+      "file": "images/studios/transitwise/05-accessibility-analysis.jpg",
+      "label": "Accessibility Analysis"
+    },
+    {
+      "file": "images/studios/transitwise/06-route-coverage.jpg",
+      "label": "Route Coverage"
+    },
+    {
+      "file": "images/studios/transitwise/07-demand-analysis.jpg",
+      "label": "Demand Analysis"
+    },
+    {
+      "file": "images/studios/transitwise/08-public-transport-insights.jpg",
+      "label": "Public Transport Insights"
+    },
+    {
+      "file": "images/studios/transitwise/09-recommendations.jpg",
+      "label": "Recommendations"
+    },
+    {
+      "file": "images/studios/transitwise/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/transitwise/11-data-sources.jpg",
+      "label": "Data Sources"
+    },
+    {
+      "file": "images/studios/transitwise/12-settings.jpg",
+      "label": "Settings"
+    }
+  ],
+  "roadcare": [
+    {
+      "file": "images/studios/roadcare/01-infrastructure-dashboard.jpg",
+      "label": "Infrastructure Dashboard"
+    },
+    {
+      "file": "images/studios/roadcare/02-road-inspection.jpg",
+      "label": "Road Inspection"
+    },
+    {
+      "file": "images/studios/roadcare/03-upload-road-image.jpg",
+      "label": "Upload Road Image"
+    },
+    {
+      "file": "images/studios/roadcare/04-ai-damage-detection.jpg",
+      "label": "AI Damage Detection"
+    },
+    {
+      "file": "images/studios/roadcare/05-damage-classification.jpg",
+      "label": "Damage Classification"
+    },
+    {
+      "file": "images/studios/roadcare/06-road-condition-map.jpg",
+      "label": "Road Condition Map"
+    },
+    {
+      "file": "images/studios/roadcare/07-severity-analysis.jpg",
+      "label": "Severity Analysis"
+    },
+    {
+      "file": "images/studios/roadcare/08-repair-priority.jpg",
+      "label": "Repair Priority"
+    },
+    {
+      "file": "images/studios/roadcare/09-inspection-history.jpg",
+      "label": "Inspection History"
+    },
+    {
+      "file": "images/studios/roadcare/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/roadcare/11-model-performance.jpg",
+      "label": "Model Performance"
+    },
+    {
+      "file": "images/studios/roadcare/12-settings.jpg",
+      "label": "Settings"
+    }
+  ],
+  "rainroute": [
+    {
+      "file": "images/studios/rainroute/01-flood-risk-dashboard.jpg",
+      "label": "Flood Risk Dashboard"
+    },
+    {
+      "file": "images/studios/rainroute/02-rainfall-monitor.jpg",
+      "label": "Rainfall Monitor"
+    },
+    {
+      "file": "images/studios/rainroute/03-waterlogging-map.jpg",
+      "label": "Waterlogging Map"
+    },
+    {
+      "file": "images/studios/rainroute/04-drainage-network.jpg",
+      "label": "Drainage Network"
+    },
+    {
+      "file": "images/studios/rainroute/05-rainfall-trends.jpg",
+      "label": "Rainfall Trends"
+    },
+    {
+      "file": "images/studios/rainroute/06-risk-assessment.jpg",
+      "label": "Risk Assessment"
+    },
+    {
+      "file": "images/studios/rainroute/07-area-comparison.jpg",
+      "label": "Area Comparison"
+    },
+    {
+      "file": "images/studios/rainroute/08-weather-alerts.jpg",
+      "label": "Weather Alerts"
+    },
+    {
+      "file": "images/studios/rainroute/09-risk-forecast.jpg",
+      "label": "Risk Forecast"
+    },
+    {
+      "file": "images/studios/rainroute/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/rainroute/11-model-performance.jpg",
+      "label": "Model Performance"
+    },
+    {
+      "file": "images/studios/rainroute/12-settings.jpg",
+      "label": "Settings"
+    }
+  ],
+  "jaltrack": [
+    {
+      "file": "images/studios/jaltrack/01-water-dashboard.jpg",
+      "label": "Water Dashboard"
+    },
+    {
+      "file": "images/studios/jaltrack/02-water-supply-monitor.jpg",
+      "label": "Water Supply Monitor"
+    },
+    {
+      "file": "images/studios/jaltrack/03-supply-interruption-records.jpg",
+      "label": "Supply Interruption Records"
+    },
+    {
+      "file": "images/studios/jaltrack/04-water-network-map.jpg",
+      "label": "Water Network Map"
+    },
+    {
+      "file": "images/studios/jaltrack/05-groundwater-insights.jpg",
+      "label": "Groundwater Insights"
+    },
+    {
+      "file": "images/studios/jaltrack/06-water-quality.jpg",
+      "label": "Water Quality"
+    },
+    {
+      "file": "images/studios/jaltrack/07-consumption-trends.jpg",
+      "label": "Consumption Trends"
+    },
+    {
+      "file": "images/studios/jaltrack/08-anomaly-detection.jpg",
+      "label": "Anomaly Detection"
+    },
+    {
+      "file": "images/studios/jaltrack/09-area-comparison.jpg",
+      "label": "Area Comparison"
+    },
+    {
+      "file": "images/studios/jaltrack/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/jaltrack/11-model-performance.jpg",
+      "label": "Model Performance"
+    },
+    {
+      "file": "images/studios/jaltrack/12-settings.jpg",
+      "label": "Settings"
+    }
+  ],
+  "cleangurugram": [
+    {
+      "file": "images/studios/cleangurugram/01-waste-overview.jpg",
+      "label": "Waste Overview"
+    },
+    {
+      "file": "images/studios/cleangurugram/02-waste-hotspot-map.jpg",
+      "label": "Waste Hotspot Map"
+    },
+    {
+      "file": "images/studios/cleangurugram/03-waste-category-analysis.jpg",
+      "label": "Waste Category Analysis"
+    },
+    {
+      "file": "images/studios/cleangurugram/04-collection-monitoring.jpg",
+      "label": "Collection Monitoring"
+    },
+    {
+      "file": "images/studios/cleangurugram/05-area-comparison.jpg",
+      "label": "Area Comparison"
+    },
+    {
+      "file": "images/studios/cleangurugram/06-waste-trends.jpg",
+      "label": "Waste Trends"
+    },
+    {
+      "file": "images/studios/cleangurugram/07-image-based-reporting.jpg",
+      "label": "Image-Based Reporting"
+    },
+    {
+      "file": "images/studios/cleangurugram/08-hotspot-prediction.jpg",
+      "label": "Hotspot Prediction"
+    },
+    {
+      "file": "images/studios/cleangurugram/09-collection-priority.jpg",
+      "label": "Collection Priority"
+    },
+    {
+      "file": "images/studios/cleangurugram/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/cleangurugram/11-data-quality.jpg",
+      "label": "Data Quality"
+    },
+    {
+      "file": "images/studios/cleangurugram/12-settings.jpg",
+      "label": "Settings"
+    }
+  ],
+  "greenmap": [
+    {
+      "file": "images/studios/greenmap/01-green-dashboard.jpg",
+      "label": "Green Dashboard"
+    },
+    {
+      "file": "images/studios/greenmap/02-green-cover-map.jpg",
+      "label": "Green Cover Map"
+    },
+    {
+      "file": "images/studios/greenmap/03-park-explorer.jpg",
+      "label": "Park Explorer"
+    },
+    {
+      "file": "images/studios/greenmap/04-satellite-analysis.jpg",
+      "label": "Satellite Analysis"
+    },
+    {
+      "file": "images/studios/greenmap/05-ndvi-analysis.jpg",
+      "label": "NDVI Analysis"
+    },
+    {
+      "file": "images/studios/greenmap/06-vegetation-trends.jpg",
+      "label": "Vegetation Trends"
+    },
+    {
+      "file": "images/studios/greenmap/07-area-comparison.jpg",
+      "label": "Area Comparison"
+    },
+    {
+      "file": "images/studios/greenmap/08-urban-heat-analysis.jpg",
+      "label": "Urban Heat Analysis"
+    },
+    {
+      "file": "images/studios/greenmap/09-environmental-insights.jpg",
+      "label": "Environmental Insights"
+    },
+    {
+      "file": "images/studios/greenmap/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/greenmap/11-data-sources.jpg",
+      "label": "Data Sources"
+    },
+    {
+      "file": "images/studios/greenmap/12-settings.jpg",
+      "label": "Settings"
+    }
+  ],
+  "classsense": [
+    {
+      "file": "images/studios/classsense/01-smart-classroom-dashboard.jpg",
+      "label": "Smart Classroom Dashboard"
+    },
+    {
+      "file": "images/studios/classsense/02-classroom-explorer.jpg",
+      "label": "Classroom Explorer"
+    },
+    {
+      "file": "images/studios/classsense/03-energy-monitoring.jpg",
+      "label": "Energy Monitoring"
+    },
+    {
+      "file": "images/studios/classsense/04-occupancy-analysis.jpg",
+      "label": "Occupancy Analysis"
+    },
+    {
+      "file": "images/studios/classsense/05-equipment-usage.jpg",
+      "label": "Equipment Usage"
+    },
+    {
+      "file": "images/studios/classsense/06-consumption-trends.jpg",
+      "label": "Consumption Trends"
+    },
+    {
+      "file": "images/studios/classsense/07-energy-forecast.jpg",
+      "label": "Energy Forecast"
+    },
+    {
+      "file": "images/studios/classsense/08-efficiency-recommendations.jpg",
+      "label": "Efficiency Recommendations"
+    },
+    {
+      "file": "images/studios/classsense/09-classroom-comparison.jpg",
+      "label": "Classroom Comparison"
+    },
+    {
+      "file": "images/studios/classsense/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/classsense/11-model-performance.jpg",
+      "label": "Model Performance"
+    },
+    {
+      "file": "images/studios/classsense/12-settings.jpg",
+      "label": "Settings"
+    }
+  ],
+  "foodwise": [
+    {
+      "file": "images/studios/foodwise/01-food-operations-dashboard.jpg",
+      "label": "Food Operations Dashboard"
+    },
+    {
+      "file": "images/studios/foodwise/02-daily-menu.jpg",
+      "label": "Daily Menu"
+    },
+    {
+      "file": "images/studios/foodwise/03-sales-and-consumption.jpg",
+      "label": "Sales and Consumption"
+    },
+    {
+      "file": "images/studios/foodwise/04-food-waste-tracker.jpg",
+      "label": "Food Waste Tracker"
+    },
+    {
+      "file": "images/studios/foodwise/05-demand-forecast.jpg",
+      "label": "Demand Forecast"
+    },
+    {
+      "file": "images/studios/foodwise/06-inventory-management.jpg",
+      "label": "Inventory Management"
+    },
+    {
+      "file": "images/studios/foodwise/07-menu-analytics.jpg",
+      "label": "Menu Analytics"
+    },
+    {
+      "file": "images/studios/foodwise/08-waste-reduction.jpg",
+      "label": "Waste Reduction"
+    },
+    {
+      "file": "images/studios/foodwise/09-trends.jpg",
+      "label": "Trends"
+    },
+    {
+      "file": "images/studios/foodwise/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/foodwise/11-model-performance.jpg",
+      "label": "Model Performance"
+    },
+    {
+      "file": "images/studios/foodwise/12-settings.jpg",
+      "label": "Settings"
+    }
+  ],
+  "librarylens": [
+    {
+      "file": "images/studios/librarylens/01-library-dashboard.jpg",
+      "label": "Library Dashboard"
+    },
+    {
+      "file": "images/studios/librarylens/02-book-catalogue.jpg",
+      "label": "Book Catalogue"
+    },
+    {
+      "file": "images/studios/librarylens/03-advanced-search.jpg",
+      "label": "Advanced Search"
+    },
+    {
+      "file": "images/studios/librarylens/04-book-details.jpg",
+      "label": "Book Details"
+    },
+    {
+      "file": "images/studios/librarylens/05-ai-recommendations.jpg",
+      "label": "AI Recommendations"
+    },
+    {
+      "file": "images/studios/librarylens/06-subject-explorer.jpg",
+      "label": "Subject Explorer"
+    },
+    {
+      "file": "images/studios/librarylens/07-reading-analytics.jpg",
+      "label": "Reading Analytics"
+    },
+    {
+      "file": "images/studios/librarylens/08-catalogue-management.jpg",
+      "label": "Catalogue Management"
+    },
+    {
+      "file": "images/studios/librarylens/09-availability-management.jpg",
+      "label": "Availability Management"
+    },
+    {
+      "file": "images/studios/librarylens/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/librarylens/11-model-performance.jpg",
+      "label": "Model Performance"
+    },
+    {
+      "file": "images/studios/librarylens/12-settings.jpg",
+      "label": "Settings"
+    }
+  ],
+  "aquaclass": [
+    {
+      "file": "images/studios/aquaclass/01-water-dashboard.jpg",
+      "label": "Water Dashboard"
+    },
+    {
+      "file": "images/studios/aquaclass/02-building-explorer.jpg",
+      "label": "Building Explorer"
+    },
+    {
+      "file": "images/studios/aquaclass/03-consumption-monitoring.jpg",
+      "label": "Consumption Monitoring"
+    },
+    {
+      "file": "images/studios/aquaclass/04-floor-wise-analysis.jpg",
+      "label": "Floor-wise Analysis"
+    },
+    {
+      "file": "images/studios/aquaclass/05-water-usage-map.jpg",
+      "label": "Water Usage Map"
+    },
+    {
+      "file": "images/studios/aquaclass/06-leakage-alerts.jpg",
+      "label": "Leakage Alerts"
+    },
+    {
+      "file": "images/studios/aquaclass/07-consumption-trends.jpg",
+      "label": "Consumption Trends"
+    },
+    {
+      "file": "images/studios/aquaclass/08-anomaly-detection.jpg",
+      "label": "Anomaly Detection"
+    },
+    {
+      "file": "images/studios/aquaclass/09-conservation-recommendations.jpg",
+      "label": "Conservation Recommendations"
+    },
+    {
+      "file": "images/studios/aquaclass/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/aquaclass/11-model-performance.jpg",
+      "label": "Model Performance"
+    },
+    {
+      "file": "images/studios/aquaclass/12-settings.jpg",
+      "label": "Settings"
+    }
+  ],
+  "binsmart": [
+    {
+      "file": "images/studios/binsmart/01-vision-dashboard.jpg",
+      "label": "Vision Dashboard"
+    },
+    {
+      "file": "images/studios/binsmart/02-image-classification.jpg",
+      "label": "Image Classification"
+    },
+    {
+      "file": "images/studios/binsmart/03-image-upload.jpg",
+      "label": "Image Upload"
+    },
+    {
+      "file": "images/studios/binsmart/04-classification-results.jpg",
+      "label": "Classification Results"
+    },
+    {
+      "file": "images/studios/binsmart/05-waste-category-explorer.jpg",
+      "label": "Waste Category Explorer"
+    },
+    {
+      "file": "images/studios/binsmart/06-model-confidence.jpg",
+      "label": "Model Confidence"
+    },
+    {
+      "file": "images/studios/binsmart/07-batch-image-analysis.jpg",
+      "label": "Batch Image Analysis"
+    },
+    {
+      "file": "images/studios/binsmart/08-model-evaluation.jpg",
+      "label": "Model Evaluation"
+    },
+    {
+      "file": "images/studios/binsmart/09-dataset-explorer.jpg",
+      "label": "Dataset Explorer"
+    },
+    {
+      "file": "images/studios/binsmart/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/binsmart/11-model-settings.jpg",
+      "label": "Model Settings"
+    },
+    {
+      "file": "images/studios/binsmart/12-about.jpg",
+      "label": "About"
+    }
+  ],
+  "plantpal": [
+    {
+      "file": "images/studios/plantpal/01-plant-health-dashboard.jpg",
+      "label": "Plant Health Dashboard"
+    },
+    {
+      "file": "images/studios/plantpal/02-upload-plant-image.jpg",
+      "label": "Upload Plant Image"
+    },
+    {
+      "file": "images/studios/plantpal/03-ai-disease-detection.jpg",
+      "label": "AI Disease Detection"
+    },
+    {
+      "file": "images/studios/plantpal/04-plant-identification.jpg",
+      "label": "Plant Identification"
+    },
+    {
+      "file": "images/studios/plantpal/05-disease-library.jpg",
+      "label": "Disease Library"
+    },
+    {
+      "file": "images/studios/plantpal/06-treatment-and-care-guidance.jpg",
+      "label": "Treatment and Care Guidance"
+    },
+    {
+      "file": "images/studios/plantpal/07-image-history.jpg",
+      "label": "Image History"
+    },
+    {
+      "file": "images/studios/plantpal/08-model-evaluation.jpg",
+      "label": "Model Evaluation"
+    },
+    {
+      "file": "images/studios/plantpal/09-dataset-explorer.jpg",
+      "label": "Dataset Explorer"
+    },
+    {
+      "file": "images/studios/plantpal/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/plantpal/11-model-settings.jpg",
+      "label": "Model Settings"
+    },
+    {
+      "file": "images/studios/plantpal/12-about.jpg",
+      "label": "About"
+    }
+  ],
+  "dustwatch": [
+    {
+      "file": "images/studios/dustwatch/01-dust-overview.jpg",
+      "label": "Dust Overview"
+    },
+    {
+      "file": "images/studios/dustwatch/02-road-dust-map.jpg",
+      "label": "Road Dust Map"
+    },
+    {
+      "file": "images/studios/dustwatch/03-image-based-dust-assessment.jpg",
+      "label": "Image-Based Dust Assessment"
+    },
+    {
+      "file": "images/studios/dustwatch/04-road-condition-analysis.jpg",
+      "label": "Road Condition Analysis"
+    },
+    {
+      "file": "images/studios/dustwatch/05-observation-records.jpg",
+      "label": "Observation Records"
+    },
+    {
+      "file": "images/studios/dustwatch/06-area-comparison.jpg",
+      "label": "Area Comparison"
+    },
+    {
+      "file": "images/studios/dustwatch/07-weather-relationship.jpg",
+      "label": "Weather Relationship"
+    },
+    {
+      "file": "images/studios/dustwatch/08-dust-hotspots.jpg",
+      "label": "Dust Hotspots"
+    },
+    {
+      "file": "images/studios/dustwatch/09-trend-analysis.jpg",
+      "label": "Trend Analysis"
+    },
+    {
+      "file": "images/studios/dustwatch/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/dustwatch/11-model-performance.jpg",
+      "label": "Model Performance"
+    },
+    {
+      "file": "images/studios/dustwatch/12-settings.jpg",
+      "label": "Settings"
+    }
+  ],
+  "shopsmart": [
+    {
+      "file": "images/studios/shopsmart/01-retail-dashboard.jpg",
+      "label": "Retail Dashboard"
+    },
+    {
+      "file": "images/studios/shopsmart/02-product-catalogue.jpg",
+      "label": "Product Catalogue"
+    },
+    {
+      "file": "images/studios/shopsmart/03-sales-analytics.jpg",
+      "label": "Sales Analytics"
+    },
+    {
+      "file": "images/studios/shopsmart/04-inventory-management.jpg",
+      "label": "Inventory Management"
+    },
+    {
+      "file": "images/studios/shopsmart/05-demand-forecast.jpg",
+      "label": "Demand Forecast"
+    },
+    {
+      "file": "images/studios/shopsmart/06-stock-alerts.jpg",
+      "label": "Stock Alerts"
+    },
+    {
+      "file": "images/studios/shopsmart/07-product-performance.jpg",
+      "label": "Product Performance"
+    },
+    {
+      "file": "images/studios/shopsmart/08-seasonal-trends.jpg",
+      "label": "Seasonal Trends"
+    },
+    {
+      "file": "images/studios/shopsmart/09-store-comparison.jpg",
+      "label": "Store Comparison"
+    },
+    {
+      "file": "images/studios/shopsmart/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/shopsmart/11-model-performance.jpg",
+      "label": "Model Performance"
+    },
+    {
+      "file": "images/studios/shopsmart/12-settings.jpg",
+      "label": "Settings"
+    }
+  ],
+  "parkpulse": [
+    {
+      "file": "images/studios/parkpulse/01-parks-dashboard.jpg",
+      "label": "Parks Dashboard"
+    },
+    {
+      "file": "images/studios/parkpulse/02-park-explorer.jpg",
+      "label": "Park Explorer"
+    },
+    {
+      "file": "images/studios/parkpulse/03-interactive-park-map.jpg",
+      "label": "Interactive Park Map"
+    },
+    {
+      "file": "images/studios/parkpulse/04-facilities-and-amenities.jpg",
+      "label": "Facilities and Amenities"
+    },
+    {
+      "file": "images/studios/parkpulse/05-accessibility-analysis.jpg",
+      "label": "Accessibility Analysis"
+    },
+    {
+      "file": "images/studios/parkpulse/06-usage-observations.jpg",
+      "label": "Usage Observations"
+    },
+    {
+      "file": "images/studios/parkpulse/07-green-space-distribution.jpg",
+      "label": "Green Space Distribution"
+    },
+    {
+      "file": "images/studios/parkpulse/08-area-comparison.jpg",
+      "label": "Area Comparison"
+    },
+    {
+      "file": "images/studios/parkpulse/09-park-recommendations.jpg",
+      "label": "Park Recommendations"
+    },
+    {
+      "file": "images/studios/parkpulse/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/parkpulse/11-data-quality.jpg",
+      "label": "Data Quality"
+    },
+    {
+      "file": "images/studios/parkpulse/12-settings.jpg",
+      "label": "Settings"
+    }
+  ],
+  "civicvoice": [
+    {
+      "file": "images/studios/civicvoice/01-civic-intelligence-dashboard.jpg",
+      "label": "Civic Intelligence Dashboard"
+    },
+    {
+      "file": "images/studios/civicvoice/02-submit-observation.jpg",
+      "label": "Submit Observation"
+    },
+    {
+      "file": "images/studios/civicvoice/03-complaint-explorer.jpg",
+      "label": "Complaint Explorer"
+    },
+    {
+      "file": "images/studios/civicvoice/04-ai-categorisation.jpg",
+      "label": "AI Categorisation"
+    },
+    {
+      "file": "images/studios/civicvoice/05-sentiment-analysis.jpg",
+      "label": "Sentiment Analysis"
+    },
+    {
+      "file": "images/studios/civicvoice/06-issue-trends.jpg",
+      "label": "Issue Trends"
+    },
+    {
+      "file": "images/studios/civicvoice/07-civic-issue-map.jpg",
+      "label": "Civic Issue Map"
+    },
+    {
+      "file": "images/studios/civicvoice/08-area-comparison.jpg",
+      "label": "Area Comparison"
+    },
+    {
+      "file": "images/studios/civicvoice/09-priority-analysis.jpg",
+      "label": "Priority Analysis"
+    },
+    {
+      "file": "images/studios/civicvoice/10-reports.jpg",
+      "label": "Reports"
+    },
+    {
+      "file": "images/studios/civicvoice/11-model-performance.jpg",
+      "label": "Model Performance"
+    },
+    {
+      "file": "images/studios/civicvoice/12-settings.jpg",
+      "label": "Settings"
+    }
+  ]
+}

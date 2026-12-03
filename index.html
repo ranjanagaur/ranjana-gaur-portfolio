@@ -1,0 +1,3805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ranjana Gaur — AI educator, Gurugram</title>
+  <meta name="description" content="Ranjana Gaur builds original systems with AI: Enterprise Connect, a client-lifecycle platform, and Class XII studios that did not exist before she built them.">
+  <meta property="og:title" content="Ranjana Gaur — builds with AI">
+  <meta property="og:description" content="Original software: Enterprise Connect on Vercel, and Class XII AI studios for Gurugram.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://ranjana-gaur.vercel.app/">
+  <meta property="og:image" content="https://ranjana-gaur.vercel.app/images/stage.jpg">
+  <link rel="preconnect" href="https://www.youtube.com">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="preconnect" href="https://www.google.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <script>
+    window.onYouTubeIframeAPIReady = function () {
+      window.__ytReady = true;
+      if (window.__openSound) window.__openSound();
+    };
+  </script>
+  <script id="cosmos-api" src="https://www.youtube.com/iframe_api" async></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@380;460;560&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #070916;
+      --paper-2: #10182c;
+      --card: #12182e;
+      --ink: #f4f0e6;
+      --muted: #b9c3d8;
+      --line: rgba(214, 206, 230, 0.2);
+      --terra: #e4c27a;
+      --terra-deep: #f3e6c4;
+      --green: #e4c27a;
+      --green-soft: rgba(8, 10, 24, 0.28);
+      --shadow: none;
+      --display: "Fraunces", Palatino, serif;
+      --serif: "Times New Roman", Times, serif;
+      --sans: "Times New Roman", Times, serif;
+      --mono: "Outfit", "Segoe UI", sans-serif;
+      --max: 1120px;
+      --blue: #0404b6;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--ink); text-decoration-color: rgba(228, 194, 122, 0.55); }
+    a:hover { color: var(--terra-deep); }
+    ::selection { background: rgba(228, 194, 122, 0.35); color: #fff; }
+    #universe {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      background: #070918;
+      pointer-events: none;
+    }
+    main { position: relative; z-index: 1; }
+    :focus-visible {
+      outline: 1px solid #8a796c;
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.5rem 0.8rem;
+      z-index: 20;
+    }
+    .skip:focus { top: 0.6rem; }
+
+    .wrap { width: min(var(--max), calc(100% - 2.4rem)); margin: 0 auto; }
+
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(7, 9, 22, 0.62);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar {
+      width: min(var(--max), calc(100% - 2.4rem));
+      margin: 0 auto;
+      min-height: 4.1rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .brand {
+      font-family: var(--display);
+      font-weight: 520;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      font-size: 1.2rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.15rem;
+      margin-left: auto;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .mail-btn, .menu-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: transparent;
+      color: #fff;
+      text-decoration: none;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 650;
+      padding: 0.45rem 0.8rem;
+      cursor: pointer;
+    }
+    .mail-btn { margin-left: 0.2rem; }
+    .mail-btn:hover, .menu-btn:hover { background: #161616; border-color: #fff; color: #fff; }
+    .menu-btn { display: none; background: transparent; color: var(--ink); }
+
+    .ticker {
+      overflow: hidden;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      border-top: 1px solid rgba(228, 194, 122, 0.22);
+      border-bottom: 1px solid rgba(228, 194, 122, 0.22);
+      background: transparent;
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      gap: 2.4rem;
+      padding: 0.48rem 0;
+      animation: ticker 46s linear infinite;
+    }
+    .ticker:hover .ticker-track,
+    .ticker:focus-within .ticker-track { animation-play-state: paused; }
+    .ticker span {
+      color: var(--muted);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .ticker span::before {
+      content: "";
+      display: inline-block;
+      width: 0.32rem;
+      height: 0.32rem;
+      margin-right: 0.7rem;
+      border-radius: 50%;
+      background: var(--terra);
+      transform: translateY(-0.08rem);
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .hero {
+      position: relative;
+      display: block;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      min-height: 100vh;
+      padding: 0;
+      overflow: hidden;
+      background: transparent;
+      color: #fff;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 3;
+      width: min(40rem, 54vw);
+      padding: 16vh 7vw 8vh;
+      pointer-events: none;
+    }
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      background: #070918;
+      transition: transform 0.9s ease;
+    }
+    .intro-line {
+      margin: 0;
+      max-width: 34rem;
+      padding: 0 1.4rem;
+      color: #fff;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      text-align: center;
+      transition: opacity 0.16s ease;
+    }
+    .intro-line.is-out { opacity: 0; }
+    .intro.is-gone {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+    #galaxy {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #sheet {
+      position: fixed;
+      top: 4.4rem;
+      left: 3vw;
+      right: 3vw;
+      bottom: 1rem;
+      z-index: 6;
+      overflow: auto;
+      padding: 0.8rem 4vw 1.4rem;
+      background: #0c1222;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transform: translateY(110%);
+      transition: transform 0.75s cubic-bezier(0.22, 0.7, 0.2, 1);
+      pointer-events: none;
+    }
+    #sheet.is-open { transform: none; pointer-events: auto; visibility: visible; }
+    #sheet:not(.is-open) { visibility: hidden; }
+    #sheet .reel-stage {
+      height: min(48vh, 440px);
+      min-height: 220px;
+    }
+    #sheet-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      font: inherit;
+      font-size: 0.82rem;
+      color: #d7e2ef;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 0.2rem 0;
+      cursor: pointer;
+    }
+    #sheet .orbit-ring.grid { height: min(48vh, 520px); }
+    .hero-copy { display: none; }
+    .help-btn {
+      position: fixed;
+      left: 1.2rem;
+      top: 5.5rem;
+      z-index: 6;
+      margin: 0;
+      padding: 0.35rem 0.7rem;
+      color: #f3e6c4;
+      background: rgba(8, 12, 24, 0.94);
+      border: 1px solid rgba(243, 230, 196, 0.45);
+      font-family: Outfit, "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .sky-hint {
+      display: none;
+      position: fixed;
+      left: 1.2rem;
+      top: 8.2rem;
+      z-index: 5;
+      width: min(16.5rem, calc(100% - 2.4rem));
+      margin: 0;
+      padding: 0.85rem 1rem 0.95rem;
+      color: #f7f3ea;
+      background: rgba(8, 12, 24, 0.94);
+      border: 1px solid rgba(243, 230, 196, 0.45);
+      font-family: "Times New Roman", Times, serif;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      text-align: left;
+      pointer-events: none;
+    }
+    .sky-hint.is-open { display: block; }
+    .sky-hint::before {
+      content: "How to look";
+      display: block;
+      margin-bottom: 0.35rem;
+      color: #f3e6c4;
+      font-family: Outfit, "Segoe UI", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    body.is-zoomed .help-btn,
+    body.is-zoomed .sky-hint { display: none; }
+    body.is-work #sheet {
+      inset: 0;
+      max-height: none;
+      height: 100vh;
+      padding: 0;
+      overflow: hidden;
+      background: transparent;
+      border: 0;
+    }
+    body.is-work #sheet.is-open { pointer-events: none; }
+    body.is-work #sheet-close {
+      position: fixed;
+      top: 4.6rem;
+      right: 1.3rem;
+      z-index: 9;
+      float: none;
+      pointer-events: auto;
+    }
+    body.is-work #work,
+    body.is-work #studios {
+      position: absolute;
+      inset: 0;
+      height: auto;
+      overflow: hidden;
+    }
+    body.is-work #work > .section-head,
+    body.is-work #studios > .section-head,
+    body.is-work #work > h3,
+    body.is-work #studios > h3,
+    body.is-work #work > .links,
+    body.is-work #studios > .links { display: none; }
+    body.is-work #sheet .orbit-ring.grid {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      margin: 0;
+      pointer-events: auto;
+    }
+    body.is-work .orbit-ring.grid::before {
+      top: 46%;
+      width: min(1180px, 80%);
+      height: min(200px, 24vh);
+      max-height: none;
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: none;
+    }
+    body.is-work .orbit-ring .card {
+      top: 46%;
+      width: 168px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    body.is-work .orbit-ring .card:not(.is-held) .veil {
+      background: linear-gradient(180deg, rgba(6, 8, 16, 0.05), rgba(6, 8, 16, 0.2) 50%, rgba(6, 8, 16, 0.05));
+    }
+    body.is-work .orbit-ring .card:not(.is-held) .title-block {
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+      background: transparent;
+      text-align: center;
+    }
+    body.is-work .orbit-ring .card:not(.is-held) .domain { display: none; }
+    body.is-work .orbit-ring .card:not(.is-held) h3 {
+      font-size: 1.25rem;
+      font-weight: 650;
+      line-height: 1.2;
+      color: #fffaf2;
+      text-align: center;
+      background: transparent;
+      padding: 0;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.75);
+    }
+    body.is-work .orbit-ring .card.is-held {
+      display: grid;
+      grid-template-columns: min(26rem, 36vw) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+      width: auto;
+      overflow: hidden;
+      z-index: 300;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+      pointer-events: none;
+    }
+    body.is-work .orbit-ring .card.is-held::before {
+      content: "";
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      background: #0c1222;
+      border-right: 1px solid rgba(243, 230, 196, 0.28);
+    }
+    body.is-work .orbit-ring .card:not(.is-held) .detail,
+    body.is-work .orbit-ring .card:not(.is-held) .shot-bar { display: none; }
+    body.is-work .orbit-ring .card.is-held .detail {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      z-index: 1;
+      overflow: auto;
+      padding: 1.4rem 1.45rem 1.5rem;
+      pointer-events: auto;
+    }
+    body.is-work .orbit-ring .card.is-held .title-block {
+      position: static;
+      display: block;
+      padding: 0 0 0.55rem;
+      background: transparent;
+      text-align: left;
+    }
+    body.is-work .orbit-ring .card.is-held .domain {
+      display: block;
+      margin: 0 0 0.35rem;
+      color: #e4c27a;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    body.is-work .orbit-ring .card.is-held h3 {
+      color: #fffaf2;
+      font-size: 1.7rem;
+      line-height: 1.15;
+      text-align: left;
+      text-shadow: none;
+      background: transparent;
+      padding: 0;
+    }
+    body.is-work .orbit-ring .card.is-held .detail p {
+      margin: 0;
+      color: #f4ecdc;
+      font-size: 1.08rem;
+      line-height: 1.65;
+    }
+    body.is-work .orbit-ring .card.is-held .stage {
+      display: block;
+      position: relative;
+      grid-column: 2;
+      grid-row: 1;
+      width: min(1100px, 68vw);
+      height: min(64vh, 640px);
+      margin: 0 auto;
+      justify-self: center;
+      align-self: center;
+      aspect-ratio: auto;
+      overflow: hidden;
+      border: 0;
+      box-shadow: none;
+      background: transparent;
+      pointer-events: auto;
+    }
+    .page-leaf {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .sound-btn.is-off { color: rgba(243, 230, 196, 0.45); border-color: rgba(243, 230, 196, 0.25); }
+    #cosmos-player, #page-player {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 240px;
+      height: 135px;
+      opacity: 1;
+      border: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body.is-work .orbit-ring .card.is-held .shot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      object-fit: contain;
+      object-position: center center;
+      background: transparent;
+      pointer-events: none;
+    }
+    body.is-work .orbit-ring .card.is-held .veil { display: none; }
+    body.is-work .orbit-ring .card.is-held .shot-bar {
+      display: grid;
+      grid-template-columns: 8.5rem minmax(0, 1fr) 8.5rem;
+      grid-column: 2;
+      grid-row: 2;
+      align-items: center;
+      width: min(1100px, 68vw);
+      height: 2.75rem;
+      margin: 0 auto 1.2rem;
+      justify-self: center;
+      pointer-events: auto;
+    }
+    body.is-work .orbit-ring .card.is-held .shot-pair { display: contents; }
+    body.is-work .orbit-ring .card.is-held .shot-bar button:nth-of-type(1) {
+      grid-column: 1;
+      justify-self: end;
+    }
+    body.is-work .orbit-ring .card.is-held .shot-bar button:nth-of-type(2) {
+      grid-column: 3;
+      justify-self: start;
+    }
+    body.is-work .orbit-ring .card.is-held .shot-bar span {
+      grid-column: 2;
+      min-width: 0;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    body.is-work .orbit-ring .card.is-held .shot-bar button {
+      font-size: 1.15rem;
+      color: #fffaf2;
+      border-bottom-color: #f3e6c4;
+      padding: 0.2rem 0.05rem;
+    }
+    body.is-work .orbit-ring .card.is-held .shot-bar span {
+      font-size: 1rem;
+      color: #f4ecdc;
+    }
+    body.is-work .orbit-ring .card.is-held .tag,
+    body.is-work .orbit-ring .card.is-held .tag a {
+      display: inline-block;
+      margin-top: 0.2rem;
+      font-size: 1.08rem;
+      color: #f3e6c4;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+    body.is-reading .work-dock { visibility: hidden; pointer-events: none; }
+    body.is-work .orbit-ring.is-reading .card:not(.is-held) .title-block { display: none; }
+    body.is-work .orbit-ring.is-reading .card:not(.is-held) { opacity: 0.22; }
+    body.is-reading .orbit-back {
+      position: fixed;
+      top: 4.6rem;
+      left: auto;
+      right: 6.4rem;
+      z-index: 40;
+      font-size: 1rem;
+      color: #f7f1e4;
+      background: rgba(7, 11, 22, 0.92);
+      border: 1px solid rgba(243, 230, 196, 0.7);
+      padding: 0.45rem 0.8rem;
+      pointer-events: auto;
+    }
+    body.is-work .work-dock {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 8;
+      max-height: 18vh;
+      overflow: auto;
+      padding: 1.4rem 4vw 0.8rem;
+      background: linear-gradient(180deg, rgba(1, 4, 12, 0) 0%, rgba(1, 4, 12, 0.9) 42%);
+      pointer-events: auto;
+    }
+    body.is-work .work-dock .section-head { display: none; }
+    body.is-work #studios > .kits,
+    body.is-work section[aria-labelledby="practice-title"] {
+      position: relative;
+      max-width: 40rem;
+      margin: 0.35rem 0 0;
+      pointer-events: auto;
+    }
+    .portrait { z-index: 2; pointer-events: none; }
+    .hero-hello, .hero h1, .hero-role, .hero-line {
+      animation: heroReveal 1.05s ease both;
+    }
+    .hero h1 { animation-delay: 0.12s; }
+    .hero-role { animation-delay: 0.28s; }
+    .hero-line { animation-delay: 0.42s; }
+    .portrait img { animation: heroImageReveal 1.2s ease 0.12s both; }
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes heroImageReveal {
+      from { opacity: 0; transform: translateX(48px) scale(0.96); }
+      to { opacity: 1; transform: none; }
+    }
+    .kicker {
+      margin: 0 0 0.8rem;
+      color: var(--terra);
+      font-family: var(--mono);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+    }
+    .hero-hello {
+      margin: 0 0 0.8rem;
+      color: var(--terra);
+      font-size: 1.05rem;
+      font-weight: 300;
+    }
+    h1, .hero h1 {
+      font-family: var(--display);
+      font-weight: 560;
+      font-size: clamp(3.2rem, 6vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      text-transform: none;
+      color: #fff;
+      margin: 0 0 1rem;
+    }
+    .hero-role {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 300;
+      color: #fff;
+    }
+    .hero-line {
+      margin: 1rem 0 0;
+      max-width: 32rem;
+      color: #d0d0d0;
+      font-style: italic;
+      font-size: 1.05rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .actions a {
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0;
+      border: none;
+      border-bottom: 1px solid currentColor;
+    }
+    .actions a.primary { background: transparent; color: var(--ink); border-color: #b7aea3; }
+    .actions a.primary:hover { background: transparent; color: var(--ink); border-color: var(--ink); }
+    .actions a.ghost { color: var(--muted); background: transparent; border-color: transparent; border-bottom: 1px solid var(--line); }
+    .actions a.ghost:hover { background: transparent; color: var(--ink); }
+
+    .portrait {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(58vw, 820px);
+      margin: 0;
+      max-width: none;
+    }
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%);
+      mask-image: linear-gradient(90deg, transparent, #000 32%);
+    }
+    #about .about-grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
+    #about .portrait {
+      position: relative;
+      top: auto;
+      right: auto;
+      bottom: auto;
+      width: 100%;
+      height: auto;
+      display: block;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
+    #about .portrait img {
+      width: 100%;
+      height: auto;
+      max-height: 74vh;
+      object-fit: contain;
+      object-position: center top;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      -webkit-mask-image: radial-gradient(ellipse 70% 76% at 55% 46%, #000 38%, transparent 76%);
+      mask-image: radial-gradient(ellipse 70% 76% at 55% 46%, #000 38%, transparent 76%);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin: 1.2rem 0 0;
+    }
+    .stats div { padding: 1.15rem 1rem 1.2rem 0; }
+    .stats div + div { border-left: 1px solid var(--line); padding-left: 1.1rem; }
+    .stats strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .stats span { color: var(--muted); font-size: 0.92rem; }
+
+    .ticker span {
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+    .ticker span::before { display: none; }
+    .expertise {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      background: transparent;
+      color: #fff;
+      padding: 4.5rem 7vw 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 3rem;
+    }
+    .spread {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: center;
+      gap: 0.28em;
+      margin: 0 0 2.5rem;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: 0;
+    }
+    .spread span:nth-child(4) { margin-left: 0.35em; }
+    .letters span { display: inline-block; }
+    html.motion .letters span {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    html.motion .letters.in span {
+      animation: heroReveal 0.75s ease both;
+    }
+    html.motion .spread.letters.in span:nth-child(2) { animation-delay: 0.05s; }
+    html.motion .spread.letters.in span:nth-child(3) { animation-delay: 0.1s; }
+    html.motion .spread.letters.in span:nth-child(4) { animation-delay: 0.15s; }
+    html.motion .spread.letters.in span:nth-child(5) { animation-delay: 0.2s; }
+    html.motion .spread.letters.in span:nth-child(6) { animation-delay: 0.25s; }
+    html.motion .spread.letters.in span:nth-child(7) { animation-delay: 0.3s; }
+    .expertise a {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      text-decoration: none;
+      color: #fff;
+      border-top: 1px solid rgba(214, 206, 230, 0.2);
+      padding: 1.7rem 0 1.9rem;
+    }
+    .expertise a:nth-last-child(-n + 2) { border-bottom: 1px solid rgba(214, 206, 230, 0.2); }
+    .expertise a:hover strong { color: #fff; }
+    .expertise strong {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      letter-spacing: 0;
+      line-height: 1.05;
+    }
+    .expertise p { margin: 0.45rem 0 0; max-width: 40rem; color: #c9d0e4; }
+    .expertise .num {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      line-height: 1;
+      color: var(--terra);
+    }
+    html.motion .expertise a.reveal {
+      transform: translateY(100%);
+      transition-duration: 0.9s;
+    }
+    html.motion .expertise a.reveal.in { transform: none; }
+    html.motion .expertise a.reveal.in:hover { transform: translateX(10px); }
+    #about {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      background: transparent;
+      border-top: 1px solid rgba(228, 194, 122, 0.16);
+      color: #fff;
+      padding: 5.5rem 7vw 6rem;
+    }
+    #about .section-head { display: block; border: 0; margin-bottom: 2rem; }
+    #about h2 {
+      font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+      font-weight: 520;
+      letter-spacing: -0.03em;
+      text-transform: none;
+      line-height: 1.05;
+    }
+    #about .index-no { display: none; }
+    #about .section-head p {
+      max-width: 46rem;
+      margin-top: 0.7rem;
+      color: #f3ead8;
+      font-size: 1.12rem;
+      line-height: 1.55;
+      font-weight: 400;
+    }
+    #about .about-grid { max-width: 62rem; }
+    #about .about-grid > div:first-child {
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    #about .about-grid p {
+      color: #f6f0e4;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.08rem;
+      line-height: 1.65;
+    }
+    #about .loved { font-size: 1rem; color: #f3ead6; }
+    #about .note { background: transparent; border-left-color: #fff; color: #fff; }
+    #about .signoff {
+      font-family: var(--display);
+      font-size: 1.2rem;
+      color: #fff;
+      margin: 1.1rem 0 0;
+    }
+    .info, .info p, .info a { color: #fff; }
+    .record {
+      margin: 3.5rem 0 1rem;
+      border-top: 1px solid var(--line);
+    }
+    .record summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 1.1rem 0;
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      letter-spacing: -0.03em;
+    }
+    .record summary::-webkit-details-marker { display: none; }
+    .record summary::after {
+      content: "";
+      display: inline-block;
+      width: 0.45rem;
+      height: 0.45rem;
+      margin-left: 0.7rem;
+      border-right: 1.5px solid var(--terra);
+      border-bottom: 1.5px solid var(--terra);
+      transform: rotate(45deg) translateY(-0.15rem);
+      vertical-align: middle;
+    }
+    .record[open] > summary::after { transform: rotate(-135deg) translateY(-0.1rem); }
+    html.motion .picks a.reveal { transform: translateY(56px); }
+
+    section { padding: 4.2rem 0 0.4rem; }
+    section.hero { padding: 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5rem;
+      align-items: end;
+      margin-bottom: 1.4rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.8rem;
+    }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3vw, 2.7rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    .section-head p { margin: 0; max-width: 34rem; color: var(--muted); }
+    .index-no {
+      font-family: var(--mono);
+      font-style: normal;
+      color: var(--terra);
+      margin-right: 0.45rem;
+      font-size: 0.7em;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 2rem;
+    }
+    .about-grid p { margin-top: 0; }
+    .note {
+      background: var(--green-soft);
+      padding: 1.2rem 1.25rem;
+      border-left: 4px solid var(--green);
+    }
+    .note strong { display: block; margin-bottom: 0.3rem; }
+    .badges {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+    .badges img {
+      width: 74px;
+      height: 86px;
+      object-fit: contain;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      padding: 0.25rem;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+    .filters button {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 650;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 0.4rem 0.7rem;
+      cursor: pointer;
+    }
+    .filters button[aria-pressed="true"] {
+      background: rgba(228, 194, 122, 0.16);
+      border-color: rgba(228, 194, 122, 0.7);
+      color: #f3e2bc;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .orbit-ring.grid {
+      display: block;
+      position: relative;
+      height: min(74vh, 700px);
+      margin: 0.2rem auto 1.4rem;
+      perspective: 1500px;
+      transform-style: preserve-3d;
+    }
+    .orbit-ring.grid::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 58%;
+      width: min(880px, 96%);
+      height: 190px;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(228, 194, 122, 0.32);
+      border-radius: 50%;
+      box-shadow: 0 0 48px rgba(96, 74, 160, 0.28);
+      pointer-events: none;
+    }
+    .orbit-ring .card {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: min(540px, 86vw);
+      margin: 0;
+      transition: transform 0.55s ease, opacity 0.55s ease;
+    }
+    .orbit-ring.is-turning .card { transition: none; }
+    .orbit-ring .card:not(.is-held) .info { display: none; }
+    .orbit-ring .card .stage { pointer-events: auto; }
+    .orbit-ring .card.is-held {
+      z-index: 80;
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+    }
+    .orbit-ring .card.is-held .info {
+      display: contents;
+      background: transparent;
+      padding: 0;
+    }
+    .ring-controls {
+      display: flex;
+      gap: 1rem;
+      margin: 0 0 0.7rem;
+    }
+    .ring-controls button {
+      font: inherit;
+      font-size: 0.88rem;
+      color: #f3e6c4;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(228, 194, 122, 0.55);
+      padding: 0 0 0.15rem;
+      cursor: pointer;
+    }
+    .turn-hint {
+      margin: 0 0 0.8rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: visible;
+      border: 0;
+      background: transparent;
+    }
+    .stage {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border: 1px solid rgba(228, 194, 122, 0.38);
+      box-shadow: 0 0 0 1px rgba(186, 206, 232, 0.08), 0 16px 40px rgba(0, 0, 0, 0.28);
+      background: #0c1020;
+    }
+    .stage .shot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      opacity: 1;
+    }
+    .veil {
+      display: block;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, transparent 52%, rgba(0, 0, 0, 0.82) 100%);
+      pointer-events: none;
+    }
+    .title-block {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      padding: 0.85rem 1rem 0.75rem;
+    }
+    .card .domain {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(250, 247, 242, 0.9);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+    }
+    .card h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 2vw, 1.9rem);
+      font-weight: 520;
+      margin: 0.1rem 0 0;
+      letter-spacing: -0.03em;
+      color: #faf7f2;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+    }
+    .turn {
+      font: inherit;
+      color: inherit;
+      letter-spacing: inherit;
+      background: none;
+      border: 0;
+      border-bottom: 1px solid rgba(250, 247, 242, 0.45);
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .turn:hover { color: #fff; }
+    .info {
+      display: block;
+      position: static;
+      margin-top: 0.45rem;
+      padding: 0.1rem 0 0.2rem;
+      border: 0;
+      background: none;
+      color: #fff;
+    }
+    .info p {
+      margin: 0;
+      color: #d7dcea;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      text-shadow: none;
+    }
+    .tag {
+      display: block;
+      margin: 0.55rem 0 0;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--terra-deep);
+    }
+    .shot-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-top: 0.7rem;
+    }
+    .shot-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .shot-bar button {
+      font: inherit;
+      font-size: 0.82rem;
+      background: transparent;
+      color: #fff;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 0.1rem 0;
+      cursor: pointer;
+      text-shadow: none;
+    }
+    .shot-bar button:disabled { color: rgba(255, 255, 255, 0.35); cursor: default; border-bottom-color: transparent; }
+    .shot-bar span { font-size: 0.78rem; color: #c4c4c4; text-shadow: none; }
+    html.motion .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    html.motion .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; padding: 0.55rem 1.2rem; }
+      .hero-hello, .hero h1, .hero-role, .hero-line, .portrait img, .letters span, .planet .body, .intro-line { animation: none; opacity: 1; transform: none; }
+      .intro { display: none; }
+      .reel-stage figure { transition: none; }
+      html.motion .reveal { opacity: 1; transform: none; }
+    }
+    .hidden { display: none; }
+    .product {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 0.85rem;
+      margin-bottom: 1.4rem;
+    }
+    .product article {
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--line);
+      padding: 1.3rem 0 1.4rem;
+    }
+    .product .flag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--terra);
+    }
+    .product h3 {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      margin: 0.35rem 0 0.5rem;
+    }
+    .product p { color: var(--muted); margin: 0; }
+    .product .links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .product .links a { font-weight: 700; }
+    .stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+    .stack span {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      border: 1px solid var(--line);
+      padding: 0.25rem 0.45rem;
+      color: var(--ink);
+    }
+    @media (max-width: 900px) {
+      .product { grid-template-columns: 1fr; }
+      .portrait { justify-self: start; }
+    }
+
+    details.kits {
+      margin-top: 1.3rem;
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 0.9rem 1rem 1rem;
+    }
+    details.kits summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .kit-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem 1.5rem;
+      margin: 0.9rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .kit-list li { padding: 0.45rem 0; border-top: 1px solid var(--line); }
+    .kit-list strong { font-weight: 700; display: block; }
+    .kit-list span { display: block; color: var(--muted); font-size: 0.92rem; }
+
+    .practice {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+    }
+    .practice article {
+      padding: 1.1rem 1rem 1.2rem;
+      background: var(--paper-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .practice h3 {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin: 0 0 0.4rem;
+    }
+    .practice p { margin: 0; color: var(--muted); }
+
+    .timeline { display: flex; flex-direction: column; }
+    .job {
+      display: grid;
+      grid-template-columns: 15rem 1fr;
+      gap: 1.2rem;
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .when { color: var(--muted); font-weight: 650; }
+    .job h3 { margin: 0; font-size: 1.15rem; }
+    .job .org { color: var(--green); font-weight: 700; margin: 0.1rem 0 0.45rem; }
+    .job ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+    .job li + li { margin-top: 0.25rem; }
+
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 0.85rem;
+    }
+    .lead-main, .lead-side article {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 1.2rem 1.2rem 1.3rem;
+    }
+    .reel { margin: 0 0 1.6rem; }
+    .reel-stage {
+      position: relative;
+      height: min(62vh, 560px);
+      min-height: 280px;
+      background: #ebe4da;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .reel-stage figure {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      pointer-events: none;
+    }
+    .reel-stage figure.is-shown { opacity: 1; z-index: 1; }
+    .reel-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .reel-stage figcaption {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .reel-arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      width: 42px;
+      height: 42px;
+      margin-top: -21px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(44, 41, 38, 0.55);
+      color: #faf7f2;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .reel-arrow:hover { background: rgba(44, 41, 38, 0.62); }
+    .reel-arrow.prev { left: 0.8rem; }
+    .reel-arrow.next { right: 0.8rem; }
+    .reel-arrow svg { width: 16px; height: 16px; display: block; }
+    .reel-caption {
+      margin: 0.75rem 0 0;
+      text-align: center;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 520;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+    .reel-count {
+      margin: 0.15rem 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .cert-proof { margin: 1.5rem 0 0.4rem; }
+    .cert-open {
+      font: inherit;
+      font-size: 0.92rem;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid #d5cdc3;
+      padding: 0.45rem 0.8rem;
+      cursor: pointer;
+    }
+    .cert-open:hover { background: #ebe4da; }
+    .cert-note {
+      margin: 0.65rem 0 0;
+      max-width: 40rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .lead-main { border-top: 3px solid #c4b2a4; }
+    .lead-side { display: flex; flex-direction: column; gap: 0.85rem; }
+    .lead-main h3, .lead-side h3 {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      margin: 0 0 0.45rem;
+      letter-spacing: -0.02em;
+    }
+    .lead-main p, .lead-side p { margin: 0; color: var(--muted); }
+
+    .cred-groups { display: flex; flex-direction: column; }
+    .fold {
+      border-top: 1px solid var(--line);
+    }
+    .cred-groups .fold:last-child,
+    .fold + .fold { border-top: 1px solid var(--line); }
+    .skills-fold, #education .fold { border-bottom: 1px solid var(--line); }
+    .fold summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      color: #f7f3ea;
+    }
+    .fold summary::-webkit-details-marker { display: none; }
+    .fold summary::after {
+      content: "";
+      flex: none;
+      width: 0.45rem;
+      height: 0.45rem;
+      border-right: 1.5px solid var(--terra-deep);
+      border-bottom: 1.5px solid var(--terra-deep);
+      transform: rotate(45deg);
+    }
+    .fold[open] > summary::after { transform: rotate(-135deg); }
+    .fold[open] > summary { padding-bottom: 0.35rem; }
+    .cred-line { border-top: 1px solid var(--line); }
+    .cred-line > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+      padding: 0.8rem 0;
+      cursor: pointer;
+      list-style: none;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.4;
+      color: #f7f3ea;
+    }
+    .cred-line > summary b {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 650;
+      color: #fffaf2;
+    }
+    .cred-line > summary span {
+      display: block;
+      margin-top: 0.2rem;
+      color: #e7e2d6;
+      font-size: 1rem;
+      font-weight: 400;
+    }
+    .cred-line > summary time {
+      color: #f3e6c4;
+      font-size: 0.98rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .cred-line > summary::-webkit-details-marker { display: none; }
+    .cred-line > summary::after {
+      content: "";
+      flex: none;
+      width: 0.4rem;
+      height: 0.4rem;
+      border-right: 1.5px solid var(--muted);
+      border-bottom: 1.5px solid var(--muted);
+      transform: rotate(45deg);
+    }
+    .cred-line[open] > summary::after { transform: rotate(-135deg); }
+    .cred-line > summary > div { flex: 1; }
+    .cred-line .scan {
+      margin: 0 0 0.9rem;
+    }
+    .cred-line .scan img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      background: #111;
+      border: 1px solid var(--line);
+    }
+    .cred-line .scan figcaption {
+      margin-top: 0.55rem;
+      color: #f7f3ea;
+      font-size: 1.05rem;
+    }
+    .cred b { font-weight: 650; color: #fffaf2; }
+    .cred span { color: #e7e2d6; display: block; font-size: 1rem; }
+    .cred time { color: #f3e6c4; font-weight: 650; white-space: nowrap; }
+    .cred-line .scan + .scan { margin-top: 0.6rem; }
+    .cred-groups h3 {
+      margin: 0 0 0.4rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--terra-deep);
+    }
+    .cred {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      padding: 0.7rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .edu {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem;
+    }
+    .edu article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 0.95rem 1rem;
+    }
+    .edu h3 { margin: 0; font-size: 1.05rem; }
+    .edu p { margin: 0.2rem 0 0; color: var(--muted); }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .skills span {
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+      color: var(--ink);
+      padding: 0.28rem 0.55rem;
+      font-size: 0.88rem;
+      font-weight: 650;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+      background: transparent;
+      color: var(--ink);
+      padding: 2.5rem 0 0.4rem;
+      margin-top: 2rem;
+      border-top: 1px solid var(--line);
+    }
+    .contact h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 520;
+      line-height: 1.02;
+      margin: 0 0 0.6rem;
+      letter-spacing: -0.03em;
+    }
+    .contact p { margin: 0; color: var(--muted); }
+    .contact a { color: var(--ink); }
+    .contact-links { display: flex; flex-direction: column; gap: 0.55rem; justify-content: end; }
+    .contact-links button.copy-mail {
+      font: inherit;
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: #fff;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 0 0 0.35rem;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 1.2rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .orbit[hidden] { display: none !important; }
+    .system {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .planet {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      font: inherit;
+      cursor: pointer;
+    }
+    .planet .body {
+      position: relative;
+      display: block;
+      border-radius: 50%;
+      animation: drift 5.5s ease-in-out infinite alternate;
+    }
+    .planet:nth-child(2) .body { animation-delay: -1.1s; }
+    .planet:nth-child(3) .body { animation-delay: -2.2s; }
+    .planet:nth-child(4) .body { animation-delay: -3s; }
+    .planet:nth-child(5) .body { animation-delay: -4s; }
+    .planet:nth-child(6) .body { animation-delay: -0.6s; }
+    @keyframes drift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-7px); }
+    }
+    .planet.sun .body {
+      width: 52px;
+      height: 52px;
+      background: radial-gradient(circle at 35% 32%, #fff4d2, #e4c27a 42%, #a86b2d 80%);
+      box-shadow: 0 0 26px rgba(228, 194, 122, 0.55);
+    }
+    .planet.saturn .body {
+      width: 32px;
+      height: 32px;
+      background: radial-gradient(circle at 35% 32%, #f6e7c4, #c6a36a 72%);
+    }
+    .planet.saturn .body::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 50px;
+      height: 14px;
+      margin: -7px 0 0 -25px;
+      border: 1.5px solid rgba(243, 224, 176, 0.9);
+      border-radius: 50%;
+      transform: rotate(-22deg);
+    }
+    .planet.earth .body {
+      width: 30px;
+      height: 30px;
+      background: radial-gradient(circle at 35% 32%, #d7ece4, #3f6e66 58%, #1c3834);
+    }
+    .planet.moon .body {
+      width: 24px;
+      height: 24px;
+      background: radial-gradient(circle at 35% 32%, #fff, #d5deea 55%, #8e9aab);
+      box-shadow: 0 0 14px rgba(220, 230, 245, 0.35);
+    }
+    .planet.mars .body {
+      width: 22px;
+      height: 22px;
+      background: radial-gradient(circle at 35% 32%, #f0c4b2, #a85b48 74%);
+    }
+    .planet.ice .body {
+      width: 16px;
+      height: 16px;
+      background: radial-gradient(circle at 35% 32%, #ece8f8, #6e6796);
+    }
+    .planet .pname, .planet .psection { display: block; }
+    .planet .pname {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .planet .psection { font-size: 0.78rem; }
+    .planet.is-on { color: #f7f1e4; }
+    .planet.is-on .body { outline: 1px solid rgba(228, 194, 122, 0.85); outline-offset: 4px; }
+    .skyline {
+      list-style: none;
+      margin: 1.6rem auto 0;
+      padding: 0;
+      max-width: 52rem;
+      position: relative;
+    }
+    .skyline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(228, 194, 122, 0.4);
+    }
+    .skyline li {
+      display: grid;
+      grid-template-columns: 1fr 46px 1fr;
+      gap: 0.75rem 0.9rem;
+      align-items: center;
+      margin: 0 0 1.15rem;
+    }
+    .skyline article {
+      background: rgba(10, 14, 28, 0.72);
+      border: 1px solid rgba(214, 206, 230, 0.22);
+      padding: 0.85rem 1rem;
+    }
+    .skyline h3 { margin: 0; font-family: var(--display); font-weight: 520; font-size: 1.15rem; }
+    .skyline p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.92rem; }
+    .skyline .grade { color: #f3e6c4; }
+    .skyline time { color: #f3e6c4; font-size: 0.95rem; }
+    .skyline .node {
+      grid-column: 2;
+      grid-row: 1;
+      z-index: 1;
+      width: 42px;
+      height: 42px;
+      justify-self: center;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(228, 194, 122, 0.8);
+      background: #10141f;
+      color: #f3e6c4;
+    }
+    .skyline .node svg { width: 16px; height: 16px; }
+    .skyline li:nth-child(odd) article { grid-column: 1; text-align: right; }
+    .skyline li:nth-child(odd) time { grid-column: 3; }
+    .skyline li:nth-child(even) time { grid-column: 1; text-align: right; }
+    .skyline li:nth-child(even) article { grid-column: 3; text-align: left; }
+    .edu-note { max-width: 40rem; margin: 1.2rem auto 0; color: var(--muted); font-size: 0.95rem; }
+
+    @media (max-width: 900px) {
+      .menu-btn { display: inline-block; margin-left: auto; }
+      .mail-btn { display: none; }
+      .sound-btn { display: inline-block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.8rem 1.2rem 1rem;
+        gap: 0.7rem;
+      }
+      .nav-links.open { display: flex; }
+      .about-grid, .practice, .lead-grid, .job, .edu, .contact, .stats, .kit-list {
+        grid-template-columns: 1fr;
+      }
+      .hero-copy { width: auto; padding: 6.2rem 1.3rem 1rem; }
+      .skyline::before { left: 21px; }
+      .skyline li { grid-template-columns: 42px minmax(0, 1fr); align-items: start; }
+      .skyline .node { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+      .skyline li:nth-child(odd) time,
+      .skyline li:nth-child(even) time {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: left;
+        justify-self: start;
+        width: auto;
+      }
+      .skyline li:nth-child(odd) article,
+      .skyline li:nth-child(even) article {
+        grid-column: 2;
+        grid-row: 2;
+        min-width: 0;
+        text-align: left;
+      }
+      .expertise { grid-template-columns: 1fr; }
+      .expertise a:nth-last-child(-n + 2) { border-bottom: 0; }
+      .expertise a:last-child { border-bottom: 1px solid rgba(214, 206, 230, 0.2); }
+      .portrait { position: relative; width: 100%; height: 52vh; }
+      .portrait img {
+        -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+        mask-image: linear-gradient(180deg, #000 70%, transparent);
+      }
+      .stats div + div { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+      .job { gap: 0.2rem; }
+      .section-head { flex-direction: column; align-items: start; }
+    }
+    @media (max-width: 640px) {
+      h1 { font-size: 3rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 800px) {
+      .bar { width: calc(100% - 1.2rem); min-height: 3.4rem; gap: 0.6rem; }
+      .brand { font-size: 1.05rem; }
+      .help-btn { top: 4.2rem; left: 0.7rem; }
+      .sky-hint {
+        top: 6.8rem;
+        left: 0.7rem;
+        width: min(16.5rem, calc(100% - 1.4rem));
+        font-size: 0.95rem;
+      }
+      #sheet { left: 0; right: 0; bottom: 0; padding: 0.5rem 1rem 1.6rem; }
+      #about { padding: 1.1rem 1rem 2rem; }
+      #about .section-head { margin-bottom: 1rem; }
+      #about .section-head p, #about .about-grid p { font-size: 1.02rem; }
+      #about .portrait img { max-height: 48vh; }
+      .reel-stage { height: min(42vh, 320px); min-height: 180px; }
+      body.is-work #sheet,
+      body.is-work #work,
+      body.is-work #studios { overflow: auto; }
+      body.is-work #sheet-close { top: 0.7rem; right: 0.7rem; z-index: 400; }
+      body.is-reading .orbit-back {
+        top: auto;
+        bottom: 0.7rem;
+        right: 0.7rem;
+        left: 0.7rem;
+        z-index: 400;
+        text-align: center;
+      }
+      body.is-work .orbit-ring .card.is-held {
+        top: 0;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      body.is-work .orbit-ring .card.is-held::before {
+        grid-column: 1;
+        grid-row: 1;
+        border-right: 0;
+        border-bottom: 1px solid rgba(243, 230, 196, 0.28);
+      }
+      body.is-work .orbit-ring .card.is-held .detail {
+        grid-column: 1;
+        grid-row: 1;
+        max-height: none;
+        padding: 3.2rem 1rem 0.8rem;
+      }
+      body.is-work .orbit-ring .card.is-held h3 { font-size: 1.35rem; }
+      body.is-work .orbit-ring .card.is-held .detail p { font-size: 1rem; }
+      body.is-work .orbit-ring .card.is-held .stage {
+        grid-column: 1;
+        grid-row: 2;
+        width: calc(100vw - 1.2rem);
+        height: min(46vh, 380px);
+      }
+      body.is-work .orbit-ring .card.is-held .shot-bar {
+        grid-column: 1;
+        grid-row: 3;
+        width: calc(100vw - 1.2rem);
+        height: 2.75rem;
+        margin: 0.3rem auto 4.2rem;
+      }
+      body.is-work .orbit-ring .card.is-held .shot-bar button {
+        font-size: 1.05rem;
+        padding: 0.45rem 0.2rem;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <script>
+    (function () {
+      var origin = encodeURIComponent(location.origin);
+      function frame(id, src) {
+        var el = document.createElement("iframe");
+        el.id = id;
+        el.title = "";
+        el.setAttribute("aria-hidden", "true");
+        el.allow = "autoplay; encrypted-media";
+        el.src = src + "&origin=" + origin;
+        document.body.appendChild(el);
+      }
+      frame("cosmos-player", "https://www.youtube.com/embed/Teii2-cIqAI?autoplay=1&mute=1&loop=1&playlist=Teii2-cIqAI&start=28&controls=0&modestbranding=1&rel=0&playsinline=1&enablejsapi=1");
+      frame("page-player", "https://www.youtube.com/embed/-9lky-djA7w?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&enablejsapi=1");
+    })();
+  </script>
+  <div class="intro" id="intro">
+    <p class="intro-line" id="intro-line"><span id="intro-text">Welcome to Ranjana's World</span></p>
+  </div>
+  <canvas id="universe" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="bar">
+      <a class="brand" href="#top">Ranjana Gaur</a>
+      <nav id="nav" class="nav-links" aria-label="Page">
+        <a href="#about" data-orbit="about">About Ranjana</a>
+        <a href="#work" data-orbit="work">Work</a>
+        <a href="#studios" data-orbit="studios">Studios</a>
+        <a href="#experience" data-orbit="teaching">Teaching</a>
+        <a href="#leadership" data-orbit="tedx">TEDx</a>
+        <a href="#beyond" data-orbit="beyond">Beyond the timetable</a>
+        <a href="#education" data-orbit="education">Education</a>
+        <a href="#record" data-orbit="record">Credentials</a>
+        <a href="https://github.com/ranjanagaur" rel="noopener">GitHub</a>
+        <a href="#contact" data-orbit="contact">Contact</a>
+      </nav>
+      <button type="button" class="mail-btn sound-btn" id="sound" aria-pressed="true">Sound</button>
+      <a class="mail-btn" href="mailto:gaur2693@gmail.com">Email</a>
+      <button class="menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </header>
+      <button type="button" class="help-btn" id="help" aria-expanded="false" aria-controls="sky-hint">Help</button>
+      <p class="sky-hint" id="sky-hint">Click a planet to visit it. Drag the sky to look around. Work and Studios are two orbits. They travel from left to right. Click one to stop and read it.</p>
+  <div id="sheet">
+    <button type="button" id="sheet-close">Close</button>
+  </div>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="name">
+        <canvas id="galaxy" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <p class="hero-hello">I teach, and I build</p>
+          <h1 id="name">Ranjana<br>Gaur</h1>
+          <p class="hero-role">Artificial intelligence, at DPS Sushant Lok</p>
+          <p class="hero-line">The class did not have these tools, so I built them. One client platform is open today.</p>
+        </div>
+        <nav class="system" aria-label="Sections">
+          <button type="button" class="planet sun" data-orbit="about" aria-pressed="false" aria-label="About Ranjana"><span class="body"></span><span class="pname">About Ranjana</span></button>
+          <button type="button" class="planet saturn" data-orbit="work" aria-pressed="false" aria-label="Work"><span class="body"></span><span class="pname">Work</span></button>
+          <button type="button" class="planet studios" data-orbit="studios" aria-pressed="false" aria-label="Studios"><span class="body"></span><span class="pname">Studios</span></button>
+          <button type="button" class="planet earth" data-orbit="teaching" aria-pressed="false" aria-label="Teaching"><span class="body"></span><span class="pname">Teaching</span></button>
+          <button type="button" class="planet moon" data-orbit="tedx" aria-pressed="false" aria-label="TEDx"><span class="body"></span><span class="pname">TEDx</span></button>
+          <button type="button" class="planet beyond" data-orbit="beyond" aria-pressed="false" aria-label="Beyond the timetable"><span class="body"></span><span class="pname">Beyond the timetable</span></button>
+          <button type="button" class="planet mars" data-orbit="education" aria-pressed="false" aria-label="Education"><span class="body"></span><span class="pname">Education</span></button>
+          <button type="button" class="planet ice" data-orbit="record" aria-pressed="false" aria-label="Credentials"><span class="body"></span><span class="pname">Credentials</span></button>
+          <button type="button" class="planet contact" data-orbit="contact" aria-pressed="false" aria-label="Contact"><span class="body"></span><span class="pname">Contact</span></button>
+        </nav>
+      </section>
+
+      <section id="about" class="orbit" data-orbit="about" hidden aria-labelledby="about-title">
+        <div class="section-head">
+          <h2 id="about-title" data-letters>About Ranjana</h2>
+          <p>I teach artificial intelligence at Delhi Public School, Sushant Lok, and I build the tools the class did not have.</p>
+        </div>
+        <div class="about-grid">
+          <div>
+            <p>I have taught in CBSE schools since 2020, and before that I taught computers in Delhi. I hold an M.C.A. and an M.Ed., and I am CTET and HTET qualified.</p>
+            <div class="badges" aria-label="Selected badges">
+              <img src="images/mie.png" alt="Microsoft Innovative Educator badge">
+              <img src="images/ai-aware.png" alt="Intel AI for All, AI Aware 2023 badge for Ranjana Gaur">
+              <img src="images/ai-appreciate.png" alt="Intel AI for All, AI Appreciate 2023 badge for Ranjana Gaur">
+            </div>
+            <aside class="note">
+              <strong>Open to</strong>
+              A school that wants its AI practicals designed properly, or a team that wants the person who shipped Enterprise Connect.
+            </aside>
+          </div>
+          <figure class="portrait">
+            <img src="images/stage.jpg" alt="Ranjana Gaur speaking on stage at DPS Sushant Lok">
+          </figure>
+        </div>
+      </section>
+
+      <section class="expertise orbit" data-orbit="work" hidden aria-labelledby="work-lines">
+        <h2 id="work-lines" class="spread letters" aria-label="The work">
+          <span>T</span><span>H</span><span>E</span><span>W</span><span>O</span><span>R</span><span>K</span>
+        </h2>
+        <a href="#work" data-orbit="work">
+          <div>
+            <strong>Enterprise Connect</strong>
+            <p>A company registers. The employee desk reads the same record. The public site is live, and it is not a bank.</p>
+          </div>
+          <span class="num">01</span>
+        </a>
+        <a href="#studios" data-orbit="studios">
+          <div>
+            <strong>Eighteen studios</strong>
+            <p>Class XII applications for Gurugram, including AirScope. Each one says where the data came from, and where the model loses.</p>
+          </div>
+          <span class="num">02</span>
+        </a>
+        <a href="#experience" data-orbit="teaching">
+          <div>
+            <strong>The classroom</strong>
+            <p>Classes IX–XII, artificial intelligence, Delhi Public School, Sushant Lok.</p>
+          </div>
+          <span class="num">03</span>
+        </a>
+        <a href="#leadership" data-orbit="tedx">
+          <div>
+            <strong>TEDx DPSSL Youth</strong>
+            <p>Core committee for “Labyrinth of Light”, from the posters to the control room.</p>
+          </div>
+          <span class="num">04</span>
+        </a>
+        <a href="#record" data-orbit="record">
+          <div>
+            <strong>The record</strong>
+            <p>M.C.A., M.Ed., CTET, and Microsoft Innovative Educator Expert. The scans open when you ask.</p>
+          </div>
+          <span class="num">05</span>
+        </a>
+      </section>
+
+      <section id="work" class="orbit" data-orbit="work" hidden aria-labelledby="work-title">
+        <div class="section-head">
+          <h2 id="work-title"><span class="index-no">02</span>Work</h2>
+          <p>Enterprise Connect is live. The public site uses demonstration data. It is not a bank.</p>
+        </div>
+        <div class="work-dock">
+          <p class="links" style="margin:0 0 0.6rem"><a href="https://github.com/ranjanagaur/enterprise-client-lifecycle-management" rel="noopener">Repository</a></p>
+          <p class="turn-hint">These travel from left to right. Click one to stop and read it. The link sits under the note.</p>
+          <div class="ring-controls">
+            <button type="button" class="orbit-back" id="work-play">Back to the orbit</button>
+            <button type="button" class="orbit-prev" id="work-prev">Previous</button>
+            <button type="button" class="orbit-next" id="work-next">Next</button>
+          </div>
+        </div>
+        <div class="grid orbit-ring" id="work-ring">
+          <article class="card" data-kind="shipped" data-pages="customer">
+            <span class="domain">Customer</span>
+            <h3>Customer portal</h3>
+            <p>A company registers, completes the sample questionnaire, and sends documents for review. The public site uses demonstration data. It is not a bank.</p>
+            <span class="tag"><a href="https://enterprise-clm-customer-portal.vercel.app" rel="noopener">Open the customer portal</a></span>
+            <img class="shot" src="images/portals/customer/05-overview.jpg" alt="Enterprise Connect customer portal overview">
+          </article>
+          <article class="card" data-kind="shipped" data-pages="employee">
+            <span class="domain">Employee</span>
+            <h3>Employee desk</h3>
+            <p>The reviewer opens the same case, reads the documents, and records a demonstration risk score. The public desk and the local book are not the same database.</p>
+            <span class="tag"><a href="https://enterprise-clm-employee-portal.vercel.app" rel="noopener">Open the employee desk</a></span>
+            <img class="shot" src="images/portals/employee/01-sign-in.jpg" alt="Enterprise Connect employee desk sign-in">
+          </article>
+        </div>
+      </section>
+
+      <section id="studios" class="orbit" data-orbit="studios" hidden aria-labelledby="studios-title">
+        <div class="section-head">
+          <h2 id="studios-title"><span class="index-no">03</span>Studios</h2>
+          <p>Eighteen class applications. Each one says where the data came from, and where the model loses.</p>
+        </div>
+        <div class="work-dock">
+          <div class="filters" role="toolbar" aria-label="Filter studios">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="scored" aria-pressed="false">Scored against a baseline</button>
+            <button type="button" data-filter="map" aria-pressed="false">Maps</button>
+            <button type="button" data-filter="campus" aria-pressed="false">School campus</button>
+            <button type="button" data-filter="limit" aria-pressed="false">Limit written on the page</button>
+          </div>
+          <p class="turn-hint">The studios travel from left to right. Click one to stop and read it. Previous and Next walk its screens.</p>
+          <div class="ring-controls">
+            <button type="button" class="orbit-back" id="studio-play">Back to the orbit</button>
+            <button type="button" class="orbit-prev" id="studio-prev">Previous project</button>
+            <button type="button" class="orbit-next" id="studio-next">Next project</button>
+          </div>
+        </div>
+        <div class="grid orbit-ring" id="projects">
+          <article class="card" data-kind="scored">
+            <span class="domain">Air</span>
+            <h3>AirScope</h3>
+            <p>Next-day PM2.5 for Gurugram sampling zones, from the public CAMS atmospheric model. On the held-out days, linear regression MAE is 22.61 against a historical-mean MAE of 43.59. The screen calls it model air, not a CPCB station forecast.</p>
+            <span class="tag">Beats the mean. Still not a city monitor.</span>
+            <img class="shot" src="images/studios/airscope.jpg" alt="AirScope screen showing daily mean PM2.5 by Gurugram sampling zone">
+          </article>
+          <article class="card" data-kind="map">
+            <span class="domain">Mobility</span>
+            <h3>TrafficPulse</h3>
+            <p>OpenStreetMap road centres as a map of Gurugram. Vehicle counts are typed in by the group. The map is not treated as traffic volume.</p>
+            <span class="tag">A context map. The counts were collected.</span>
+            <img class="shot" src="images/studios/trafficpulse.jpg" alt="TrafficPulse screen showing the Gurugram road map">
+          </article>
+          <article class="card" data-kind="map limit">
+            <span class="domain">Mobility</span>
+            <h3>TransitWise</h3>
+            <p>A community GTFS build: 1,117 stops, 148 routes, 3,124 scheduled trips. A model of trips at a stop is almost the same as predicting the average, so the useful page is the stop map.</p>
+            <span class="tag">Schedule, not passenger counts</span>
+            <img class="shot" src="images/studios/transitwise.jpg" alt="TransitWise screen showing stops, routes and scheduled trips">
+          </article>
+          <article class="card" data-kind="limit">
+            <span class="domain">Infrastructure</span>
+            <h3>RoadCare AI</h3>
+            <p>Measures a road photograph with OpenCV. A damage class is stored only when the group assigns it. There is no accuracy number, because there is no held-out confusion matrix yet.</p>
+            <span class="tag">Measurement, not a trained detector</span>
+            <img class="shot" src="images/studios/roadcare.jpg" alt="RoadCare AI screen for measuring a road photograph">
+          </article>
+          <article class="card" data-kind="limit">
+            <span class="domain">Water</span>
+            <h3>RainRoute</h3>
+            <p>Daily rainfall for sampling zones, with IMD-style bands. The random forest does not beat yesterday’s rainfall or the historical mean. Waterlogging is a separate observation log.</p>
+            <span class="tag">Model loses to persistence</span>
+            <img class="shot" src="images/studios/rainroute.jpg" alt="RainRoute screen showing daily rainfall by sampling zone">
+          </article>
+          <article class="card" data-kind="scored">
+            <span class="domain">Water</span>
+            <h3>JalTrack</h3>
+            <p>Central Ground Water Board levels in the Gurugram area, from the mid-1990s to 2024. Linear regression test MAE is 4.19 metres, better than the mean. Municipal supply hours are a different file, and the easier validation score is not the result to quote.</p>
+            <span class="tag">Groundwater, not supply hours</span>
+            <img class="shot" src="images/studios/jaltrack.jpg" alt="JalTrack screen showing mean groundwater level by sampling zone">
+          </article>
+          <article class="card" data-kind="map">
+            <span class="domain">Waste</span>
+            <h3>CleanGurugram</h3>
+            <p>Seventy public bins and recycling points from OpenStreetMap, plus a log for waste the group actually sees. Those points are not a census of the city’s waste.</p>
+            <span class="tag">Amenities plus a collection form</span>
+            <img class="shot" src="images/studios/cleangurugram.jpg" alt="CleanGurugram screen showing public bins and a collection log">
+          </article>
+          <article class="card" data-kind="map">
+            <span class="domain">Environment</span>
+            <h3>GreenMap AI</h3>
+            <p>Parks, grass, forest and woodland centres from OpenStreetMap. Area and NDVI were not calculated, and the application says so instead of drawing a satellite layer it does not have.</p>
+            <span class="tag">No invented green-cover percentage</span>
+            <img class="shot" src="images/studios/greenmap.jpg" alt="GreenMap AI screen showing parks and woodland from OpenStreetMap">
+          </article>
+          <article class="card" data-kind="scored campus">
+            <span class="domain">Campus</span>
+            <h3>ClassSense</h3>
+            <p>A public house-energy series from Belgium, used to practise a next-hour forecast. Test MAE is 35.39 against a baseline of 49.93. Classroom meters at school are an empty slot, not this file.</p>
+            <span class="tag">Reference series, labelled as one</span>
+            <img class="shot" src="images/studios/classsense.jpg" alt="ClassSense screen showing the next-hour energy forecast">
+          </article>
+          <article class="card" data-kind="campus limit">
+            <span class="domain">Campus</span>
+            <h3>FoodWise</h3>
+            <p>Preparation, served quantity and leftovers for the canteen. No model is fitted until the school’s own rows exist.</p>
+            <span class="tag">Collection before prediction</span>
+            <img class="shot" src="images/studios/foodwise.jpg" alt="FoodWise screen for canteen preparation, served quantity and leftovers">
+          </article>
+          <article class="card" data-kind="scored campus">
+            <span class="domain">Campus</span>
+            <h3>LibraryLens</h3>
+            <p>TF-IDF recommendations over Open Library works. Precision@5 is 0.259, and “precision” here means a shared subject, not a student’s taste. The school shelf is a separate import.</p>
+            <span class="tag">Subject match, not a preference score</span>
+            <img class="shot" src="images/studios/librarylens.jpg" alt="LibraryLens screen showing book recommendations">
+          </article>
+          <article class="card" data-kind="campus limit">
+            <span class="domain">Campus</span>
+            <h3>AquaClass</h3>
+            <p>Litres by school block, once the school records them. The city groundwater file is not reused as if it were a school meter.</p>
+            <span class="tag">Waiting on school readings</span>
+            <img class="shot" src="images/studios/aquaclass.jpg" alt="AquaClass screen for litres recorded by school block">
+          </article>
+          <article class="card" data-kind="limit">
+            <span class="domain">Waste</span>
+            <h3>BinSmart</h3>
+            <p>A waste photograph can be inspected. A class is recorded only when a student assigns it. The page does not invent a segregation label.</p>
+            <span class="tag">No accuracy until labels exist</span>
+            <img class="shot" src="images/studios/binsmart.jpg" alt="BinSmart screen for inspecting a waste photograph">
+          </article>
+          <article class="card" data-kind="limit">
+            <span class="domain">Environment</span>
+            <h3>PlantPal</h3>
+            <p>Looks at a leaf photograph and keeps the limits of that method on the page. It does not name a disease.</p>
+            <span class="tag">Description, not a diagnosis</span>
+            <img class="shot" src="images/studios/plantpal.jpg" alt="PlantPal screen for looking at a leaf photograph">
+          </article>
+          <article class="card" data-kind="map">
+            <span class="domain">Environment</span>
+            <h3>DustWatch</h3>
+            <p>Construction land-use centres from OpenStreetMap, kept separate from AirScope’s pollutants. It is not a PM2.5 monitor.</p>
+            <span class="tag">Land use, not dust concentration</span>
+            <img class="shot" src="images/studios/dustwatch.jpg" alt="DustWatch screen showing construction land-use centres">
+          </article>
+          <article class="card" data-kind="campus limit">
+            <span class="domain">Campus</span>
+            <h3>ShopSmart</h3>
+            <p>Weekly units from a public UK online retailer, short on purpose. The historical mean beats the regression. A Gurugram shop would need its own sales file before anyone talked about stock.</p>
+            <span class="tag">The mean wins. Not for ordering.</span>
+            <img class="shot" src="images/studios/shopsmart.jpg" alt="ShopSmart screen showing weekly units against the historical mean">
+          </article>
+          <article class="card" data-kind="map">
+            <span class="domain">Environment</span>
+            <h3>ParkPulse</h3>
+            <p>Parks and gardens from OpenStreetMap. Visitor numbers stay at zero until the group observes them. Park centres are not footfall.</p>
+            <span class="tag">Places, not visitors</span>
+            <img class="shot" src="images/studios/parkpulse.jpg" alt="ParkPulse screen showing parks and gardens">
+          </article>
+          <article class="card" data-kind="limit">
+            <span class="domain">Civic</span>
+            <h3>CivicVoice</h3>
+            <p>Sorts a typed complaint with keywords the student can see. Saving it does not file anything with MCG or GMDA. It is a rule, not a trained text model.</p>
+            <span class="tag">Visible rules. Nothing is filed with an authority.</span>
+            <img class="shot" src="images/studios/civicvoice.jpg" alt="CivicVoice screen for sorting a typed complaint with visible keywords">
+          </article>
+        </div>
+        <details class="kits">
+          <summary>Also this session: 20 CBSE capstone kits, same rule on evidence</summary>
+          <p style="color:var(--muted);margin:0.8rem 0 0">Each kit has a local application, a report, a logbook and a three-minute script. Trained scores are quoted only from that project’s metrics file. Picture pages describe what they measure. They do not invent a field diagnosis.</p>
+          <ul class="kit-list">
+            <li><strong>AgriVision</strong><span>crop-symptom table, separate from a leaf picture that does not name a disease</span></li>
+            <li><strong>WasteWise AI</strong><span>sorting-floor descriptions, with an impact calculator marked as assumed factors</span></li>
+            <li><strong>AquaGuard</strong><span>water leakage</span></li>
+            <li><strong>AirSense</strong><span>air quality</span></li>
+            <li><strong>FreshCheck</strong><span>food freshness</span></li>
+            <li><strong>SmartIrrigate</strong><span>irrigation advice</span></li>
+            <li><strong>RoadEye</strong><span>road damage</span></li>
+            <li><strong>SignBridge</strong><span>sign language</span></li>
+            <li><strong>SoundAware</strong><span>environmental sound</span></li>
+            <li><strong>AccessAI</strong><span>inclusive learning</span></li>
+            <li><strong>BookWise</strong><span>library recommendation</span></li>
+            <li><strong>EcoTrack</strong><span>energy use</span></li>
+            <li><strong>FloodWatch</strong><span>flood risk</span></li>
+            <li><strong>BioScan</strong><span>biodiversity</span></li>
+            <li><strong>TrafficPulse</strong><span>traffic analytics</span></li>
+            <li><strong>LearnPath</strong><span>learning resources</span></li>
+            <li><strong>CivicAssist</strong><span>public grievances</span></li>
+            <li><strong>TransitWise</strong><span>transport demand</span></li>
+            <li><strong>SolarSense</strong><span>solar performance</span></li>
+            <li><strong>ReliefRoute</strong><span>disaster-relief planning</span></li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="orbit" data-orbit="work" hidden aria-labelledby="practice-title">
+        <details>
+          <summary id="practice-title">How a practical is allowed to finish</summary>
+        <div class="practice">
+          <article>
+            <h3>A baseline sits next to the model</h3>
+            <p>Historical mean, and persistence where the series is daily. If the model loses, the report says the mean is the better answer. RainRoute, TransitWise and ShopSmart are taught that way.</p>
+          </article>
+          <article>
+            <h3>The file’s name stays on the chart</h3>
+            <p>CAMS air is not a CPCB monitor. A Belgian house is not a DPS classroom. A UK shop is not a store in Gurugram. Students may not rename the source in the viva.</p>
+          </article>
+          <article>
+            <h3>Missing rows stay missing</h3>
+            <p>Where the public source does not exist, the app asks the group to collect. It does not fill Gurugram with made-up ward data, visitor counts or supply hours.</p>
+          </article>
+        </div>
+        </details>
+      </section>
+
+      <section id="experience" class="orbit" data-orbit="teaching" hidden aria-labelledby="exp-title">
+        <div class="section-head">
+          <h2 id="exp-title"><span class="index-no">04</span>Experience</h2>
+          <p>Schools in Gurugram and Delhi, from computer applications in the middle school to artificial intelligence in Classes XI and XII.</p>
+        </div>
+        <div class="timeline">
+          <article class="job">
+            <div class="when">July 2025 to present</div>
+            <div>
+              <h3>TGT Artificial Intelligence</h3>
+              <p class="org">Delhi Public School, Sushant Lok, Gurugram</p>
+              <ul>
+                <li>Teach AI for Classes IX–XII, and taught ICT for Class VIII, on the CBSE AI curriculum.</li>
+                <li>Designed this session’s Class XII capstone studio: 18 Gurugram applications and 20 CBSE kits, with logbooks, reports, data notes and viva questions.</li>
+                <li>Core committee, TEDx DPSSL Youth. Social media photography, updates and reports for the senior wing, Classes IX–XII.</li>
+                <li>Took the Class XI AI batch to the AI Impact Festival 2025. The day was the stalls and the conversations. The point was what came back to class.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="job">
+            <div class="when">Dec 2021 to July 2025</div>
+            <div>
+              <h3>TGT Computer Science and AI</h3>
+              <p class="org">DPSG Palam Vihar, Gurugram</p>
+              <ul>
+                <li>Taught AI for Classes IX–X and IT for Classes VI–VIII.</li>
+                <li>Wrote AI, ICT and Computer Applications booklets, worksheets and assessments.</li>
+                <li>Designed e-posters, invitations and promotional material in Canva and Runway ML, and managed school social media.</li>
+                <li>Result analysis and report cards for Classes VI–X. Class teacher of Class VIII. SEE Learning and Citizenship educator. Club coordinator. Exam logistics, attendance and seating plans.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="job">
+            <div class="when">Mar 2021 to Dec 2021</div>
+            <div>
+              <h3>PGT Computer Science</h3>
+              <p class="org">Delhi International School, Sector 23, Dwarka</p>
+              <ul>
+                <li>Taught Informatics Practices for Class XI and IT for Classes IX–X, with practical programming in Python.</li>
+                <li>Managed digital content and the school’s online presence.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="job">
+            <div class="when">Feb 2020 to Mar 2021</div>
+            <div>
+              <h3>TGT Computer Science</h3>
+              <p class="org">St. PBN Public School, Gurugram</p>
+              <ul>
+                <li>Taught Computer Applications for Classes VI–X: Python, HTML and MS Office.</li>
+                <li>Set practical projects and interactive assignments.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="job">
+            <div class="when">Oct 2017 to May 2018</div>
+            <div>
+              <h3>PGT Computer Teacher</h3>
+              <p class="org">GVIPS, Delhi</p>
+              <ul>
+                <li>Computer science teaching in Delhi, before the move into CBSE schools in Gurugram.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="leadership" class="orbit" data-orbit="tedx" hidden aria-labelledby="lead-title">
+        <div class="section-head">
+          <h2 id="lead-title"><span class="index-no">05</span>TEDx</h2>
+        </div>
+        <div class="reel" id="gallery-slider" aria-roledescription="carousel" aria-label="TEDx photographs">
+          <div class="reel-stage">
+<figure class="is-shown">
+          <img src="images/tedx.jpg" alt="Ranjana Gaur beside the TEDx sign at DPS Sushant Lok, Gurugram">
+          <figcaption>Beside the TEDx letters</figcaption>
+        </figure>
+<figure>
+            <img src="images/speaking.jpg" alt="Ranjana Gaur speaking on the TEDx DPSSL Youth stage">
+            <figcaption>On stage, TEDx DPSSL Youth</figcaption>
+          </figure>
+<figure class="mid">
+            <img src="images/tedx-letters.jpg" alt="Ranjana Gaur on stage beside the TEDx DPSSL letters">
+            <figcaption>On stage, with the TEDx letters</figcaption>
+          </figure>
+<figure class="low">
+            <img src="images/labyrinth.jpg" alt="Ranjana Gaur on stage at the TEDx DPSSL Youth pre-event, Labyrinth of Light">
+            <figcaption>Pre-event, Labyrinth of Light</figcaption>
+          </figure>
+<figure class="mid">
+            <img src="images/control-room.jpg" alt="Ranjana Gaur backstage in the TEDx control room">
+            <figcaption>Backstage, in the control room</figcaption>
+          </figure>
+<figure>
+            <img src="images/tedx-countdown.jpg" alt="Ranjana Gaur holding a handmade TEDx DPSSL Youth countdown poster">
+            <figcaption>Thirty days to TEDx DPSSL Youth</figcaption>
+          </figure>
+<figure class="mid">
+            <img src="images/will-davis.jpg" alt="Group photograph at the TEDx information session with Will Davis on 4 November 2025">
+            <figcaption>Information session with Will Davis, 4 November 2025</figcaption>
+          </figure>
+            <button type="button" class="reel-arrow prev" data-dir="-1" aria-label="Previous photograph">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="reel-arrow next" data-dir="1" aria-label="Next photograph">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <p class="reel-caption" aria-live="polite"></p>
+          <p class="reel-count"></p>
+        </div>
+        <div class="lead-grid">
+          <article class="lead-main">
+            <h3>TEDx DPSSL Youth</h3>
+            <p>Core committee for the school’s TEDx, theme “Labyrinth of Light”. The work ran from the 4 November 2025 information session with TEDx Director Will Davis through to the event itself: stage look, digital posters, invitations, social creatives, menu layouts, backstage flow and the control room.</p>
+            <p style="margin-top:0.7rem">The stage included N. K. Singh, Amod K. Kanth and Sanjiv Kaura, with educators, psychologists, entrepreneurs and student speakers. Capt. (Retd.) Rekha Kapoor, Vice Principal, wrote a letter of appreciation for the contribution to TEDx DPSSL Youth 2026.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="beyond" class="orbit" data-orbit="beyond" hidden aria-labelledby="beyond-title">
+        <div class="section-head">
+          <h2 id="beyond-title"><span class="index-no">06</span>Beyond the timetable</h2>
+        </div>
+        <div class="reel" id="beyond-slider" aria-roledescription="carousel" aria-label="Photographs beyond the timetable">
+          <div class="reel-stage">
+<figure class="is-shown">
+            <img src="images/podium.jpg" alt="Ranjana Gaur at the lectern at Delhi Public School Sushant Lok">
+            <figcaption>At the lectern, DPS Sushant Lok</figcaption>
+          </figure>
+<figure>
+            <img src="images/computer-lab.jpg" alt="Ranjana Gaur in the school computer lab">
+            <figcaption>In the computer lab</figcaption>
+          </figure>
+<figure>
+            <img src="images/crypt-2025.jpg" alt="Ranjana Gaur outside Delhi Public School Sushant Lok at Crypt 2025">
+            <figcaption>Crypt 2025, DPS Sushant Lok</figcaption>
+          </figure>
+<figure>
+            <img src="images/interschool.jpg" alt="Ranjana Gaur at the Interschool IT event">
+            <figcaption>Interschool IT event</figcaption>
+          </figure>
+<figure class="mid">
+            <img src="images/it-event.jpg" alt="Ranjana Gaur with students holding trophies at an IT event">
+            <figcaption>With students at an IT event</figcaption>
+          </figure>
+<figure class="low">
+            <img src="images/training-laptops.jpg" alt="Ranjana Gaur with colleagues at laptops during a training session">
+            <figcaption>Training session</figcaption>
+          </figure>
+<figure class="low">
+            <img src="images/training-table.jpg" alt="Ranjana Gaur with colleagues around a table during a training session">
+            <figcaption>Training session</figcaption>
+          </figure>
+<figure class="mid">
+            <img src="images/carnival-sign.jpg" alt="Ranjana Gaur beside the Christmas Carnival display at school">
+            <figcaption>Winter Carnival at school</figcaption>
+          </figure>
+<figure>
+            <img src="images/carnival-sleigh.jpg" alt="Ranjana Gaur arranging the Winter Carnival display at school">
+            <figcaption>Winter Carnival at school</figcaption>
+          </figure>
+<figure class="mid">
+            <img src="images/school-entrance.jpg" alt="Ranjana Gaur with colleagues at the school entrance">
+            <figcaption>At school</figcaption>
+          </figure>
+<figure>
+            <img src="images/festival-stall.jpg" alt="Class XI students at a stall during the AI Impact Festival 2025, with Ranjana Gaur">
+            <figcaption>At a stall, AI Impact Festival 2025</figcaption>
+          </figure>
+<figure>
+            <img src="images/festival-batch.jpg" alt="Ranjana Gaur with the Class XI AI batch at the AI Impact Festival 2025">
+            <figcaption>With the Class XI AI batch</figcaption>
+          </figure>
+<figure>
+            <img src="images/festival-hall.jpg" alt="Ranjana Gaur at the AI Impact Festival 2025">
+            <figcaption>The same day, in the hall</figcaption>
+          </figure>
+            <button type="button" class="reel-arrow prev" data-dir="-1" aria-label="Previous photograph">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="reel-arrow next" data-dir="1" aria-label="Next photograph">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <p class="reel-caption" aria-live="polite"></p>
+          <p class="reel-count"></p>
+        </div>
+        <div class="lead-grid">
+          <div class="lead-side">
+            <article>
+              <h3>School digital desk</h3>
+              <p>Social media incharge and event photographer. Outreach for the senior wing, and the posters and invitations that go with a school calendar.</p>
+            </article>
+            <article>
+              <h3>Student platforms</h3>
+              <p>ICT and AI clubs, exhibitions, and the AI Impact Festival 2025 with the Class XI batch. SEE Learning certification from Emory University, and Citizenship educator at DPSG.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <details class="record orbit" id="record" data-orbit="record" hidden>
+        <summary>The record, if an interviewer wants it</summary>
+      <section id="credentials" aria-labelledby="cred-title">
+        <div class="section-head">
+          <h2 id="cred-title"><span class="index-no">06</span>Credentials</h2>
+          <p>Eligibility, Microsoft, AI programmes, and the workshops named on the certificates. The scans are under Certificates.</p>
+        </div>
+        <div class="cred-groups">
+          <details class="fold">
+            <summary>Eligibility</summary>
+            <div class="cred"><div><b>CTET, CBSE</b><span>PRT 103/150 and TGT 97/150, December 2019.</span></div><time>2019</time></div>
+            <div class="cred"><div><b>HTET, HBSE</b><span>TGT English, 99/150.</span></div><time>2019</time></div>
+            <div class="cred"><div><b>AWES</b><span>Qualified for PRT.</span></div><time>PRT</time></div>
+            <div class="cred"><div><b>OLET, M.C.A. entrance</b><span>23rd rank.</span></div><time>Rank 23</time></div>
+          </details>
+          <details class="fold">
+            <summary>Microsoft</summary>
+            <div class="cred"><div><b>Microsoft Innovative Educator Expert</b><span>2023–24, 2024–25 and 2025–26. The 2025–26 badge is on <a href="https://credly.com/badges/0cb9be1c-045c-4a00-b2e5-2720692e75ba" rel="noopener">Credly</a>.</span></div><time>2023–2026</time></div>
+            <details class="cred-line">
+              <summary><div><b>21st Century Learning Design</b><span>Microsoft Learn, 7 hours.</span></div><time>25 May 2023</time></summary>
+              <figure class="scan"><img src="images/certificates/17-21st-century.jpg" alt="Microsoft Learn certificate for 21st century learning design, 25 May 2023"><figcaption>21st Century Learning Design, Microsoft Learn, 25 May 2023</figcaption></figure>
+            </details>
+            <details class="cred-line">
+              <summary><div><b>Office 365 Teacher Academy</b><span>Microsoft Learn, 8 hours.</span></div><time>19 May 2023</time></summary>
+              <figure class="scan"><img src="images/certificates/18-office-365.jpg" alt="Microsoft Learn certificate for Office 365 Teacher Academy, 19 May 2023"><figcaption>Office 365 Teacher Academy, Microsoft Learn, 19 May 2023</figcaption></figure>
+            </details>
+            <details class="cred-line">
+              <summary><div><b>Minecraft: Education Edition, Teacher Academy</b><span>Microsoft Learn, 11 hours.</span></div><time>17 Dec 2022</time></summary>
+              <figure class="scan"><img src="images/certificates/19-minecraft.jpg" alt="Microsoft certificate for Minecraft Education Edition Teacher Academy, 17 December 2022"><figcaption>Minecraft: Education Edition, Teacher Academy, 17 December 2022</figcaption></figure>
+            </details>
+          </details>
+          <details class="fold">
+            <summary>Artificial intelligence</summary>
+            <details class="cred-line">
+              <summary><div><b>Empowering Teachers with AI, and Phase II</b><span>NCERT programme. Both certificates are dated 13 January 2026.</span></div><time>Jan 2026</time></summary>
+              <figure class="scan"><img src="images/certificates/01-empowering-ai.jpg" alt="NCERT certificate for Empowering Teachers with Artificial Intelligence, awarded to Ranjana Gaur on 13 January 2026"><figcaption>Empowering Teachers with AI, CIET–NCERT, 13 January 2026</figcaption></figure>
+              <figure class="scan"><img src="images/certificates/02-empowering-ai-phase-ii.jpg" alt="NCERT certificate for Empowering Teachers with Artificial Intelligence, Phase II, awarded to Ranjana Gaur on 13 January 2026"><figcaption>Empowering Teachers with AI, Phase II, CIET–NCERT, 13 January 2026</figcaption></figure>
+            </details>
+            <details class="cred-line">
+              <summary><div><b>CBSE capacity building: Python for senior secondary Computer Science</b><span>Two days at Navyug Public School, Sonepat.</span></div><time>5–6 Dec 2025</time></summary>
+              <figure class="scan"><img src="images/certificates/03-python-cbse.jpg" alt="CBSE certificate for a two-day Python training for senior secondary Computer Science, December 2025"><figcaption>Python for senior secondary Computer Science, CBSE, 5–6 December 2025</figcaption></figure>
+            </details>
+            <details class="cred-line">
+              <summary><div><b>AI in Education</b><span>Workshop by Dr. Tapas Badal, Bennett University, 6 hours, while at DPSG Palam Vihar.</span></div><time>28 Mar 2025</time></summary>
+              <figure class="scan"><img src="images/certificates/06-ai-in-education.jpg" alt="DPSG Palam Vihar certificate for the AI in Education workshop on 28 March 2025"><figcaption>AI in Education, Dr. Tapas Badal, DPSG Palam Vihar, 28 March 2025</figcaption></figure>
+            </details>
+            <details class="cred-line">
+              <summary><div><b>Design Thinking and Innovation</b><span>AICTE.</span></div><time>Mar 2025</time></summary>
+              <figure class="scan"><img src="images/certificates/08-design-thinking.jpg" alt="School Innovation Ambassador certificate for Design Thinking and Innovation, issued 28 March 2025"><figcaption>Design Thinking and Innovation, School Innovation Ambassador, 28 March 2025</figcaption></figure>
+            </details>
+            <details class="cred-line">
+              <summary><div><b>Intellectual Property Rights</b><span>AICTE module.</span></div><time>AICTE</time></summary>
+              <figure class="scan"><img src="images/certificates/09-ipr.jpg" alt="School Innovation Ambassador certificate for the Intellectual Property Rights module, issued 28 March 2025"><figcaption>Intellectual Property Rights, School Innovation Ambassador, 28 March 2025</figcaption></figure>
+            </details>
+            <details class="cred-line">
+              <summary><div><b>Intel AI for All</b><span>AI Aware and AI Appreciate stages, with CBSE.</span></div><time>15 Jun 2023</time></summary>
+              <figure class="scan"><img src="images/certificates/23-ai-aware.jpg" alt="Intel AI for All certificate, AI Aware stage, for Ranjana Gaur"><figcaption>Intel AI for All, AI Aware, with CBSE</figcaption></figure>
+              <figure class="scan"><img src="images/certificates/24-ai-appreciate.jpg" alt="Intel AI for All certificate, AI Appreciate stage, for Ranjana Gaur"><figcaption>Intel AI for All, AI Appreciate, with CBSE</figcaption></figure>
+            </details>
+            <details class="cred-line">
+              <summary><div><b>Online training on Artificial Intelligence</b><span>Three days, CBSE in association with IBM.</span></div><time>2–4 Jun 2021</time></summary>
+              <figure class="scan"><img src="images/certificates/22-cbse-ibm-ai.jpg" alt="CBSE certificate of participation for online training on artificial intelligence with IBM, 2–4 June 2021"><figcaption>Online training on Artificial Intelligence, CBSE with IBM, 2–4 June 2021</figcaption></figure>
+            </details>
+          </details>
+          <details class="fold">
+            <summary>School workshops</summary>
+            <details class="cred-line">
+              <summary><div><b>Promoting Mental Health and Wellness among Students</b><span>CBSE, one day at DPS Sushant Lok, and an earlier day at Queen’s Convent School, Rohini.</span></div><time>2026</time></summary>
+              <figure class="scan"><img src="images/certificates/04-mental-health-sushant-lok.jpg" alt="CBSE certificate for Promoting Mental Health and Wellness among Students at DPS Sushant Lok"><figcaption>Promoting Mental Health and Wellness among Students, DPS Sushant Lok, 19 September 2026</figcaption></figure>
+              <figure class="scan"><img src="images/certificates/05-mental-health-rohini.jpg" alt="CBSE certificate for Promoting Mental Health and Wellness among Students at Queen’s Convent School, Rohini"><figcaption>Promoting Mental Health and Wellness among Students, Queen’s Convent School, Rohini, 12 February 2026</figcaption></figure>
+            </details>
+            <details class="cred-line">
+              <summary><div><b>Empowering young minds to be future ready</b><span>Dr. Vinod Kumar, 3 hours, DPSG Palam Vihar.</span></div><time>27 Mar 2025</time></summary>
+              <figure class="scan"><img src="images/certificates/07-future-ready.jpg" alt="DPSG Palam Vihar certificate for Empowering young minds to be future ready, 27 March 2025"><figcaption>Empowering young minds to be future ready, Dr. Vinod Kumar, 27 March 2025</figcaption></figure>
+            </details>
+            <details class="cred-line">
+              <summary><div><b>Competency-based questions</b><span>Dr. Vidhukesh Vimal, 8 hours, DPSG Palam Vihar.</span></div><time>18 Jan 2025</time></summary>
+              <figure class="scan"><img src="images/certificates/10-competency.jpg" alt="DPSG Palam Vihar certificate for the competency-based questions workshop, 18 January 2025"><figcaption>Competency-based questions, Dr. Vidhukesh Vimal, 18 January 2025</figcaption></figure>
+            </details>
+            <details class="cred-line">
+              <summary><div><b>Ethics and Integrity</b><span>Dr. Vidhukesh Vimal, 10 hours, DPSG Palam Vihar.</span></div><time>20–21 Sep 2024</time></summary>
+              <figure class="scan"><img src="images/certificates/11-ethics.jpg" alt="DPSG Palam Vihar certificate for the Ethics and Integrity workshop, 20–21 September 2024"><figcaption>Ethics and Integrity, Dr. Vidhukesh Vimal, 20–21 September 2024</figcaption></figure>
+            </details>
+            <details class="cred-line">
+              <summary><div><b>NCF 2023 and Curriculum Design 2020</b><span>Dr. Vidhukesh Vimal, 8 hours, DPSG Palam Vihar.</span></div><time>20 Jul 2024</time></summary>
+              <figure class="scan"><img src="images/certificates/12-ncf.jpg" alt="DPSG Palam Vihar certificate for NCF 2023 and Curriculum Design 2020, 20 July 2024"><figcaption>NCF 2023 and Curriculum Design 2020, 20 July 2024</figcaption></figure>
+            </details>
+            <details class="cred-line">
+              <summary><div><b>PLDP Summer 2024</b><span>Team building and conflict management, learning outcomes and pedagogies, and art integration. DPSG Palam Vihar.</span></div><time>27–31 May 2024</time></summary>
+              <figure class="scan"><img src="images/certificates/13-pldp-team.jpg" alt="PLDP Summer 2024 certificate for team building and conflict management"><figcaption>PLDP Summer 2024, team building and conflict management, 28 May 2024</figcaption></figure>
+              <figure class="scan"><img src="images/certificates/14-pldp-learning.jpg" alt="PLDP Summer 2024 certificate for learning outcomes and pedagogies"><figcaption>PLDP Summer 2024, learning outcomes and pedagogies, 29 May 2024</figcaption></figure>
+              <figure class="scan"><img src="images/certificates/15-pldp-art.jpg" alt="PLDP Summer 2024 certificate for art integration"><figcaption>PLDP Summer 2024, art integration, 30 May 2024</figcaption></figure>
+            </details>
+            <details class="cred-line">
+              <summary><div><b>SEE Learning</b><span>Emory University.</span></div><time>Emory</time></summary>
+              <figure class="scan"><img src="images/certificates/16-see-learning.jpg" alt="Emory University SEE Learning certificate of completion for Ranjana Gaur"><figcaption>SEE Learning, Emory University, 19 April 2023</figcaption></figure>
+            </details>
+            <details class="cred-line">
+              <summary><div><b>Canva</b><span>School posters, invitations and social media creatives.</span></div><time>Design</time></summary>
+              <figure class="scan"><img src="images/certificates/21-canva.jpg" alt="Microsoft Educator Center certificate for Create and collaborate with Canva, 24 March 2022"><figcaption>Create and collaborate with Canva, Microsoft Educator Center, 24 March 2022</figcaption></figure>
+            </details>
+          </details>
+        </div>
+
+        <details class="fold">
+          <summary>Certificates</summary>
+        <div class="cert-proof">
+          <p class="cert-note">Twenty-four scans from the certificate folder. The CTET scores are listed above. That scan stays off this page, because it prints family names and a roll number. Pay slips are not here.</p>
+          <div class="reel" id="cert-slider">
+            <div class="reel-stage">
+              <figure class="is-shown">
+                <img src="images/certificates/01-empowering-ai.jpg" alt="NCERT certificate for Empowering Teachers with Artificial Intelligence, awarded to Ranjana Gaur on 13 January 2026">
+                <figcaption>Empowering Teachers with AI, CIET–NCERT, 13 January 2026</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/02-empowering-ai-phase-ii.jpg" alt="NCERT certificate for Empowering Teachers with Artificial Intelligence, Phase II, awarded to Ranjana Gaur on 13 January 2026">
+                <figcaption>Empowering Teachers with AI, Phase II, CIET–NCERT, 13 January 2026</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/03-python-cbse.jpg" alt="CBSE certificate for a two-day Python training for senior secondary Computer Science, December 2025">
+                <figcaption>Python for senior secondary Computer Science, CBSE, 5–6 December 2025</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/04-mental-health-sushant-lok.jpg" alt="CBSE certificate for Promoting Mental Health and Wellness among Students at DPS Sushant Lok">
+                <figcaption>Promoting Mental Health and Wellness among Students, DPS Sushant Lok, 19 September 2026</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/05-mental-health-rohini.jpg" alt="CBSE certificate for Promoting Mental Health and Wellness among Students at Queen’s Convent School, Rohini">
+                <figcaption>Promoting Mental Health and Wellness among Students, Queen’s Convent School, Rohini, 12 February 2026</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/06-ai-in-education.jpg" alt="DPSG Palam Vihar certificate for the AI in Education workshop on 28 March 2025">
+                <figcaption>AI in Education, Dr. Tapas Badal, DPSG Palam Vihar, 28 March 2025</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/07-future-ready.jpg" alt="DPSG Palam Vihar certificate for Empowering young minds to be future ready, 27 March 2025">
+                <figcaption>Empowering young minds to be future ready, Dr. Vinod Kumar, 27 March 2025</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/08-design-thinking.jpg" alt="School Innovation Ambassador certificate for Design Thinking and Innovation, issued 28 March 2025">
+                <figcaption>Design Thinking and Innovation, School Innovation Ambassador, 28 March 2025</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/09-ipr.jpg" alt="School Innovation Ambassador certificate for the Intellectual Property Rights module, issued 28 March 2025">
+                <figcaption>Intellectual Property Rights, School Innovation Ambassador, 28 March 2025</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/10-competency.jpg" alt="DPSG Palam Vihar certificate for the competency-based questions workshop, 18 January 2025">
+                <figcaption>Competency-based questions, Dr. Vidhukesh Vimal, 18 January 2025</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/11-ethics.jpg" alt="DPSG Palam Vihar certificate for the Ethics and Integrity workshop, 20–21 September 2024">
+                <figcaption>Ethics and Integrity, Dr. Vidhukesh Vimal, 20–21 September 2024</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/12-ncf.jpg" alt="DPSG Palam Vihar certificate for NCF 2023 and Curriculum Design 2020, 20 July 2024">
+                <figcaption>NCF 2023 and Curriculum Design 2020, 20 July 2024</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/13-pldp-team.jpg" alt="PLDP Summer 2024 certificate for team building and conflict management">
+                <figcaption>PLDP Summer 2024, team building and conflict management, 28 May 2024</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/14-pldp-learning.jpg" alt="PLDP Summer 2024 certificate for learning outcomes and pedagogies">
+                <figcaption>PLDP Summer 2024, learning outcomes and pedagogies, 29 May 2024</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/15-pldp-art.jpg" alt="PLDP Summer 2024 certificate for art integration">
+                <figcaption>PLDP Summer 2024, art integration, 30 May 2024</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/16-see-learning.jpg" alt="Emory University SEE Learning certificate of completion for Ranjana Gaur">
+                <figcaption>SEE Learning, Emory University, 19 April 2023</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/17-21st-century.jpg" alt="Microsoft Learn certificate for 21st century learning design, 25 May 2023">
+                <figcaption>21st Century Learning Design, Microsoft Learn, 25 May 2023</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/18-office-365.jpg" alt="Microsoft Learn certificate for Office 365 Teacher Academy, 19 May 2023">
+                <figcaption>Office 365 Teacher Academy, Microsoft Learn, 19 May 2023</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/23-ai-aware.jpg" alt="Intel AI for All certificate, AI Aware stage, for Ranjana Gaur">
+                <figcaption>Intel AI for All, AI Aware, with CBSE</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/24-ai-appreciate.jpg" alt="Intel AI for All certificate, AI Appreciate stage, for Ranjana Gaur">
+                <figcaption>Intel AI for All, AI Appreciate, with CBSE</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/19-minecraft.jpg" alt="Microsoft certificate for Minecraft Education Edition Teacher Academy, 17 December 2022">
+                <figcaption>Minecraft: Education Edition, Teacher Academy, 17 December 2022</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/20-mie.jpg" alt="Microsoft Educator Center certificate naming Ranjana Gaur a Certified Microsoft Innovative Educator, 24 October 2022">
+                <figcaption>Microsoft Innovative Educator, 24 October 2022</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/21-canva.jpg" alt="Microsoft Educator Center certificate for Create and collaborate with Canva, 24 March 2022">
+                <figcaption>Create and collaborate with Canva, Microsoft Educator Center, 24 March 2022</figcaption>
+              </figure>
+              <figure>
+                <img src="images/certificates/22-cbse-ibm-ai.jpg" alt="CBSE certificate of participation for online training on artificial intelligence with IBM, 2–4 June 2021">
+                <figcaption>Online training on Artificial Intelligence, CBSE with IBM, 2–4 June 2021</figcaption>
+              </figure>
+              <button type="button" class="reel-arrow prev" data-dir="-1" aria-label="Previous certificate">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="reel-arrow next" data-dir="1" aria-label="Next certificate">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <p class="reel-caption" aria-live="polite"></p>
+            <p class="reel-count"></p>
+          </div>
+        </div>
+        </details>
+
+        <details class="fold skills-fold">
+          <summary>Skills</summary>
+        <div class="skills" aria-label="Skills">
+          <span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>SQLAlchemy</span><span>Streamlit</span><span>scikit-learn</span><span>OpenCV</span><span>HTML</span><span>SQL</span><span>Java</span><span>Canva</span><span>Vercel</span><span>GitHub</span>
+        </div>
+        </details>
+      </section>
+
+        </details>
+    </div>
+
+    <div class="wrap">
+      <section id="education" class="orbit" data-orbit="education" hidden aria-labelledby="edu-title">
+        <div class="section-head">
+          <h2 id="edu-title">Education</h2>
+          <p>Percentages are the ones on the July 2026 résumé. School marks are from the earlier résumé.</p>
+        </div>
+        <ol class="skyline">
+          <li>
+            <article>
+              <h3>M.Ed.</h3>
+              <p>Gurugram University</p>
+              <p>RLS College of Education, Sidhrawali</p>
+              <p class="grade">80%</p>
+            </article>
+            <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 10 12 5l10 5-10 5L2 10Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 12.5V17c1.7 1.3 3.3 2 5 2s3.3-.7 5-2v-4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <time>2021</time>
+          </li>
+          <li>
+            <article>
+              <h3>B.Ed.</h3>
+              <p>Maharshi Dayanand University, Rohtak</p>
+              <p>RLS College of Education</p>
+              <p class="grade">70.4%</p>
+            </article>
+            <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 10 12 5l10 5-10 5L2 10Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 12.5V17c1.7 1.3 3.3 2 5 2s3.3-.7 5-2v-4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <time>2019</time>
+          </li>
+          <li>
+            <article>
+              <h3>M.C.A.</h3>
+              <p>Maharshi Dayanand University</p>
+              <p>Government College for Girls, Gurugram</p>
+              <p class="grade">75.8%</p>
+            </article>
+            <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 10 12 5l10 5-10 5L2 10Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 12.5V17c1.7 1.3 3.3 2 5 2s3.3-.7 5-2v-4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <time>2017</time>
+          </li>
+          <li>
+            <article>
+              <h3>B.C.A.</h3>
+              <p>Maharshi Dayanand University</p>
+              <p>Government College for Girls, Gurugram</p>
+              <p class="grade">68.9%</p>
+            </article>
+            <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 10 12 5l10 5-10 5L2 10Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 12.5V17c1.7 1.3 3.3 2 5 2s3.3-.7 5-2v-4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <time>2014</time>
+          </li>
+          <li>
+            <article>
+              <h3>Class XII</h3>
+              <p>CBSE</p>
+              <p>C.C.A. School</p>
+              <p class="grade">69.6%</p>
+            </article>
+            <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4.5h9.5A2.5 2.5 0 0 1 18 7v12.5H8.5A2.5 2.5 0 0 0 6 22V4.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 4.5A2.5 2.5 0 0 1 8.5 7H18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <time>2011</time>
+          </li>
+          <li>
+            <article>
+              <h3>Class X</h3>
+              <p>CBSE</p>
+              <p>MVM Public School</p>
+              <p class="grade">70%</p>
+            </article>
+            <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4.5h9.5A2.5 2.5 0 0 1 18 7v12.5H8.5A2.5 2.5 0 0 0 6 22V4.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 4.5A2.5 2.5 0 0 1 8.5 7H18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <time>2009</time>
+          </li>
+        </ol>
+        <p class="edu-note">Training during the M.C.A.: internship and project work at IIJT, Gurugram, and a three-month Core Java course with a major project on Campus Visit. Later workshops on AI in classrooms, digital pedagogy and AI ethics.</p>
+      </section>
+    </div>
+
+    <div class="wrap">
+      <section id="contact" class="contact orbit" data-orbit="contact" hidden aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">Write to me.</h2>
+          <p>For a school role or a build. The customer portal and the AirScope number are the two things worth opening first.</p>
+        </div>
+        <div class="contact-links">
+          <a href="https://enterprise-clm-customer-portal.vercel.app" rel="noopener">enterprise-clm-customer-portal.vercel.app</a>
+          <a href="https://github.com/ranjanagaur" rel="noopener">github.com/ranjanagaur</a>
+          <a href="mailto:gaur2693@gmail.com">gaur2693@gmail.com</a>
+          <button type="button" class="copy-mail" data-mail="gaur2693@gmail.com">Copy email</button>
+          <a href="https://www.linkedin.com/in/ranjanagaur/" rel="noopener">linkedin.com/in/ranjanagaur</a>
+          <span>Gurugram, Haryana</span>
+        </div>
+      </section>
+      <footer>
+        <div class="wrap" style="padding-left:0">Ranjana Gaur, github.com/ranjanagaur, Gurugram</div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const intro = document.getElementById("intro");
+    const introLine = document.getElementById("intro-line");
+    const introText = document.getElementById("intro-text");
+    const welcomes = [
+      { text: "Welcome to Ranjana's World", dir: "ltr" },
+      { text: "रंजना की दुनिया में आपका स्वागत है", dir: "ltr" },
+      { text: "Bienvenue dans le monde de Ranjana", dir: "ltr" },
+      { text: "Te damos la bienvenida al mundo de Ranjana", dir: "ltr" },
+      { text: "ランジャナの世界へようこそ", dir: "ltr" },
+      { text: "مرحبًا بك في عالم رانجانا", dir: "rtl" }
+    ];
+    if (intro && !reduceMotion) {
+      let step = 0;
+      const showWelcome = () => {
+        const line = welcomes[step];
+        introLine.dir = line.dir;
+        introText.textContent = line.text;
+        introLine.classList.remove("is-out");
+      };
+      showWelcome();
+      const timer = window.setInterval(() => {
+        introLine.classList.add("is-out");
+        window.setTimeout(() => {
+          step += 1;
+          if (step >= welcomes.length) {
+            window.clearInterval(timer);
+            intro.classList.add("is-gone");
+            return;
+          }
+          showWelcome();
+        }, 150);
+      }, 520);
+      intro.addEventListener("transitionend", (event) => {
+        if (event.propertyName === "transform") intro.remove();
+      });
+    } else if (intro) {
+      intro.remove();
+    }
+    const sky = document.getElementById("universe");
+    if (sky) {
+      const ctx = sky.getContext("2d");
+      let stars = [];
+      let width = 0;
+      let height = 0;
+      let shoot = null;
+      const bodies = [
+        { kind: "moon", ax: 0.07, ay: 0.06, orbit: 6, speed: 0.00022, angle: 0.6, r: 11 },
+        { kind: "sun", ax: -0.02, ay: 1.04, orbit: 4, speed: 0.00008, angle: 1.2, r: 50 },
+        { kind: "saturn", ax: 0.96, ay: 0.94, orbit: 6, speed: 0.00016, angle: 2.1, r: 11 },
+        { kind: "mars", ax: 0.93, ay: 0.05, orbit: 4, speed: 0.00028, angle: 0.9, r: 5 },
+        { kind: "venus", ax: 0.2, ay: 0.045, orbit: 4, speed: 0.0002, angle: 3.2, r: 4 }
+      ];
+      const resizeSky = () => {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        sky.width = Math.floor(width * dpr);
+        sky.height = Math.floor(height * dpr);
+        sky.style.width = width + "px";
+        sky.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.round(Math.min(420, Math.max(140, (width * height) / 4500)));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: Math.random() < 0.07 ? 1.6 : 0.25 + Math.random() * 0.85,
+          p: Math.random() * Math.PI * 2,
+          s: 0.004 + Math.random() * 0.018,
+          d: 0.00001 + Math.random() * 0.00004,
+          warm: Math.random()
+        }));
+      };
+      const disc = (x, y, r, light, dark) => {
+        const tone = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
+        tone.addColorStop(0, light);
+        tone.addColorStop(1, dark);
+        ctx.fillStyle = tone;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      const drawSky = (time) => {
+        const wash = ctx.createLinearGradient(0, 0, width, height);
+        wash.addColorStop(0, "#070918");
+        wash.addColorStop(0.45, "#0c1230");
+        wash.addColorStop(1, "#140f22");
+        ctx.fillStyle = wash;
+        ctx.fillRect(0, 0, width, height);
+        const nebula = ctx.createRadialGradient(width * 0.74, height * 0.16, 0, width * 0.74, height * 0.16, width * 0.46);
+        nebula.addColorStop(0, "rgba(98, 78, 158, 0.2)");
+        nebula.addColorStop(1, "rgba(98, 78, 158, 0)");
+        ctx.fillStyle = nebula;
+        ctx.fillRect(0, 0, width, height);
+        const dusk = ctx.createRadialGradient(0, height, 0, 0, height, width * 0.46);
+        dusk.addColorStop(0, "rgba(228, 156, 74, 0.2)");
+        dusk.addColorStop(1, "rgba(228, 156, 74, 0)");
+        ctx.fillStyle = dusk;
+        ctx.fillRect(0, 0, width, height);
+        ctx.save();
+        ctx.translate(width * 0.5, height * 0.48);
+        ctx.rotate(-0.4);
+        const band = ctx.createLinearGradient(0, -78, 0, 78);
+        band.addColorStop(0, "rgba(255,255,255,0)");
+        band.addColorStop(0.5, "rgba(220, 210, 255, 0.09)");
+        band.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = band;
+        ctx.fillRect(-width, -90, width * 2, 180);
+        ctx.restore();
+        for (const star of stars) {
+          if (!reduceMotion) {
+            star.p += star.s;
+            star.y -= star.d;
+            if (star.y < 0) star.y += 1;
+          }
+          const alpha = 0.25 + Math.abs(Math.sin(star.p)) * 0.75;
+          ctx.beginPath();
+          ctx.fillStyle = star.warm > 0.86 ? `rgba(255, 214, 160, ${alpha})` : `rgba(244, 247, 255, ${alpha})`;
+          ctx.arc(star.x * width, star.y * height, star.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        for (const body of bodies) {
+          const angle = body.angle + (reduceMotion ? 0 : time * body.speed);
+          const narrow = width < 900;
+          if (narrow && body.kind !== "moon" && body.kind !== "sun") continue;
+          const x = body.ax * width + Math.cos(angle) * body.orbit;
+          const y = body.ay * height + Math.sin(angle) * body.orbit * 0.62;
+          if (body.kind === "sun") {
+            const glow = ctx.createRadialGradient(x, y, body.r * 0.2, x, y, body.r * 3.2);
+            glow.addColorStop(0, "rgba(255, 236, 198, 0.95)");
+            glow.addColorStop(0.22, "rgba(240, 176, 78, 0.42)");
+            glow.addColorStop(1, "rgba(240, 176, 78, 0)");
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(x, y, body.r * 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (body.kind === "moon") {
+            const glow = ctx.createRadialGradient(x - 4, y - 4, 2, x, y, body.r * 2.3);
+            glow.addColorStop(0, "rgba(255, 252, 246, 0.98)");
+            glow.addColorStop(0.34, "rgba(226, 232, 242, 0.92)");
+            glow.addColorStop(0.5, "rgba(190, 204, 222, 0.28)");
+            glow.addColorStop(1, "rgba(190, 204, 222, 0)");
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(x, y, body.r * 2.3, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (body.kind === "saturn") {
+            disc(x, y, body.r, "#f0ddb4", "#b8926a");
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(-0.45);
+            ctx.strokeStyle = "rgba(228, 194, 122, 0.8)";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, body.r * 2.15, body.r * 0.5, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          } else if (body.kind === "mars") {
+            disc(x, y, body.r, "#e0a088", "#8d4e3c");
+          } else {
+            disc(x, y, body.r, "#f4e6c0", "#c6a56a");
+          }
+        }
+        if (!reduceMotion) {
+          if (!shoot && Math.random() < 0.003) {
+            shoot = { x: Math.random() * width * 0.6, y: Math.random() * height * 0.35, vx: 7, vy: 2.4, life: 1 };
+          }
+          if (shoot) {
+            ctx.strokeStyle = `rgba(255, 244, 220, ${shoot.life})`;
+            ctx.lineWidth = 1.15;
+            ctx.beginPath();
+            ctx.moveTo(shoot.x, shoot.y);
+            ctx.lineTo(shoot.x - 28, shoot.y - 10);
+            ctx.stroke();
+            shoot.x += shoot.vx;
+            shoot.y += shoot.vy;
+            shoot.life -= 0.018;
+            if (shoot.life <= 0) shoot = null;
+          }
+        }
+      };
+      resizeSky();
+      window.addEventListener("resize", resizeSky);
+      const tick = (time) => {
+        drawSky(time || 0);
+        if (!reduceMotion) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+    document.querySelectorAll(".reel").forEach((slider) => {
+      const slides = [...slider.querySelectorAll("figure")];
+      const caption = slider.querySelector(".reel-caption");
+      const count = slider.querySelector(".reel-count");
+      const previous = slider.querySelector('[data-dir="-1"]');
+      const next = slider.querySelector('[data-dir="1"]');
+      const opener = document.querySelector(`[aria-controls="${slider.id}"]`);
+      let slideIndex = 0;
+      let timer = 0;
+      const showSlide = (nextIndex) => {
+        slideIndex = (nextIndex + slides.length) % slides.length;
+        slides.forEach((slide, index) => slide.classList.toggle("is-shown", index === slideIndex));
+        const label = slides[slideIndex].querySelector("figcaption");
+        caption.textContent = label ? label.textContent : "";
+        count.textContent = `${slideIndex + 1} of ${slides.length}`;
+      };
+      const queue = () => {
+        window.clearInterval(timer);
+        if (reduceMotion || slider.hidden) return;
+        timer = window.setInterval(() => showSlide(slideIndex + 1), 5000);
+      };
+      const step = (direction) => {
+        showSlide(slideIndex + direction);
+        queue();
+      };
+      const fold = slider.closest("details.fold");
+      const begin = () => {
+        showSlide(slideIndex);
+        queue();
+      };
+      if (fold) {
+        fold.addEventListener("toggle", () => {
+          if (fold.open) begin();
+          else window.clearInterval(timer);
+        });
+      } else if (opener) {
+        opener.addEventListener("click", () => {
+          const open = slider.hidden;
+          slider.hidden = !open;
+          opener.setAttribute("aria-expanded", open ? "true" : "false");
+          opener.textContent = open ? "Hide certificates" : "Certificates";
+          if (open) showSlide(slideIndex);
+          queue();
+        });
+      } else {
+        showSlide(0);
+        queue();
+      }
+      previous.addEventListener("click", () => step(-1));
+      next.addEventListener("click", () => step(1));
+      slider.addEventListener("mouseenter", () => window.clearInterval(timer));
+      slider.addEventListener("mouseleave", queue);
+      slider.addEventListener("focusin", () => window.clearInterval(timer));
+      slider.addEventListener("focusout", queue);
+    });
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("motion");
+      document.querySelectorAll("[data-letters]").forEach((heading) => {
+        const text = heading.textContent;
+        heading.setAttribute("aria-label", text.trim());
+        heading.textContent = "";
+        heading.classList.add("letters");
+        [...text].forEach((character, index) => {
+          const letter = document.createElement("span");
+          letter.textContent = character === " " ? "\u00a0" : character;
+          letter.style.animationDelay = `${index * 45}ms`;
+          heading.appendChild(letter);
+        });
+      });
+      const groups = [
+        [".letters", 0],
+        [".expertise a", 120],
+        [".section-head", 0],
+        [".about-grid > div > p", 70],
+        [".product article", 80],
+        [".grid .card", 60],
+        [".job", 50],
+        [".reel", 0],
+        [".lead-main, .lead-side article", 90],
+        [".cred-groups > div", 70],
+        [".edu article", 50],
+        [".contact > div", 80]
+      ];
+      const seen = new Set();
+      const watched = [];
+      groups.forEach(([selector, step]) => {
+        document.querySelectorAll(selector).forEach((el, index) => {
+          if (seen.has(el)) return;
+          seen.add(el);
+          el.classList.add("reveal");
+          if (step) el.style.transitionDelay = `${(index % 4) * step}ms`;
+          watched.push(el);
+        });
+      });
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.16, rootMargin: "0px 0px -6% 0px" });
+      watched.forEach((el) => observer.observe(el));
+    }
+
+    document.querySelectorAll(".copy-mail").forEach((button) => {
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.mail);
+          button.textContent = "Copied";
+        } catch (error) {
+          button.textContent = button.dataset.mail;
+        }
+        window.setTimeout(() => { button.textContent = "Copy email"; }, 1600);
+      });
+    });
+    const help = document.getElementById("help");
+    const hint = document.getElementById("sky-hint");
+    help.addEventListener("click", () => {
+      const open = hint.classList.toggle("is-open");
+      help.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    const menu = document.getElementById("menu");
+    const nav = document.getElementById("nav");
+    menu.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      menu.setAttribute("aria-expanded", open ? "true" : "false");
+      menu.textContent = open ? "Close" : "Menu";
+    });
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (link.dataset.orbit) {
+          event.preventDefault();
+          showOrbit(link.dataset.orbit, true);
+        }
+        nav.classList.remove("open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.textContent = "Menu";
+      });
+    });
+    let selectedOrbit = "";
+    const sheet = document.getElementById("sheet");
+    document.querySelectorAll(".orbit, #contact").forEach((panel) => {
+      panel.hidden = true;
+      sheet.appendChild(panel);
+    });
+    const showOrbit = (name) => {
+      selectedOrbit = name || "";
+      const open = Boolean(selectedOrbit);
+      document.body.classList.toggle("is-zoomed", open);
+      if (open) {
+        hint.classList.remove("is-open");
+        help.setAttribute("aria-expanded", "false");
+      }
+      document.body.classList.toggle("is-work", selectedOrbit === "work" || selectedOrbit === "studios");
+      document.querySelectorAll(".orbit").forEach((panel) => {
+        if (!open) panel.hidden = true;
+        else if (selectedOrbit === "work") panel.hidden = panel.id !== "work";
+        else if (selectedOrbit === "studios") panel.hidden = panel.id !== "studios";
+        else panel.hidden = panel.dataset.orbit !== selectedOrbit;
+      });
+      document.querySelectorAll(".planet").forEach((button) => {
+        const on = button.dataset.orbit === selectedOrbit;
+        button.classList.toggle("is-on", on);
+        button.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (selectedOrbit === "record") {
+        const record = document.getElementById("record");
+        if (record) record.open = true;
+      }
+      if (selectedOrbit === "studios") {
+        const dock = document.querySelector("#studios .work-dock");
+        const kits = document.querySelector("#studios .kits");
+        const practice = document.querySelector("section[aria-labelledby='practice-title']");
+        if (dock && practice && practice.parentElement !== dock) {
+          practice.hidden = false;
+          practice.classList.remove("orbit");
+          dock.appendChild(practice);
+        }
+        if (dock && kits && kits.parentElement !== dock) dock.appendChild(kits);
+      }
+      if (window.resumeOrbits) window.resumeOrbits();
+      if (!open) {
+        sheet.classList.remove("is-open");
+        return;
+      }
+      sheet.classList.add("is-open");
+      sheet.scrollTop = 0;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (window.refreshStudioRing) window.refreshStudioRing();
+      }));
+    };
+    document.getElementById("sheet-close").addEventListener("click", () => showOrbit(""));
+    document.querySelector(".brand").addEventListener("click", (event) => {
+      event.preventDefault();
+      showOrbit("");
+    });
+    document.querySelectorAll(".planet, a[data-orbit]").forEach((control) => {
+      if (control.closest("#nav")) return;
+      control.addEventListener("click", (event) => {
+        event.preventDefault();
+        showOrbit(control.dataset.orbit, true);
+      });
+    });
+    history.replaceState(null, "", location.pathname + location.search);
+    showOrbit("");
+
+    const galaxy = document.getElementById("galaxy");
+    if (galaxy) {
+      const gtx = galaxy.getContext("2d");
+      const worlds = [
+        { orbit: "about", name: "Sun", section: "About Ranjana", r: 0, size: 34, hue: "#ffe3a3", angle: 0, speed: 0 },
+        { orbit: "tedx", name: "Moon", section: "TEDx", r: 78, size: 8, hue: "#e7eef8", angle: 0.7, speed: 0.0008 },
+        { orbit: "beyond", name: "Beyond", section: "Beyond the timetable", r: 128, size: 11, hue: "#e4cbb8", angle: 2.3, speed: 0.00055 },
+        { orbit: "teaching", name: "Earth", section: "Teaching", r: 186, size: 13, hue: "#7ec8b8", angle: 1.8, speed: 0.00038 },
+        { orbit: "education", name: "Mars", section: "Education", r: 258, size: 11, hue: "#e09370", angle: 3.1, speed: 0.0003 },
+        { orbit: "studios", name: "Studios", section: "Studios", r: 332, size: 15, hue: "#c9d4b4", angle: 5.2, speed: 0.00022 },
+        { orbit: "work", name: "Saturn", section: "Work", r: 412, size: 18, hue: "#efd39a", angle: 4.3, speed: 0.00016, ring: true },
+        { orbit: "record", name: "Neptune", section: "Credentials", r: 490, size: 14, hue: "#8eb4d8", angle: 1.2, speed: 0.00011 },
+        { orbit: "contact", name: "Venus", section: "Contact", r: 566, size: 11, hue: "#e7b48a", angle: 2.4, speed: 0.00008 }
+      ];
+      let yaw = 0.55;
+      let pitch = 0.62;
+      let width = 0;
+      let height = 0;
+      let dragging = false;
+      let moved = false;
+      let lastX = 0;
+      let lastY = 0;
+      let hover = null;
+      let focusX = 0;
+      let focusZ = 0;
+      let viewNow = 1;
+      let cyBias = 0.48;
+      const spots = [];
+      const resizeGalaxy = () => {
+        width = galaxy.clientWidth;
+        height = galaxy.clientHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        galaxy.width = Math.floor(width * dpr);
+        galaxy.height = Math.floor(height * dpr);
+        gtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      const project = (x, y, z) => {
+        const x0 = (x - focusX) * viewNow;
+        const y0 = y * viewNow;
+        const z0 = (z - focusZ) * viewNow;
+        const cyaw = Math.cos(yaw);
+        const syaw = Math.sin(yaw);
+        const x1 = x0 * cyaw + z0 * syaw;
+        const z1 = -x0 * syaw + z0 * cyaw;
+        const cp = Math.cos(pitch);
+        const sp = Math.sin(pitch);
+        const y2 = y0 * cp - z1 * sp;
+        const z2 = y0 * sp + z1 * cp;
+        const cx = width * 0.5;
+        const cy = height * cyBias;
+        const focus = width < 900 ? 640 : 860;
+        const f = focus / (focus + z2 + 180);
+        return { x: cx + x1 * f, y: cy + y2 * f, f, depth: z2 };
+      };
+      const drawGalaxy = (time) => {
+        const target = worlds.find((world) => world.orbit === selectedOrbit);
+        const aimX = target ? Math.cos(target.angle) * target.r : 0;
+        const aimZ = target ? Math.sin(target.angle) * target.r : 0;
+        const aimView = !selectedOrbit ? 1 : selectedOrbit === "work" ? 2.2 : 1.9;
+        const aimCy = !selectedOrbit || selectedOrbit === "work" ? 0.46 : 0.32;
+        const ease = reduceMotion ? 1 : 0.055;
+        focusX += (aimX - focusX) * ease;
+        focusZ += (aimZ - focusZ) * ease;
+        viewNow += (aimView - viewNow) * ease;
+        cyBias += (aimCy - cyBias) * ease;
+        gtx.clearRect(0, 0, width, height);
+        const cx = width * 0.5;
+        const cy = height * cyBias;
+        gtx.save();
+        gtx.translate(cx, cy);
+        gtx.rotate(-0.4);
+        gtx.scale(1, 0.42);
+        const cloud = gtx.createRadialGradient(0, 0, 10, 0, 0, Math.min(width, height) * 0.55);
+        cloud.addColorStop(0, "rgba(255, 214, 150, 0.16)");
+        cloud.addColorStop(0.35, "rgba(80, 90, 120, 0.08)");
+        cloud.addColorStop(1, "rgba(0, 0, 0, 0)");
+        gtx.fillStyle = cloud;
+        gtx.beginPath();
+        gtx.arc(0, 0, Math.min(width, height) * 0.55, 0, Math.PI * 2);
+        gtx.fill();
+        gtx.restore();
+        if (!reduceMotion && !dragging && !selectedOrbit) yaw += 0.00012;
+        worlds.forEach((world) => {
+          if (!reduceMotion) world.angle += world.speed * 2.2;
+          if (world.r === 0) return;
+          gtx.beginPath();
+          for (let step = 0; step <= 72; step += 1) {
+            const t = (step / 72) * Math.PI * 2;
+            const point = project(Math.cos(t) * world.r, 0, Math.sin(t) * world.r);
+            if (step === 0) gtx.moveTo(point.x, point.y);
+            else gtx.lineTo(point.x, point.y);
+          }
+          gtx.closePath();
+          gtx.strokeStyle = world.orbit === selectedOrbit ? "rgba(243, 214, 150, 0.55)" : "rgba(210, 206, 230, 0.22)";
+          gtx.lineWidth = 1;
+          gtx.stroke();
+        });
+        spots.length = 0;
+        const drawn = worlds.map((world) => {
+          const point = project(Math.cos(world.angle) * world.r, 0, Math.sin(world.angle) * world.r);
+          return { world, point };
+        }).sort((a, b) => b.point.depth - a.point.depth);
+        drawn.forEach(({ world, point }) => {
+          const radius = Math.max(4, world.size * point.f);
+          spots.push({ world, x: point.x, y: point.y, radius });
+          if (world.orbit === "about") {
+            const glow = gtx.createRadialGradient(point.x, point.y, radius * 0.2, point.x, point.y, radius * 7);
+            glow.addColorStop(0, "rgba(255, 244, 214, 0.95)");
+            glow.addColorStop(0.16, "rgba(255, 186, 80, 0.45)");
+            glow.addColorStop(0.42, "rgba(140, 90, 190, 0.1)");
+            glow.addColorStop(1, "rgba(140, 90, 190, 0)");
+            gtx.fillStyle = glow;
+            gtx.beginPath();
+            gtx.arc(point.x, point.y, radius * 7, 0, Math.PI * 2);
+            gtx.fill();
+          }
+          const lit = gtx.createRadialGradient(point.x - radius * 0.35, point.y - radius * 0.35, radius * 0.1, point.x, point.y, radius);
+          lit.addColorStop(0, "#fff8ea");
+          lit.addColorStop(0.45, world.hue);
+          lit.addColorStop(1, "#2a241c");
+          gtx.fillStyle = lit;
+          gtx.beginPath();
+          gtx.arc(point.x, point.y, radius, 0, Math.PI * 2);
+          gtx.fill();
+          if (world.ring) {
+            gtx.save();
+            gtx.translate(point.x, point.y);
+            gtx.rotate(-0.5);
+            gtx.strokeStyle = "rgba(243, 224, 176, 0.85)";
+            gtx.lineWidth = 2;
+            gtx.beginPath();
+            gtx.ellipse(0, 0, radius * 2.1, radius * 0.55, 0, 0, Math.PI * 2);
+            gtx.stroke();
+            gtx.restore();
+          }
+          gtx.font = "600 14px Fraunces, Palatino, serif";
+          gtx.textAlign = "center";
+          const lines = world.section.length > 16 ? world.section.split(" the ") : [world.section];
+          const drawn = lines.length === 2 ? [lines[0] + " the", lines[1]] : lines;
+          drawn.forEach((line, i) => {
+            const y = point.y + radius + 18 + i * 16;
+            gtx.fillStyle = "rgba(0, 0, 0, 0.45)";
+            gtx.fillText(line, point.x + 1, y + 1);
+            gtx.fillStyle = "#f7f1e4";
+            gtx.fillText(line, point.x, y);
+          });
+        });
+      };
+      const hit = (x, y) => {
+        let found = null;
+        let best = 28;
+        spots.forEach((spot) => {
+          const distance = Math.hypot(spot.x - x, spot.y - y);
+          const reach = Math.max(best, spot.radius + 10);
+          if (distance < reach && distance < (found ? Math.hypot(found.x - x, found.y - y) : 999)) found = spot;
+        });
+        return found ? found.world : null;
+      };
+      resizeGalaxy();
+      window.addEventListener("resize", resizeGalaxy);
+      galaxy.addEventListener("pointerdown", (event) => {
+        dragging = true;
+        moved = false;
+        lastX = event.clientX;
+        lastY = event.clientY;
+        galaxy.setPointerCapture(event.pointerId);
+        galaxy.style.cursor = "grabbing";
+      });
+      galaxy.addEventListener("pointermove", (event) => {
+        const rect = galaxy.getBoundingClientRect();
+        if (dragging) {
+          const dx = event.clientX - lastX;
+          const dy = event.clientY - lastY;
+          if (Math.hypot(dx, dy) > 4) moved = true;
+          yaw += dx * 0.005;
+          pitch = Math.max(0.2, Math.min(1.15, pitch + dy * 0.004));
+          lastX = event.clientX;
+          lastY = event.clientY;
+        } else {
+          hover = hit(event.clientX - rect.left, event.clientY - rect.top);
+          galaxy.style.cursor = hover ? "pointer" : "grab";
+        }
+      });
+      galaxy.addEventListener("pointerup", (event) => {
+        dragging = false;
+        galaxy.style.cursor = "grab";
+        if (moved) return;
+        const rect = galaxy.getBoundingClientRect();
+        const world = hit(event.clientX - rect.left, event.clientY - rect.top);
+        if (world) showOrbit(world.orbit, true);
+      });
+      const frame = (time) => {
+        drawGalaxy(time || 0);
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+
+    let pagesByStudio = {};
+    fetch("images/studios/index.json")
+      .then((response) => (response.ok ? response.json() : {}))
+      .then((data) => {
+        pagesByStudio = data || {};
+        return fetch("images/portals/index.json");
+      })
+      .then((response) => (response && response.ok ? response.json() : {}))
+      .then((data) => { pagesByStudio = { ...pagesByStudio, ...(data || {}) }; })
+      .catch(() => { pagesByStudio = pagesByStudio || {}; })
+      .finally(() => { document.querySelectorAll(".orbit-ring .card, #portals .card").forEach((card) => card.dispatchEvent(new Event("pagesready"))); });
+
+    let scrollAnchor = window.scrollY;
+    let scrollArmed = false;
+
+    function closeOpenCards() {
+      document.querySelectorAll(".orbit-ring .card.is-open, #portals .card.is-open").forEach((card) => {
+        card.classList.remove("is-open");
+        const turn = card.querySelector(".turn");
+        if (turn) turn.setAttribute("aria-expanded", "false");
+      });
+      scrollArmed = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!scrollArmed) return;
+      if (Math.abs(window.scrollY - scrollAnchor) < 12) return;
+      closeOpenCards();
+    }, { passive: true });
+
+    const worldSound = { ctx: null, bed: null, muted: false };
+    const soundButton = document.getElementById("sound");
+    function worldContext() {
+      if (!worldSound.ctx) worldSound.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      return worldSound.ctx;
+    }
+    const pageVideo = "-9lky-djA7w";
+    let pagePlayer = null;
+    let pageTimer = 0;
+    let pageWanted = false;
+    let pagePriming = false;
+    function playFlip() {
+      if (!pagePlayer || !pagePlayer.playVideo || worldSound.muted) return;
+      pagePriming = false;
+      pageWanted = true;
+      window.clearTimeout(pageTimer);
+      pagePlayer.unMute();
+      pagePlayer.setVolume(100);
+      pagePlayer.seekTo(0, true);
+      pagePlayer.playVideo();
+    }
+    function primePage() {
+      if (!pagePlayer || !pagePlayer.mute || pageWanted) return;
+      pagePriming = true;
+      pagePlayer.mute();
+      pagePlayer.seekTo(0, true);
+      pagePlayer.playVideo();
+    }
+    function playPageTurn() {
+      if (worldSound.muted) return;
+      pageWanted = true;
+      ensureCosmos();
+      playFlip();
+    }
+    const cosmosVideo = "Teii2-cIqAI";
+    let cosmosPlayer = null;
+    let cosmosWanted = false;
+    function ensureCosmos() {
+      if (document.getElementById("cosmos-api")) return;
+      const script = document.createElement("script");
+      script.id = "cosmos-api";
+      script.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(script);
+    }
+    function tell(id, func, args) {
+      const frame = document.getElementById(id);
+      if (!frame || !frame.contentWindow) return;
+      frame.contentWindow.postMessage(JSON.stringify({ event: "listening", id, channel: "widget" }), "*");
+      frame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: args || [] }), "*");
+    }
+    function openSoundPlayers() {
+      if (cosmosPlayer || !window.YT || !YT.Player || !document.getElementById("cosmos-player")) return;
+      cosmosPlayer = new YT.Player("cosmos-player", {
+        events: {
+          onReady: () => {
+            if (cosmosWanted && !worldSound.muted) {
+              cosmosPlayer.unMute();
+              cosmosPlayer.setVolume(100);
+            }
+          }
+        }
+      });
+      pagePlayer = new YT.Player("page-player", {
+        events: {
+          onReady: () => { if (pageWanted) playFlip(); else primePage(); },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING && pagePriming) {
+              window.setTimeout(() => {
+                if (!pagePriming || !pagePlayer) return;
+                pagePriming = false;
+                pagePlayer.pauseVideo();
+                pagePlayer.seekTo(0, true);
+              }, 700);
+              return;
+            }
+            if (event.data !== YT.PlayerState.PLAYING || !pageWanted) return;
+            window.clearTimeout(pageTimer);
+            pageTimer = window.setTimeout(() => {
+              pageWanted = false;
+              if (pagePlayer && pagePlayer.pauseVideo) pagePlayer.pauseVideo();
+            }, 1600);
+          }
+        }
+      });
+    }
+    window.__openSound = openSoundPlayers;
+    if (window.__ytReady || (window.YT && YT.Player)) openSoundPlayers();
+    function startCosmos() {
+      if (worldSound.muted) return;
+      cosmosWanted = true;
+      tell("cosmos-player", "unMute");
+      tell("cosmos-player", "setVolume", [100]);
+      tell("cosmos-player", "playVideo");
+      if (!cosmosPlayer || !cosmosPlayer.unMute) return;
+      cosmosPlayer.unMute();
+      cosmosPlayer.setVolume(100);
+      const state = cosmosPlayer.getPlayerState ? cosmosPlayer.getPlayerState() : -1;
+      if (state !== 1 && state !== 3) cosmosPlayer.playVideo();
+    }
+    function stopCosmos() {
+      cosmosWanted = false;
+      if (cosmosPlayer && cosmosPlayer.pauseVideo) cosmosPlayer.pauseVideo();
+    }
+    function setSound(on) {
+      worldSound.muted = !on;
+      soundButton.setAttribute("aria-pressed", on ? "true" : "false");
+      soundButton.classList.toggle("is-off", !on);
+      soundButton.textContent = on ? "Sound" : "Muted";
+      if (on) startCosmos();
+      else stopCosmos();
+    }
+    let soundStarted = false;
+    soundButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (!soundStarted) {
+        soundStarted = true;
+        setSound(true);
+        return;
+      }
+      setSound(worldSound.muted);
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (event.target.closest && event.target.closest("#sound")) return;
+      soundStarted = true;
+      startCosmos();
+    });
+
+    function fittedImage(img, w, h) {
+      const iw = img.naturalWidth || w;
+      const ih = img.naturalHeight || h;
+      const scale = Math.min(w / iw, h / ih);
+      const dw = iw * scale;
+      const dh = ih * scale;
+      return { x: (w - dw) / 2, y: (h - dh) / 2, w: dw, h: dh };
+    }
+    function peelEase(t) {
+      if (t < 0.16) return (t / 0.16) * 0.07;
+      const u = (t - 0.16) / 0.84;
+      return 0.07 + (1 - Math.pow(1 - u, 3)) * 0.93;
+    }
+    function peelCorner(t, w, h, fromTop) {
+      const e = peelEase(t);
+      const x = w * (1 - e * 1.5);
+      if (!fromTop) return { x, y: h - e * h * 0.78 - Math.sin(e * Math.PI) * h * 0.2 };
+      return { x, y: e * h * 0.78 + Math.sin(e * Math.PI) * h * 0.16 };
+    }
+    function halfPlane(w, h, keep) {
+      const pts = [[0, 0], [w, 0], [w, h], [0, h]];
+      const out = [];
+      for (let i = 0; i < 4; i += 1) {
+        const a = pts[i];
+        const b = pts[(i + 1) % 4];
+        const ka = keep(a[0], a[1]);
+        const kb = keep(b[0], b[1]);
+        if (ka) out.push(a);
+        if (ka !== kb) {
+          let lo = 0;
+          let hi = 1;
+          for (let k = 0; k < 16; k += 1) {
+            const mid = (lo + hi) / 2;
+            const x = a[0] + (b[0] - a[0]) * mid;
+            const y = a[1] + (b[1] - a[1]) * mid;
+            if (keep(x, y) === ka) lo = mid;
+            else hi = mid;
+          }
+          const mid = (lo + hi) / 2;
+          out.push([a[0] + (b[0] - a[0]) * mid, a[1] + (b[1] - a[1]) * mid]);
+        }
+      }
+      return out;
+    }
+    function tracePoly(ctx, poly, ox, oy) {
+      ctx.beginPath();
+      poly.forEach((point, i) => {
+        if (i) ctx.lineTo(ox + point[0], oy + point[1]);
+        else ctx.moveTo(ox + point[0], oy + point[1]);
+      });
+      ctx.closePath();
+    }
+    function drawPeel(ctx, w, h, oldImg, newImg, t, fromTop) {
+      ctx.clearRect(0, 0, w, h);
+      const rect = fittedImage(newImg, w, h);
+      ctx.drawImage(newImg, rect.x, rect.y, rect.w, rect.h);
+      const corner = fromTop ? { x: rect.w, y: 0 } : { x: rect.w, y: rect.h };
+      const pulled = peelCorner(t, rect.w, rect.h, fromTop);
+      const vx = pulled.x - corner.x;
+      const vy = pulled.y - corner.y;
+      const len = Math.hypot(vx, vy);
+      if (len < 2) {
+        ctx.drawImage(oldImg, rect.x, rect.y, rect.w, rect.h);
+        return;
+      }
+      const nx = vx / len;
+      const ny = vy / len;
+      const mx = (corner.x + pulled.x) / 2;
+      const my = (corner.y + pulled.y) / 2;
+      const stays = (x, y) => (x - mx) * nx + (y - my) * ny > 0;
+      const flat = halfPlane(rect.w, rect.h, stays);
+      ctx.save();
+      tracePoly(ctx, flat, rect.x, rect.y);
+      ctx.clip();
+      ctx.drawImage(oldImg, rect.x, rect.y, rect.w, rect.h);
+      ctx.restore();
+      const turned = halfPlane(rect.w, rect.h, (x, y) => !stays(x, y));
+      const flap = turned.map(([x, y]) => {
+        const depth = (x - mx) * nx + (y - my) * ny;
+        return [x - 2 * depth * nx, y - 2 * depth * ny];
+      });
+      if (flap.length < 3) return;
+      ctx.save();
+      tracePoly(ctx, flap, rect.x, rect.y);
+      ctx.clip();
+      const wash = ctx.createLinearGradient(rect.x + mx, rect.y + my, rect.x + pulled.x, rect.y + pulled.y);
+      wash.addColorStop(0, "rgba(244, 236, 222, 0.97)");
+      wash.addColorStop(0.4, "rgba(176, 164, 146, 0.94)");
+      wash.addColorStop(1, "rgba(86, 78, 68, 0.9)");
+      ctx.fillStyle = wash;
+      ctx.fillRect(rect.x - rect.w, rect.y - rect.h, rect.w * 3, rect.h * 3);
+      ctx.restore();
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+      ctx.shadowBlur = 22;
+      ctx.strokeStyle = "rgba(20, 16, 12, 0.35)";
+      ctx.lineWidth = 8;
+      tracePoly(ctx, flap, rect.x, rect.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+    function peelPage(stage, fromTop, oldUrl, newUrl, done) {
+      const canvas = document.createElement("canvas");
+      canvas.className = "page-leaf";
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, stage.clientWidth);
+      const h = Math.max(1, stage.clientHeight);
+      canvas.width = Math.round(w * ratio);
+      canvas.height = Math.round(h * ratio);
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      stage.appendChild(canvas);
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      const oldImg = new Image();
+      const newImg = new Image();
+      let loaded = 0;
+      let started = false;
+      const fail = () => { canvas.remove(); done(); };
+      const begin = () => {
+        loaded += 1;
+        if (loaded < 2 || started) return;
+        started = true;
+        const at = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, (now - at) / 1100);
+          drawPeel(ctx, w, h, oldImg, newImg, t, fromTop);
+          if (t < 1) requestAnimationFrame(step);
+          else { canvas.remove(); done(); }
+        };
+        requestAnimationFrame(step);
+      };
+      oldImg.onload = begin;
+      newImg.onload = begin;
+      oldImg.onerror = fail;
+      newImg.onerror = fail;
+      oldImg.src = oldUrl;
+      newImg.src = newUrl;
+    }
+
+    document.querySelectorAll(".orbit-ring .card, #portals .card").forEach((card) => {
+      const shot = card.querySelector(".shot");
+      const slug = card.dataset.pages || (shot.getAttribute("src").match(/studios\/([^.]+)/) || [])[1];
+      const stage = document.createElement("div");
+      const veil = document.createElement("div");
+      const titleBlock = document.createElement("div");
+      const info = document.createElement("div");
+      const bar = document.createElement("div");
+      const previous = document.createElement("button");
+      const next = document.createElement("button");
+      const label = document.createElement("span");
+      stage.className = "stage";
+      veil.className = "veil";
+      titleBlock.className = "title-block";
+      info.className = "info";
+      bar.className = "shot-bar";
+      previous.type = "button";
+      next.type = "button";
+      previous.textContent = "Previous";
+      next.textContent = "Next";
+      const domain = card.querySelector(".domain");
+      const title = card.querySelector("h3");
+      const note = card.querySelector("p");
+      const tag = card.querySelector(".tag");
+      titleBlock.append(domain, title);
+      const detail = document.createElement("div");
+      detail.className = "detail";
+      if (note) detail.appendChild(note);
+      if (tag) detail.appendChild(tag);
+      const pair = document.createElement("span");
+      pair.className = "shot-pair";
+      pair.append(previous, next);
+      bar.append(pair, label);
+      stage.append(shot, veil, titleBlock);
+      card.append(stage, detail, bar);
+
+      let index = 0;
+      const pages = () => {
+        const extra = pagesByStudio[slug];
+        if (extra && extra.length) return extra;
+        return [{ file: shot.getAttribute("src"), label: "Overview" }];
+      };
+      const show = (direction) => {
+        const list = pages();
+        index = Math.max(0, Math.min(index, list.length - 1));
+        const page = list[index];
+        const paint = () => {
+          shot.src = page.file;
+          shot.alt = `${title.textContent.trim()} screen, ${page.label}`;
+          label.textContent = `${page.label}, ${index + 1} of ${list.length}`;
+          previous.disabled = index === 0;
+          next.disabled = index === list.length - 1;
+          bar.hidden = list.length < 2;
+        };
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const turn = (direction === "next" || direction === "prev") && !reduce && shot.getAttribute("src");
+        if (!turn || stage.querySelector(".page-leaf")) {
+          if (turn) return;
+          paint();
+          return;
+        }
+        playPageTurn();
+        const fromTop = direction === "prev";
+        peelPage(stage, fromTop, shot.currentSrc || shot.src, page.file, paint);
+      };
+      card.addEventListener("pagesready", () => show());
+      show();
+      previous.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (stage.querySelector(".page-leaf")) return;
+        index -= 1;
+        show("prev");
+      });
+      next.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (stage.querySelector(".page-leaf")) return;
+        index += 1;
+        show("next");
+      });
+    });
+
+    const buttons = document.querySelectorAll(".filters button");
+    const bindRing = (ring) => {
+      if (!ring) return null;
+      const cards = [...ring.querySelectorAll(".card")];
+      let orbitAngle = 0;
+      let orbitPaused = false;
+      let heldCard = null;
+      const visible = () => cards.filter((card) => !card.classList.contains("hidden"));
+      const layout = () => {
+        const list = visible();
+        const count = list.length;
+        if (!count) return;
+        const step = (Math.PI * 2) / count;
+        const roomy = count <= 4;
+        const narrow = ring.clientWidth < 800;
+        const radiusX = narrow
+          ? Math.min(ring.clientWidth * 0.28, 150)
+          : (roomy ? Math.min(ring.clientWidth * 0.3, 460) : Math.min(ring.clientWidth * 0.42, 700));
+        const radiusY = narrow ? Math.max(64, radiusX * 0.34) : Math.max(110, radiusX * (roomy ? 0.22 : 0.26));
+        const thumb = narrow
+          ? Math.min(148, Math.max(96, ring.clientWidth * 0.32))
+          : Math.min(roomy ? 300 : 200, Math.max(128, radiusX * step * 0.8));
+        list.forEach((card, index) => {
+          const theta = orbitAngle + index * step;
+          const held = card === heldCard;
+          const titleBlock = card.querySelector(".title-block");
+          const detail = card.querySelector(".detail");
+          const stage = card.querySelector(".stage");
+          if (titleBlock && detail && stage) {
+            if (held && titleBlock.parentElement !== detail) detail.prepend(titleBlock);
+            if (!held && titleBlock.parentElement !== stage) stage.append(titleBlock);
+          }
+          const depth = Math.sin(theta);
+          const spread = Math.abs(depth);
+          const near = (depth + 1) / 2;
+          const x = -Math.cos(theta) * radiusX;
+          const y = depth * radiusY;
+          const scale = 0.34 + near * 0.42 + spread * 0.28;
+          card.style.width = held ? "auto" : `${Math.round(thumb)}px`;
+          card.style.position = held ? "fixed" : "";
+          card.style.left = held ? "0" : "";
+          card.style.top = held ? (narrow ? "0" : "4.4rem") : "";
+          card.style.right = held ? "0" : "";
+          card.style.bottom = held ? "0" : "";
+          card.style.height = held ? "auto" : "";
+          card.style.transition = orbitPaused ? "opacity 0.35s ease" : "none";
+          card.style.transform = held
+            ? "none"
+            : `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${scale})`;
+          card.style.zIndex = held ? "300" : String(8 + Math.round(near * 40));
+          const passing = 0.2 + spread * 0.8;
+          card.style.opacity = held ? "1" : (heldCard ? "0.22" : String(Math.min(1, (0.25 + near * 0.75) * passing)));
+          card.classList.toggle("is-held", held);
+          card.classList.toggle("is-front", held);
+        });
+      };
+      const hold = (card) => {
+        if (!card || card.classList.contains("hidden")) return;
+        heldCard = card;
+        orbitPaused = true;
+        ring.classList.add("is-reading");
+        document.body.classList.add("is-reading");
+        layout();
+      };
+      const resume = () => {
+        heldCard = null;
+        orbitPaused = false;
+        ring.classList.remove("is-reading");
+        if (!document.querySelector(".orbit-ring.is-reading")) document.body.classList.remove("is-reading");
+        layout();
+      };
+      const stepHeld = (direction) => {
+        const list = visible();
+        if (!list.length) return;
+        const index = Math.max(0, list.indexOf(heldCard));
+        hold(list[(index + direction + list.length) % list.length]);
+      };
+      ring.addEventListener("click", (event) => {
+        if (event.target.closest("a, button")) return;
+        const card = event.target.closest(".card");
+        if (card && ring.contains(card)) {
+          hold(card);
+          return;
+        }
+        if (heldCard) resume();
+      });
+      const root = ring.closest("section") || ring.parentElement;
+      const back = root.querySelector(".orbit-back");
+      const prev = root.querySelector(".orbit-prev");
+      const next = root.querySelector(".orbit-next");
+      if (back) back.addEventListener("click", (event) => { event.stopPropagation(); resume(); });
+      if (prev) prev.addEventListener("click", (event) => { event.stopPropagation(); stepHeld(-1); });
+      if (next) next.addEventListener("click", (event) => { event.stopPropagation(); stepHeld(1); });
+      return {
+        cards,
+        layout,
+        resume,
+        step: stepHeld,
+        held: () => heldCard,
+        open: () => {
+          const section = ring.closest("section");
+          return Boolean(section && !section.hidden);
+        },
+        spin: (dt) => {
+          if (orbitPaused) return;
+          orbitAngle += dt * 0.0001;
+          layout();
+        }
+      };
+    };
+    const workOrbit = bindRing(document.getElementById("work-ring"));
+    const studioOrbit = bindRing(document.getElementById("projects"));
+    const orbits = [workOrbit, studioOrbit].filter(Boolean);
+    document.addEventListener("click", (event) => {
+      if (!document.body.classList.contains("is-work")) return;
+      if (event.target.closest(".card, a, button, .filters, .work-dock")) return;
+      orbits.forEach((orbit) => { if (orbit.open()) orbit.resume(); });
+    });
+    window.addEventListener("wheel", (event) => {
+      const orbit = orbits.find((item) => item.open());
+      if (!orbit || !document.body.classList.contains("is-work")) return;
+      const target = event.target;
+      if (target.closest && target.closest("a, button, .filters, .info")) return;
+      event.preventDefault();
+      orbit.step(event.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+    window.addEventListener("resize", () => orbits.forEach((orbit) => orbit.layout()));
+    orbits.forEach((orbit) => orbit.layout());
+    window.refreshStudioRing = () => orbits.forEach((orbit) => orbit.layout());
+    window.resumeOrbits = () => orbits.forEach((orbit) => orbit.resume());
+    let lastTick = 0;
+    const spinCircle = (time) => {
+      if (!lastTick) lastTick = time;
+      const dt = Math.min(48, time - lastTick);
+      lastTick = time;
+      if (!reduceMotion && document.body.classList.contains("is-work")) {
+        orbits.forEach((orbit) => { if (orbit.open()) orbit.spin(dt); });
+      }
+      requestAnimationFrame(spinCircle);
+    };
+    requestAnimationFrame(spinCircle);
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        buttons.forEach((item) => item.setAttribute("aria-pressed", item === button ? "true" : "false"));
+        studioOrbit.cards.forEach((card) => {
+          const kinds = card.dataset.kind.split(/\s+/);
+          const show = filter === "all" || kinds.includes(filter);
+          card.classList.toggle("hidden", !show);
+        });
+        if (studioOrbit.held() && studioOrbit.held().classList.contains("hidden")) studioOrbit.resume();
+        studioOrbit.layout();
+      });
+    });
+  </script>
+</body>
+</html>

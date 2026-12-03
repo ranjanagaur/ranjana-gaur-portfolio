@@ -1,0 +1,20 @@
+{
+  "customer": [
+    {"file": "images/portals/customer/01-start.jpg", "label": "Start"},
+    {"file": "images/portals/customer/02-sign-in.jpg", "label": "Sign in"},
+    {"file": "images/portals/customer/03-reset.jpg", "label": "Reset password"},
+    {"file": "images/portals/customer/04-register.jpg", "label": "Register"},
+    {"file": "images/portals/customer/05-overview.jpg", "label": "Overview"},
+    {"file": "images/portals/customer/06-organisation-profile.jpg", "label": "Organisation profile"},
+    {"file": "images/portals/customer/07-due-diligence.jpg", "label": "Due diligence"},
+    {"file": "images/portals/customer/08-company-documents.jpg", "label": "Company documents"},
+    {"file": "images/portals/customer/09-other-documents.jpg", "label": "Other documents"},
+    {"file": "images/portals/customer/10-people.jpg", "label": "People"},
+    {"file": "images/portals/customer/11-information-requests.jpg", "label": "Information requests"},
+    {"file": "images/portals/customer/12-notifications-1.jpg", "label": "Notifications"},
+    {"file": "images/portals/customer/13-settings.jpg", "label": "Settings"}
+  ],
+  "employee": [
+    {"file": "images/portals/employee/01-sign-in.jpg", "label": "Sign in"}
+  ]
+}
