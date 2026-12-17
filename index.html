@@ -504,6 +504,138 @@
       background: transparent;
       pointer-events: auto;
     }
+    body.is-work .orbit-ring .card.is-held.has-demo {
+      grid-template-columns: min(22rem, 32vw) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo::before {
+      grid-row: 1;
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo .detail {
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo .stage {
+      grid-row: 1;
+      width: min(1180px, 72vw);
+      height: min(72vh, 760px);
+      border: 1px solid rgba(228, 194, 122, 0.38);
+      background: #0c1020;
+      box-shadow: 0 0 0 1px rgba(186, 206, 232, 0.08), 0 16px 40px rgba(0, 0, 0, 0.28);
+      cursor: default;
+      touch-action: auto;
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo .stage .shot,
+    body.is-work .orbit-ring .card.is-held.has-demo .stage .shot-incoming,
+    body.is-work .orbit-ring .card.is-held.has-demo .stage .veil,
+    body.is-work .orbit-ring .card.is-held.has-demo .stage .title-block {
+      display: none;
+    }
+    .demo-frame {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #0c1020;
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo .demo-frame {
+      display: block;
+      z-index: 2;
+    }
+    .shot-rail {
+      display: none;
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo .shot-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.35rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(243, 230, 196, 0.22);
+      min-height: 0;
+      flex: 1 1 auto;
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo .shot-rail .rail-label {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(243, 230, 196, 0.72);
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo .shot-rail .rail-shot {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      object-position: center center;
+      background: #080e1a;
+      border: 1px solid rgba(243, 230, 196, 0.28);
+      cursor: zoom-in;
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo .shot-rail .rail-thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      max-height: 7.5rem;
+      overflow: auto;
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo .shot-rail .rail-thumb {
+      width: 3.4rem;
+      height: 2.15rem;
+      padding: 0;
+      margin: 0;
+      border: 1px solid rgba(243, 230, 196, 0.28);
+      background: #080e1a;
+      cursor: pointer;
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo .shot-rail .rail-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      pointer-events: none;
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo .shot-rail .rail-thumb[aria-current="true"] {
+      border-color: #f3e6c4;
+      box-shadow: 0 0 0 1px rgba(243, 230, 196, 0.55);
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo .shot-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 0.75rem;
+      width: 100%;
+      margin: 0;
+      height: auto;
+      min-height: 0;
+      justify-self: stretch;
+      grid-column: auto;
+      grid-row: auto;
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo .shot-pair {
+      display: inline-flex;
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo .shot-bar .shot-pair button:first-child,
+    body.is-work .orbit-ring .card.is-held.has-demo .shot-bar .shot-pair button:last-child,
+    body.is-work .orbit-ring .card.is-held.has-demo .shot-bar > span.shot-count,
+    body.is-work .orbit-ring .card.is-held.has-demo .shot-expand,
+    body.is-work .orbit-ring .card.is-held.has-demo .shot-dots {
+      grid-column: auto;
+      grid-row: auto;
+      justify-self: auto;
+    }
+    body.is-work .orbit-ring .card.is-held.has-demo .shot-dots {
+      flex: 1 1 auto;
+      justify-content: flex-start;
+    }
     .page-leaf {
       position: absolute;
       inset: 0;
@@ -2022,6 +2154,24 @@
         font-size: 1.05rem;
         padding: 0.45rem 0.2rem;
       }
+      body.is-work .orbit-ring .card.is-held.has-demo {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+      }
+      body.is-work .orbit-ring .card.is-held.has-demo .detail {
+        grid-row: 1;
+      }
+      body.is-work .orbit-ring .card.is-held.has-demo .stage {
+        grid-row: 2;
+        width: calc(100vw - 1.2rem);
+        height: min(52vh, 420px);
+        margin: 0.3rem auto 4.2rem;
+      }
+      body.is-work .orbit-ring .card.is-held.has-demo .shot-bar {
+        width: 100%;
+        height: auto;
+        margin: 0;
+      }
     }
 
     .bar { gap: 0.85rem; }
@@ -2515,7 +2665,7 @@
             <button type="button" data-filter="limit" aria-pressed="false">Limit written on the page</button>
           </div>
           <p class="links" style="margin:0 0 0.6rem"><a href="https://ranjanagaur-gurugram-ai-capstone-projects-2026-27-hubapp-kqanyd.streamlit.app/" target="_blank" rel="noopener">Open Capstone hub</a></p>
-          <p class="turn-hint">The studios travel from left to right. Click one to stop and read it. Open live demo runs the Streamlit app. Previous and Next walk its screens.</p>
+          <p class="turn-hint">The studios travel from left to right. Click one to stop and read it. The live Streamlit app opens in the main viewer. Screenshots stay on the left with Previous and Next.</p>
           <div class="ring-controls">
             <button type="button" class="orbit-back" id="studio-play">Back to Studios</button>
             <button type="button" class="orbit-prev" id="studio-prev">Previous project</button>
@@ -4648,8 +4798,19 @@
       expand.type = "button";
       expand.className = "shot-expand";
       const demoUrl = (card.dataset.demo || "").trim();
+      const embedDemoUrl = (() => {
+        if (!demoUrl) return "";
+        try {
+          const url = new URL(demoUrl);
+          url.searchParams.set("embed", "true");
+          return url.toString();
+        } catch (error) {
+          return demoUrl.includes("?") ? `${demoUrl}&embed=true` : `${demoUrl}?embed=true`;
+        }
+      })();
       if (demoUrl) {
-        expand.textContent = "Open live demo";
+        card.classList.add("has-demo");
+        expand.textContent = "Open in new tab";
         expand.setAttribute("aria-label", "Open live demo in a new tab");
       } else {
         expand.textContent = "Expand";
@@ -4673,8 +4834,27 @@
       pair.className = "shot-pair";
       pair.append(previous, next);
       bar.append(pair, label, expand, dots);
+      const rail = demoUrl ? document.createElement("div") : null;
+      const railLabel = demoUrl ? document.createElement("div") : null;
+      const railShot = demoUrl ? document.createElement("img") : null;
+      const railThumbs = demoUrl ? document.createElement("div") : null;
+      let demoFrame = null;
+      if (rail) {
+        rail.className = "shot-rail";
+        railLabel.className = "rail-label";
+        railLabel.textContent = "Screenshots";
+        railShot.className = "rail-shot";
+        railShot.alt = "";
+        railShot.decoding = "async";
+        railThumbs.className = "rail-thumbs";
+        railThumbs.setAttribute("role", "tablist");
+        railThumbs.setAttribute("aria-label", "Screenshot thumbnails");
+        rail.append(railLabel, railShot, railThumbs, bar);
+        detail.appendChild(rail);
+      }
       stage.append(shot, incoming, veil, titleBlock);
-      card.append(stage, detail, bar);
+      if (demoUrl) card.append(stage, detail);
+      else card.append(stage, detail, bar);
 
       let index = 0;
       let navToken = 0;
@@ -4710,15 +4890,66 @@
           dots.appendChild(dot);
         });
       };
+      const renderThumbs = (list) => {
+        if (!railThumbs) return;
+        railThumbs.innerHTML = "";
+        if (list.length < 2) {
+          railThumbs.hidden = true;
+          return;
+        }
+        railThumbs.hidden = false;
+        list.forEach((item, i) => {
+          const thumb = document.createElement("button");
+          thumb.type = "button";
+          thumb.className = "rail-thumb";
+          thumb.setAttribute("aria-label", `Screenshot ${i + 1}${item.label ? `: ${item.label}` : ""}`);
+          if (i === index) thumb.setAttribute("aria-current", "true");
+          const img = document.createElement("img");
+          img.src = item.file;
+          img.alt = "";
+          img.decoding = "async";
+          img.loading = "lazy";
+          thumb.appendChild(img);
+          thumb.addEventListener("click", (event) => {
+            event.stopPropagation();
+            goTo(i);
+          });
+          railThumbs.appendChild(thumb);
+        });
+      };
+      const mountDemo = () => {
+        if (!demoUrl || !embedDemoUrl) return;
+        if (!demoFrame) {
+          demoFrame = document.createElement("iframe");
+          demoFrame.className = "demo-frame";
+          demoFrame.title = `${title.textContent.trim()} live demo`;
+          demoFrame.loading = "lazy";
+          demoFrame.referrerPolicy = "no-referrer-when-downgrade";
+          demoFrame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+          demoFrame.setAttribute("allowfullscreen", "");
+          stage.appendChild(demoFrame);
+        }
+        if (demoFrame.getAttribute("src") !== embedDemoUrl) demoFrame.src = embedDemoUrl;
+      };
+      const unmountDemo = () => {
+        if (!demoFrame) return;
+        demoFrame.removeAttribute("src");
+        demoFrame.src = "about:blank";
+      };
       const paint = (list, page) => {
         shot.src = page.file;
         shot.alt = altFor(page);
+        if (railShot) {
+          railShot.src = page.file;
+          railShot.alt = altFor(page);
+        }
         label.textContent = `${index + 1} / ${list.length}` + (page.label ? ` · ${page.label}` : "");
         previous.disabled = index === 0;
         next.disabled = index === list.length - 1;
         expand.hidden = false;
         bar.hidden = list.length < 2 && !demoUrl;
         renderDots(list);
+        renderThumbs(list);
         preloadPages(list, index);
         if (lightboxOpen && activeGallery && activeGallery.card === card) syncLightbox();
       };
@@ -4765,7 +4996,8 @@
         index = Math.max(0, Math.min(index, list.length - 1));
         const page = list[index];
         const oldUrl = shot.getAttribute("src") || shot.currentSrc || "";
-        const animate = (direction === "next" || direction === "prev") && oldUrl && oldUrl !== page.file;
+        const demoHeld = Boolean(demoUrl && card.classList.contains("is-held"));
+        const animate = !demoHeld && (direction === "next" || direction === "prev") && oldUrl && oldUrl !== page.file;
         const token = ++navToken;
         clearPeel(stage);
         const finishPaint = () => paint(list, page);
@@ -4780,6 +5012,11 @@
         previous.disabled = index === 0;
         next.disabled = index === list.length - 1;
         renderDots(list);
+        renderThumbs(list);
+        if (railShot) {
+          railShot.src = page.file;
+          railShot.alt = altFor(page);
+        }
         preloadPages(list, index);
         if (lightboxOpen && activeGallery && activeGallery.card === card) {
           // defer full sync until image committed
@@ -4855,7 +5092,8 @@
 
       stage.addEventListener("pointerdown", (event) => {
         if (!card.classList.contains("is-held")) return;
-        if (event.target.closest("a, button, input")) return;
+        if (demoUrl) return;
+        if (event.target.closest("a, button, input, iframe")) return;
         if (pages().length < 2) return;
         if (event.button != null && event.button !== 0) return;
         dragPointer = event.pointerId;
@@ -4930,16 +5168,27 @@
         activeGallery = galleryApi;
         openLightbox(galleryApi);
       });
+      if (railShot) {
+        railShot.addEventListener("click", (event) => {
+          event.stopPropagation();
+          activeGallery = galleryApi;
+          openLightbox(galleryApi);
+        });
+      }
       card.addEventListener("pointerenter", () => preloadPages(pages(), index));
       const markActive = () => {
         if (card.classList.contains("is-held")) {
           window.heldShotGallery = galleryApi;
           activeGallery = galleryApi;
+          mountDemo();
+        } else {
+          unmountDemo();
         }
       };
       card.addEventListener("click", markActive, true);
       const observer = new MutationObserver(markActive);
       observer.observe(card, { attributes: true, attributeFilter: ["class"] });
+      markActive();
     });
 
     const buttons = document.querySelectorAll(".filters button");
@@ -4993,7 +5242,7 @@
       let pressX = 0;
       let pressY = 0;
       const dragThreshold = () => (window.matchMedia("(pointer: coarse)").matches ? 12 : 9);
-      const gallerySelector = ".stage, .shot-bar, .shot-dots, .shot-expand, #shot-lightbox";
+      const gallerySelector = ".stage, .shot-bar, .shot-dots, .shot-expand, .shot-rail, .rail-shot, .rail-thumbs, #shot-lightbox";
       const cardFromPoint = (clientX, clientY) => {
         const stack = document.elementsFromPoint(clientX, clientY);
         for (const el of stack) {
@@ -5178,7 +5427,7 @@
       let swipeActive = false;
       ring.addEventListener("touchstart", (event) => {
         if (!heldCard || event.touches.length !== 1) return;
-        if (event.target.closest("a, button, input, .shot-bar, .stage, .shot-dots, .shot-expand, #shot-lightbox, .detail")) return;
+        if (event.target.closest("a, button, input, .shot-bar, .stage, .shot-dots, .shot-expand, .shot-rail, #shot-lightbox, .detail, iframe")) return;
         swipeActive = true;
         swipeX = event.touches[0].clientX;
         swipeY = event.touches[0].clientY;
@@ -5280,7 +5529,7 @@
       const orbit = orbits.find((item) => item.open());
       if (!orbit || !document.body.classList.contains("is-work")) return;
       const target = event.target;
-      if (target.closest && target.closest("a, button, .filters, .info, .stage, .shot-bar, .shot-dots, .detail")) return;
+      if (target.closest && target.closest("a, button, .filters, .info, .stage, .shot-bar, .shot-dots, .shot-rail, .detail, iframe")) return;
       event.preventDefault();
       orbit.step(event.deltaY > 0 ? 1 : -1);
     }, { passive: false });
