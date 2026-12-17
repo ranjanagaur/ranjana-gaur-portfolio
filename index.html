@@ -231,6 +231,31 @@
       cursor: grab;
       touch-action: none;
     }
+    body.is-zoomed #galaxy {
+      pointer-events: none;
+    }
+    #home-back {
+      display: none;
+      position: fixed;
+      left: 1rem;
+      top: 4.7rem;
+      z-index: 420;
+      margin: 0;
+      padding: 0.4rem 0.7rem;
+      color: #f3e6c4;
+      background: rgba(8, 12, 24, 0.92);
+      border: 1px solid rgba(243, 230, 196, 0.45);
+      font-family: Outfit, "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      pointer-events: auto;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body.is-zoomed #home-back { display: inline-flex; align-items: center; gap: 0.35rem; }
+    #home-back:hover,
+    #home-back:focus-visible { color: #fffaf2; border-color: rgba(243, 230, 196, 0.8); outline: none; }
+    #home-back:active { transform: translateY(1px); }
     #sheet {
       position: fixed;
       top: 4.4rem;
@@ -314,6 +339,7 @@
     }
     body.is-zoomed .help-btn,
     body.is-zoomed .sky-hint { display: none; }
+    html, body { overflow-x: hidden; }
     body.is-work #sheet {
       inset: 0;
       max-height: none;
@@ -323,14 +349,27 @@
       background: transparent;
       border: 0;
     }
-    body.is-work #sheet.is-open { pointer-events: none; }
+    body.is-work #sheet.is-open {
+      pointer-events: auto;
+      background: transparent;
+    }
+    body.is-work #sheet.is-open > .orbit:not([hidden]) {
+      pointer-events: auto;
+    }
     body.is-work #sheet-close {
       position: fixed;
       top: 4.6rem;
       right: 1.3rem;
-      z-index: 9;
+      z-index: 420;
       float: none;
       pointer-events: auto;
+    }
+    body.is-zoomed #sheet-close { display: none; }
+    .orbit-back-home {
+      display: none;
+    }
+    body.is-reading .orbit-back-home {
+      display: inline-flex;
     }
     body.is-work #work,
     body.is-work #studios {
@@ -496,33 +535,14 @@
     }
     body.is-work .orbit-ring .card.is-held .veil { display: none; }
     body.is-work .orbit-ring .card.is-held .shot-bar {
-      display: grid;
-      grid-template-columns: 8.5rem minmax(0, 1fr) 8.5rem;
       grid-column: 2;
       grid-row: 2;
-      align-items: center;
       width: min(1100px, 68vw);
-      height: 2.75rem;
       margin: 0 auto 1.2rem;
       justify-self: center;
       pointer-events: auto;
-    }
-    body.is-work .orbit-ring .card.is-held .shot-pair { display: contents; }
-    body.is-work .orbit-ring .card.is-held .shot-bar button:nth-of-type(1) {
-      grid-column: 1;
-      justify-self: end;
-    }
-    body.is-work .orbit-ring .card.is-held .shot-bar button:nth-of-type(2) {
-      grid-column: 3;
-      justify-self: start;
-    }
-    body.is-work .orbit-ring .card.is-held .shot-bar span {
-      grid-column: 2;
-      min-width: 0;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      height: auto;
+      min-height: 2.75rem;
     }
     body.is-work .orbit-ring .card.is-held .shot-bar button {
       font-size: 1.15rem;
@@ -530,15 +550,23 @@
       border-bottom-color: #f3e6c4;
       padding: 0.2rem 0.05rem;
     }
-    body.is-work .orbit-ring .card.is-held .shot-bar span {
+    body.is-work .orbit-ring .card.is-held .shot-bar span.shot-count {
       font-size: 1rem;
       color: #f4ecdc;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    body.is-work .orbit-ring .card.is-held .tag,
-    body.is-work .orbit-ring .card.is-held .tag a {
-      display: inline-block;
+    body.is-work .orbit-ring .card.is-held .tag {
+      display: block;
       margin-top: 0.2rem;
       font-size: 1.08rem;
+      color: #f3e6c4;
+      text-decoration: none;
+    }
+    body.is-work .orbit-ring .card.is-held .tag a {
+      display: inline;
       color: #f3e6c4;
       text-decoration: underline;
       text-underline-offset: 0.18em;
@@ -551,14 +579,16 @@
       top: 4.6rem;
       left: auto;
       right: 6.4rem;
-      z-index: 40;
+      z-index: 420;
       font-size: 1rem;
       color: #f7f1e4;
       background: rgba(7, 11, 22, 0.92);
       border: 1px solid rgba(243, 230, 196, 0.7);
       padding: 0.45rem 0.8rem;
+      visibility: visible;
       pointer-events: auto;
     }
+    /* While reading, #home-back becomes the section back control (label/action in JS) */
     body.is-work .work-dock {
       position: absolute;
       left: 0;
@@ -840,27 +870,32 @@
       margin: 3.5rem 0 1rem;
       border-top: 1px solid var(--line);
     }
-    .record summary {
+    .record > summary {
       cursor: pointer;
       list-style: none;
-      padding: 1.1rem 0;
-      font-family: var(--serif);
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      letter-spacing: -0.03em;
+      padding: 0.75rem 0 0.35rem;
+      font-family: Outfit, "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 560;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e4c27a;
     }
-    .record summary::-webkit-details-marker { display: none; }
-    .record summary::after {
+    .record > summary::-webkit-details-marker { display: none; }
+    .record > summary::after {
       content: "";
       display: inline-block;
-      width: 0.45rem;
-      height: 0.45rem;
-      margin-left: 0.7rem;
+      width: 0.4rem;
+      height: 0.4rem;
+      margin-left: 0.55rem;
       border-right: 1.5px solid var(--terra);
       border-bottom: 1.5px solid var(--terra);
-      transform: rotate(45deg) translateY(-0.15rem);
+      transform: rotate(45deg) translateY(-0.1rem);
       vertical-align: middle;
     }
-    .record[open] > summary::after { transform: rotate(-135deg) translateY(-0.1rem); }
+    .record[open] > summary::after { transform: rotate(-135deg) translateY(-0.05rem); }
+    .record[open] > summary { margin-bottom: 0.35rem; }
+    #credentials .section-head { margin-top: 0.35rem; }
     html.motion .picks a.reveal { transform: translateY(56px); }
 
     section { padding: 4.2rem 0 0.4rem; }
@@ -971,6 +1006,10 @@
     .orbit-ring.is-turning .card { transition: none; }
     .orbit-ring .card:not(.is-held) .info { display: none; }
     .orbit-ring .card .stage { pointer-events: auto; }
+    .orbit-ring .card:not(.is-held) .stage { cursor: pointer; }
+    .orbit-ring .card.is-held .stage { touch-action: none; cursor: grab; }
+    body.is-work .orbit-ring { touch-action: none; }
+    body.is-work .orbit-ring .card:not(.is-held) { pointer-events: auto; cursor: pointer; }
     .orbit-ring .card.is-held {
       z-index: 80;
       filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
@@ -1121,6 +1160,195 @@
     }
     .shot-bar button:disabled { color: rgba(255, 255, 255, 0.35); cursor: default; border-bottom-color: transparent; }
     .shot-bar span { font-size: 0.78rem; color: #c4c4c4; text-shadow: none; }
+
+    .stage {
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .stage.is-dragging { cursor: grabbing; touch-action: none; }
+    .stage .shot,
+    .stage .shot-incoming {
+      will-change: transform;
+      transition: transform 0.28s cubic-bezier(0.22, 0.7, 0.2, 1), opacity 0.28s ease;
+    }
+    .stage .shot-incoming {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    body.is-work .orbit-ring .card.is-held .stage .shot,
+    body.is-work .orbit-ring .card.is-held .stage .shot-incoming {
+      object-fit: contain;
+      object-position: center center;
+      pointer-events: none;
+    }
+    .shot-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .shot-dots {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .shot-dots button {
+      width: 0.55rem;
+      height: 0.55rem;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      border-bottom: 0;
+      text-shadow: none;
+    }
+    .shot-dots button[aria-current="true"] {
+      background: #f3e6c4;
+      transform: scale(1.25);
+    }
+    .shot-expand {
+      font: inherit;
+      font-size: 0.78rem;
+      background: transparent;
+      color: #f3e6c4;
+      border: 0;
+      border-bottom: 1px solid rgba(243, 230, 196, 0.45);
+      padding: 0.1rem 0;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    body.is-work .orbit-ring .card.is-held .shot-bar {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      grid-template-rows: auto auto;
+      gap: 0.35rem 0.7rem;
+      align-items: center;
+    }
+    body.is-work .orbit-ring .card.is-held .shot-pair {
+      display: contents;
+    }
+    body.is-work .orbit-ring .card.is-held .shot-bar .shot-pair button:first-child,
+    body.is-work .orbit-ring .card.is-held .shot-bar > button.shot-prev {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: start;
+    }
+    body.is-work .orbit-ring .card.is-held .shot-bar > span.shot-count {
+      grid-column: 2;
+      grid-row: 1;
+      text-align: center;
+    }
+    body.is-work .orbit-ring .card.is-held .shot-bar .shot-pair button:last-child,
+    body.is-work .orbit-ring .card.is-held .shot-bar > button.shot-next {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: end;
+    }
+    body.is-work .orbit-ring .card.is-held .shot-expand {
+      grid-column: 4;
+      grid-row: 1;
+      justify-self: end;
+    }
+    body.is-work .orbit-ring .card.is-held .shot-dots {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    #shot-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      align-items: center;
+      justify-content: center;
+      background: rgba(4, 8, 16, 0.94);
+      padding: 1rem;
+      touch-action: none;
+    }
+    #shot-lightbox.is-open { display: flex; }
+    #shot-lightbox img {
+      max-width: min(96vw, 1280px);
+      max-height: calc(100vh - 5.5rem);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #shot-lightbox .lb-close,
+    #shot-lightbox .lb-prev,
+    #shot-lightbox .lb-next {
+      position: absolute;
+      font: inherit;
+      color: #f7f1e4;
+      background: rgba(8, 12, 24, 0.85);
+      border: 1px solid rgba(243, 230, 196, 0.4);
+      cursor: pointer;
+      padding: 0.45rem 0.7rem;
+    }
+    #shot-lightbox .lb-close { top: 1rem; right: 1rem; }
+    #shot-lightbox .lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+    #shot-lightbox .lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+    #shot-lightbox .lb-meta {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+      pointer-events: none;
+    }
+    #shot-lightbox .lb-meta .shot-dots { pointer-events: auto; }
+    #shot-lightbox .lb-count {
+      color: #f4ecdc;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 800px) {
+      body.is-work .orbit-ring .card.is-held .shot-bar {
+        grid-template-columns: 1fr 1fr auto;
+        height: auto;
+        padding-bottom: 0.4rem;
+      }
+      body.is-work .orbit-ring .card.is-held .shot-bar > span.shot-count {
+        grid-column: 1 / -1;
+        grid-row: 1;
+      }
+      body.is-work .orbit-ring .card.is-held .shot-pair button:first-child {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      body.is-work .orbit-ring .card.is-held .shot-pair button:last-child {
+        grid-column: 2;
+        grid-row: 2;
+      }
+      body.is-work .orbit-ring .card.is-held .shot-expand {
+        grid-column: 3;
+        grid-row: 2;
+      }
+      body.is-work .orbit-ring .card.is-held .shot-dots {
+        grid-row: 3;
+      }
+      #shot-lightbox .lb-prev { left: 0.5rem; }
+      #shot-lightbox .lb-next { right: 0.5rem; }
+    }
+
     html.motion .reveal {
       opacity: 0;
       transform: translateY(18px);
@@ -1734,7 +1962,9 @@
       body.is-work #sheet,
       body.is-work #work,
       body.is-work #studios { overflow: auto; }
-      body.is-work #sheet-close { top: 0.7rem; right: 0.7rem; z-index: 400; }
+      body.is-work #sheet-close { top: 0.7rem; right: 0.7rem; z-index: 420; }
+      #home-back { top: 4.15rem; left: 0.7rem; font-size: 0.74rem; padding: 0.45rem 0.75rem; }
+      body.is-reading #home-back { top: 0.7rem; }
       body.is-reading .orbit-back {
         top: auto;
         bottom: 0.7rem;
@@ -1742,6 +1972,17 @@
         left: 0.7rem;
         z-index: 400;
         text-align: center;
+      }
+      body.is-work .orbit-ring .card:not(.is-held) {
+        min-width: 7.2rem;
+        min-height: 4.4rem;
+      }
+      body.is-work .orbit-ring {
+        touch-action: pan-y;
+      }
+      @media (orientation: landscape) {
+        #home-back { top: 3.6rem; }
+        body.is-reading #home-back { top: 0.55rem; }
       }
       body.is-work .orbit-ring .card.is-held {
         top: 0;
@@ -1782,6 +2023,223 @@
         padding: 0.45rem 0.2rem;
       }
     }
+
+    .bar { gap: 0.85rem; }
+    .nav-links { gap: 0.95rem; }
+    .nav-links a, .more-btn {
+      white-space: nowrap;
+      font-size: 0.9rem;
+      font-weight: 560;
+      letter-spacing: 0.01em;
+    }
+    .nav-links a { border: 0; padding: 0.2rem 0; }
+    .nav-links a:hover, .more-btn:hover { color: #f3e6c4; }
+    .more { position: relative; }
+    .more-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+      padding: 0.2rem 0;
+    }
+    .more-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.7rem);
+      right: 0;
+      min-width: 13.5rem;
+      padding: 0.55rem 0;
+      background: rgba(8, 12, 24, 0.96);
+      border: 1px solid rgba(228, 194, 122, 0.28);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      z-index: 20;
+    }
+    .more.open .more-menu { display: grid; animation: moreIn 0.22s ease; }
+    .more-menu a { display: block; padding: 0.45rem 0.9rem; }
+    @keyframes moreIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: none; }
+    }
+    .sound-btn {
+      width: 2.35rem;
+      height: 2.35rem;
+      padding: 0;
+      display: inline-grid;
+      place-items: center;
+      border: 0;
+      margin-left: 0.15rem;
+      position: relative;
+    }
+    .sound-btn svg { width: 18px; height: 18px; display: block; }
+    .sound-btn .wave-off { display: none; }
+    .sound-btn.is-off .wave-on { display: none; }
+    .sound-btn.is-off .wave-off { display: block; }
+    .resume-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #1a1408;
+      background: #e4c27a;
+      border: 1px solid #f3e6c4;
+      text-decoration: none;
+      font-family: Outfit, "Segoe UI", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      padding: 0.42rem 0.75rem;
+      white-space: nowrap;
+    }
+    .resume-link:hover { background: #f3e6c4; color: #1a1408; }
+    .resume-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #e4c27a;
+      background: transparent;
+      border: 0;
+      text-decoration: none;
+      font: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      padding: 0;
+      white-space: nowrap;
+    }
+    .resume-download svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+    }
+    .resume-download:hover { color: #f3e6c4; }
+    .more-menu .resume-download {
+      display: flex;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 560;
+    }
+    .contact-links .resume-download {
+      color: #e4c27a;
+      text-decoration-color: rgba(228, 194, 122, 0.45);
+    }
+    .enable-sound {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 50;
+      border: 1px solid rgba(228, 194, 122, 0.7);
+      background: rgba(8, 12, 24, 0.92);
+      color: #f3e6c4;
+      font: inherit;
+      font-size: 0.86rem;
+      padding: 0.45rem 0.75rem;
+      cursor: pointer;
+    }
+    .enable-sound[hidden] { display: none; }
+    .orbit-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin: 0 0 0.45rem;
+    }
+    .orbit-pause {
+      border: 1px solid rgba(228, 194, 122, 0.45);
+      background: transparent;
+      color: #f3e6c4;
+      font: inherit;
+      font-size: 0.82rem;
+      padding: 0.25rem 0.6rem;
+      cursor: pointer;
+    }
+    .orbit-tools label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #f3e6c4;
+      font-size: 0.82rem;
+    }
+    .orbit-speed { width: 8.5rem; accent-color: #e4c27a; }
+    body.is-work .work-dock { max-height: 28vh; }
+    .orbit-ring { touch-action: pan-y; cursor: grab; }
+    .orbit-ring.is-dragging { cursor: grabbing; }
+    #work-ring::after {
+      content: "Enterprise Connect";
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      color: rgba(243, 230, 196, 0.78);
+      font-family: Fraunces, Palatino, serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      pointer-events: none;
+      text-shadow: 0 0 18px rgba(126, 176, 190, 0.45);
+    }
+    #work-ring .card:not(.is-held) {
+      box-shadow: 0 0 28px rgba(110, 168, 186, 0.22);
+    }
+    #projects .card:not(.is-held) {
+      box-shadow: 0 0 22px rgba(228, 194, 122, 0.16);
+    }
+    #work-ring.is-reading::after, #work-ring:has(.is-held)::after { opacity: 0; }
+    .about-story { max-width: 46rem; }
+    .about-story h2 { font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 520; letter-spacing: -0.03em; text-transform: none; }
+    .about-kicker { color: #e4c27a; letter-spacing: 0.04em; margin: 0.4rem 0 1.2rem; }
+    .about-lead p { max-width: 42rem; }
+    .story-grid { display: grid; gap: 1.4rem; margin: 2rem 0; }
+    .story-card {
+      padding: 0.2rem 0 0.4rem;
+      border-top: 1px solid rgba(228, 194, 122, 0.28);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .story-card.is-in { opacity: 1; transform: none; }
+    .story-card span { color: #e4c27a; font-family: Outfit, sans-serif; font-size: 0.78rem; letter-spacing: 0.14em; }
+    .story-card h3 { margin: 0.25rem 0 0.45rem; font-family: Fraunces, Palatino, serif; font-weight: 520; font-size: 1.55rem; }
+    .about-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin: 1.4rem 0; }
+    .about-stats div { border-top: 1px solid rgba(228, 194, 122, 0.35); padding-top: 0.55rem; }
+    .about-stats strong { display: block; color: #f3e6c4; font-family: Fraunces, Palatino, serif; font-weight: 520; font-size: 1.15rem; }
+    .about-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.2rem; }
+    .about-actions a.ghost-link { color: #f3e6c4; align-self: center; }
+    .about-time { margin: 1.4rem 0 0; padding: 0; list-style: none; }
+    .about-time li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.6rem; padding: 0.45rem 0; border-top: 1px solid rgba(214, 206, 230, 0.16); }
+    .about-time time { color: #e4c27a; }
+    .cred-preview {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(4, 6, 14, 0.88);
+      display: grid;
+      place-items: center;
+      padding: 1.2rem;
+    }
+    .cred-preview[hidden] { display: none; }
+    .cred-preview img { max-width: min(920px, 94vw); max-height: 82vh; object-fit: contain; }
+    .cred-preview button { position: absolute; top: 1rem; right: 1rem; }
+    .scan img { cursor: zoom-in; }
+    @media (prefers-reduced-motion: reduce) {
+      .story-card { opacity: 1; transform: none; transition: none; }
+      .more.open .more-menu { animation: none; }
+    }
+    @media (max-width: 900px) {
+      .more { width: 100%; }
+      .more-menu, .more.open .more-menu {
+        display: grid;
+        position: static;
+        min-width: 0;
+        padding: 0.2rem 0 0.2rem 0.4rem;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        animation: none;
+      }
+      .more-btn { display: none; }
+      .about-time li { grid-template-columns: 1fr; gap: 0.1rem; }
+    }
+    @media (max-width: 640px) {
+      .about-stats { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body id="top">
@@ -1810,24 +2268,54 @@
     <div class="bar">
       <a class="brand" href="#top">Ranjana Gaur</a>
       <nav id="nav" class="nav-links" aria-label="Page">
-        <a href="#about" data-orbit="about">About Ranjana</a>
+        <a href="#about" data-orbit="about">About</a>
         <a href="#work" data-orbit="work">Work</a>
         <a href="#studios" data-orbit="studios">Studios</a>
         <a href="#experience" data-orbit="teaching">Teaching</a>
-        <a href="#leadership" data-orbit="tedx">TEDx</a>
-        <a href="#beyond" data-orbit="beyond">Beyond the timetable</a>
-        <a href="#education" data-orbit="education">Education</a>
         <a href="#record" data-orbit="record">Credentials</a>
-        <a href="https://github.com/ranjanagaur" rel="noopener">GitHub</a>
         <a href="#contact" data-orbit="contact">Contact</a>
+        <div class="more" id="more">
+          <button type="button" class="more-btn" id="more-btn" aria-expanded="false" aria-controls="more-menu">More</button>
+          <div class="more-menu" id="more-menu">
+            <a href="#leadership" data-orbit="tedx">TEDx</a>
+            <a href="#beyond" data-orbit="beyond">Beyond the Timetable</a>
+            <a href="#education" data-orbit="education">Education</a>
+            <a href="https://github.com/ranjanagaur" rel="noopener">GitHub</a>
+            <a class="resume-download" href="assets/Ranjana-Gaur-Resume.pdf" download="Ranjana-Gaur-Resume.pdf">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download Resume
+            </a>
+          </div>
+        </div>
       </nav>
-      <button type="button" class="mail-btn sound-btn" id="sound" aria-pressed="true">Sound</button>
-      <a class="mail-btn" href="mailto:gaur2693@gmail.com">Email</a>
+      <button type="button" class="mail-btn sound-btn" id="sound" aria-pressed="true" aria-label="Sound on" title="Sound on">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"></path>
+          <path class="wave-on" d="M16.5 8.5a5 5 0 0 1 0 7M18.8 6.2a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+          <path class="wave-off" d="M16 9.5 21 15M21 9.5 16 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+      </button>
       <button class="menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
   </header>
-      <button type="button" class="help-btn" id="help" aria-expanded="false" aria-controls="sky-hint">Help</button>
+      <button type="button" class="enable-sound" id="enable-sound" hidden>Enable Sound</button>
+  <button type="button" class="help-btn" id="help" aria-expanded="false" aria-controls="sky-hint">Help</button>
+  <div class="cred-preview" id="cred-preview" hidden>
+    <button type="button" id="cred-preview-close">Close</button>
+    <img alt="">
+  </div>
       <p class="sky-hint" id="sky-hint">Click a planet to visit it. Drag the sky to look around. Work and Studios are two orbits. They travel from left to right. Click one to stop and read it.</p>
+  <button type="button" id="home-back" aria-label="Back to Solar System">← Solar System</button>
+  <div id="shot-lightbox" aria-hidden="true" role="dialog" aria-label="Screenshot viewer">
+    <button type="button" class="lb-close" aria-label="Close">Close</button>
+    <button type="button" class="lb-prev" aria-label="Previous screenshot">←</button>
+    <img alt="">
+    <button type="button" class="lb-next" aria-label="Next screenshot">→</button>
+    <div class="lb-meta">
+      <span class="lb-count"></span>
+      <div class="shot-dots" role="tablist" aria-label="Screenshots"></div>
+    </div>
+  </div>
   <div id="sheet">
     <button type="button" id="sheet-close">Close</button>
   </div>
@@ -1856,13 +2344,60 @@
       </section>
 
       <section id="about" class="orbit" data-orbit="about" hidden aria-labelledby="about-title">
-        <div class="section-head">
-          <h2 id="about-title" data-letters>About Ranjana</h2>
-          <p>I teach artificial intelligence at Delhi Public School, Sushant Lok, and I build the tools the class did not have.</p>
-        </div>
         <div class="about-grid">
-          <div>
-            <p>I have taught in CBSE schools since 2020, and before that I taught computers in Delhi. I hold an M.C.A. and an M.Ed., and I am CTET and HTET qualified.</p>
+          <div class="about-story">
+            <div class="section-head">
+              <h2 id="about-title">Beyond the Titles. Behind the Ideas.</h2>
+              <p class="about-kicker">An Educator by Experience. A Technologist by Curiosity. An Innovator by Practice.</p>
+            </div>
+            <div class="about-lead">
+              <p>I am Ranjana Gaur, an educator and technology enthusiast with over six years of experience exploring the intersection of education, artificial intelligence and digital innovation.</p>
+              <p>My professional journey has been shaped by a simple belief: technology is most meaningful when it solves real problems, makes knowledge more accessible and creates opportunities for people to do more.</p>
+              <p>Over the years, I have worked across computer science education, artificial intelligence, curriculum development and technology-integrated learning. My experience in education has allowed me to design learning experiences, develop academic resources, mentor students and translate complex technological concepts into practical, engaging applications.</p>
+              <p>But my curiosity extends beyond the classroom.</p>
+              <p>I enjoy exploring how ideas can become working solutions. From developing AI-based student projects and interactive learning applications to experimenting with Python, web technologies and enterprise application concepts, I continuously look for opportunities to turn knowledge into something tangible.</p>
+              <p>I am particularly interested in the evolving relationship between artificial intelligence, human-centred design and real-world problem-solving.</p>
+            </div>
+            <div class="about-stats" aria-label="Professional focus">
+              <div><strong>6+ Years of Experience</strong><span>Teaching across computer science and artificial intelligence.</span></div>
+              <div><strong>Artificial Intelligence Education</strong><span>Classes IX–XII, Delhi Public School, Sushant Lok.</span></div>
+              <div><strong>Computer Science Teaching</strong><span>Computer applications, ICT and informatics practice.</span></div>
+              <div><strong>Technology &amp; Innovation Projects</strong><span>Classroom studios and Enterprise Connect.</span></div>
+            </div>
+            <div class="story-grid">
+              <article class="story-card">
+                <span>01</span>
+                <h3>The Person</h3>
+                <p>I teach, and I keep asking how an idea can become something a person can actually use. Curiosity is the habit behind that work: learn the idea, test it, and keep what proves useful.</p>
+              </article>
+              <article class="story-card">
+                <span>02</span>
+                <h3>The Educator</h3>
+                <p>Six years and more in classrooms, teaching computer science and artificial intelligence. The work includes curriculum development, lesson planning, instructional design, student mentoring and technology-integrated learning.</p>
+              </article>
+              <article class="story-card">
+                <span>03</span>
+                <h3>The Technologist</h3>
+                <p>I build and explore AI-based projects, Python applications, web technologies and enterprise application concepts. The aim is a working solution, not a claim of a software-engineering career.</p>
+              </article>
+              <article class="story-card">
+                <span>04</span>
+                <h3>The Direction</h3>
+                <p>The next work stays with artificial intelligence, technology and innovation, human-centred design, digital transformation, and practical technology that people can use.</p>
+              </article>
+            </div>
+            <ol class="about-time">
+              <li><time>2017–2018</time><span>PGT Computer Teacher, GVIPS, Delhi</span></li>
+              <li><time>2020–2021</time><span>TGT Computer Science, St. PBN Public School, Gurugram</span></li>
+              <li><time>2021</time><span>PGT Computer Science, Delhi International School, Dwarka</span></li>
+              <li><time>2021–2025</time><span>TGT Computer Science and AI, DPSG Palam Vihar, Gurugram</span></li>
+              <li><time>2025–present</time><span>TGT Artificial Intelligence, Delhi Public School, Sushant Lok, Gurugram</span></li>
+            </ol>
+            <div class="about-lead">
+              <p>I believe learning should never stop at knowing how something works. It should lead to the confidence to experiment, the ability to create and the courage to build something new.</p>
+              <p>I am continually evolving, exploring new technologies and expanding the boundaries of what I can create.</p>
+              <p>My journey is not limited to one professional title. It is driven by curiosity, creativity and the desire to make technology meaningful.</p>
+            </div>
             <div class="badges" aria-label="Selected badges">
               <img src="images/mie.png" alt="Microsoft Innovative Educator badge">
               <img src="images/ai-aware.png" alt="Intel AI for All, AI Aware 2023 badge for Ranjana Gaur">
@@ -1872,6 +2407,10 @@
               <strong>Open to</strong>
               A school that wants its AI practicals designed properly, or a team that wants the person who shipped Enterprise Connect.
             </aside>
+            <div class="about-actions">
+              <a class="resume-link" href="assets/Ranjana-Gaur-Resume.pdf" download="Ranjana-Gaur-Resume.pdf">Download My Resume ↓</a>
+              <a class="ghost-link" href="#work" data-orbit="work">Explore My Work</a>
+            </div>
           </div>
           <figure class="portrait">
             <img src="images/stage.jpg" alt="Ranjana Gaur speaking on stage at DPS Sushant Lok">
@@ -1914,7 +2453,7 @@
         <a href="#record" data-orbit="record">
           <div>
             <strong>The record</strong>
-            <p>M.C.A., M.Ed., CTET, and Microsoft Innovative Educator Expert. The scans open when you ask.</p>
+            <p>M.C.A., M.Ed., CTET, and Microsoft Innovative Educator Expert.</p>
           </div>
           <span class="num">05</span>
         </a>
@@ -1926,26 +2465,31 @@
           <p>Enterprise Connect is live. The public site uses demonstration data. It is not a bank.</p>
         </div>
         <div class="work-dock">
+          <div class="orbit-tools">
+            <button type="button" class="orbit-pause" aria-pressed="false">Pause</button>
+            <label>Speed <input class="orbit-speed" type="range" min="0.2" max="3" step="0.2" value="1" aria-label="Work orbit speed"></label>
+            <span class="orbit-speed-label">1x · Normal</span>
+          </div>
           <p class="links" style="margin:0 0 0.6rem"><a href="https://github.com/ranjanagaur/enterprise-client-lifecycle-management" rel="noopener">Repository</a></p>
           <p class="turn-hint">These travel from left to right. Click one to stop and read it. The link sits under the note.</p>
           <div class="ring-controls">
-            <button type="button" class="orbit-back" id="work-play">Back to the orbit</button>
+            <button type="button" class="orbit-back" id="work-play">Back to Work</button>
             <button type="button" class="orbit-prev" id="work-prev">Previous</button>
             <button type="button" class="orbit-next" id="work-next">Next</button>
           </div>
         </div>
         <div class="grid orbit-ring" id="work-ring">
-          <article class="card" data-kind="shipped" data-pages="customer">
-            <span class="domain">Customer</span>
+          <article class="card" data-kind="shipped" data-pages="customer" data-category="Enterprise Applications">
+            <span class="domain">Enterprise Applications · Web Development</span>
             <h3>Customer portal</h3>
-            <p>A company registers, completes the sample questionnaire, and sends documents for review. The public site uses demonstration data. It is not a bank.</p>
+            <p>A company registers, completes the sample questionnaire, and sends documents for review. The public site uses demonstration data. It is not a bank. Built as part of Enterprise Connect and published on Vercel.</p>
             <span class="tag"><a href="https://enterprise-clm-customer-portal.vercel.app" rel="noopener">Open the customer portal</a></span>
             <img class="shot" src="images/portals/customer/05-overview.jpg" alt="Enterprise Connect customer portal overview">
           </article>
-          <article class="card" data-kind="shipped" data-pages="employee">
-            <span class="domain">Employee</span>
+          <article class="card" data-kind="shipped" data-pages="employee" data-category="Enterprise Applications">
+            <span class="domain">Enterprise Applications · Web Development</span>
             <h3>Employee desk</h3>
-            <p>The reviewer opens the same case, reads the documents, and records a demonstration risk score. The public desk and the local book are not the same database.</p>
+            <p>The reviewer opens the same case, reads the documents, and records a demonstration risk score. The public desk and the local book are not the same database. Built as part of Enterprise Connect and published on Vercel.</p>
             <span class="tag"><a href="https://enterprise-clm-employee-portal.vercel.app" rel="noopener">Open the employee desk</a></span>
             <img class="shot" src="images/portals/employee/01-sign-in.jpg" alt="Enterprise Connect employee desk sign-in">
           </article>
@@ -1958,6 +2502,11 @@
           <p>Eighteen class applications. Each one says where the data came from, and where the model loses.</p>
         </div>
         <div class="work-dock">
+          <div class="orbit-tools">
+            <button type="button" class="orbit-pause" aria-pressed="false">Pause</button>
+            <label>Speed <input class="orbit-speed" type="range" min="0.2" max="3" step="0.2" value="1" aria-label="Studios orbit speed"></label>
+            <span class="orbit-speed-label">1x · Normal</span>
+          </div>
           <div class="filters" role="toolbar" aria-label="Filter studios">
             <button type="button" data-filter="all" aria-pressed="true">All</button>
             <button type="button" data-filter="scored" aria-pressed="false">Scored against a baseline</button>
@@ -1965,138 +2514,139 @@
             <button type="button" data-filter="campus" aria-pressed="false">School campus</button>
             <button type="button" data-filter="limit" aria-pressed="false">Limit written on the page</button>
           </div>
-          <p class="turn-hint">The studios travel from left to right. Click one to stop and read it. Previous and Next walk its screens.</p>
+          <p class="links" style="margin:0 0 0.6rem"><a href="https://ranjanagaur-gurugram-ai-capstone-projects-2026-27-hubapp-kqanyd.streamlit.app/" target="_blank" rel="noopener">Open Capstone hub</a></p>
+          <p class="turn-hint">The studios travel from left to right. Click one to stop and read it. Open live demo runs the Streamlit app. Previous and Next walk its screens.</p>
           <div class="ring-controls">
-            <button type="button" class="orbit-back" id="studio-play">Back to the orbit</button>
+            <button type="button" class="orbit-back" id="studio-play">Back to Studios</button>
             <button type="button" class="orbit-prev" id="studio-prev">Previous project</button>
             <button type="button" class="orbit-next" id="studio-next">Next project</button>
           </div>
         </div>
         <div class="grid orbit-ring" id="projects">
-          <article class="card" data-kind="scored">
+          <article class="card" data-kind="scored" data-demo="https://ranjanagaur-gurugram-ai-capstone-projects-01-airscopeapp-v3w5jg.streamlit.app/">
             <span class="domain">Air</span>
             <h3>AirScope</h3>
             <p>Next-day PM2.5 for Gurugram sampling zones, from the public CAMS atmospheric model. On the held-out days, linear regression MAE is 22.61 against a historical-mean MAE of 43.59. The screen calls it model air, not a CPCB station forecast.</p>
-            <span class="tag">Beats the mean. Still not a city monitor.</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-projects-01-airscopeapp-v3w5jg.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · Beats the mean. Still not a city monitor.</span>
             <img class="shot" src="images/studios/airscope.jpg" alt="AirScope screen showing daily mean PM2.5 by Gurugram sampling zone">
           </article>
-          <article class="card" data-kind="map">
+          <article class="card" data-kind="map" data-demo="https://ranjanagaur-gurugram-ai-capstone-proj-02-trafficpulseapp-dzctmc.streamlit.app/">
             <span class="domain">Mobility</span>
             <h3>TrafficPulse</h3>
             <p>OpenStreetMap road centres as a map of Gurugram. Vehicle counts are typed in by the group. The map is not treated as traffic volume.</p>
-            <span class="tag">A context map. The counts were collected.</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-proj-02-trafficpulseapp-dzctmc.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · A context map. The counts were collected.</span>
             <img class="shot" src="images/studios/trafficpulse.jpg" alt="TrafficPulse screen showing the Gurugram road map">
           </article>
-          <article class="card" data-kind="map limit">
+          <article class="card" data-kind="map limit" data-demo="https://ranjanagaur-gurugram-ai-capstone-proje-03-transitwiseapp-t5lvf7.streamlit.app/">
             <span class="domain">Mobility</span>
             <h3>TransitWise</h3>
             <p>A community GTFS build: 1,117 stops, 148 routes, 3,124 scheduled trips. A model of trips at a stop is almost the same as predicting the average, so the useful page is the stop map.</p>
-            <span class="tag">Schedule, not passenger counts</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-proje-03-transitwiseapp-t5lvf7.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · Schedule, not passenger counts</span>
             <img class="shot" src="images/studios/transitwise.jpg" alt="TransitWise screen showing stops, routes and scheduled trips">
           </article>
-          <article class="card" data-kind="limit">
+          <article class="card" data-kind="limit" data-demo="https://ranjanagaur-gurugram-ai-capstone-proje-04-roadcare-aiapp-lkrzxs.streamlit.app/">
             <span class="domain">Infrastructure</span>
             <h3>RoadCare AI</h3>
             <p>Measures a road photograph with OpenCV. A damage class is stored only when the group assigns it. There is no accuracy number, because there is no held-out confusion matrix yet.</p>
-            <span class="tag">Measurement, not a trained detector</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-proje-04-roadcare-aiapp-lkrzxs.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · Measurement, not a trained detector</span>
             <img class="shot" src="images/studios/roadcare.jpg" alt="RoadCare AI screen for measuring a road photograph">
           </article>
-          <article class="card" data-kind="limit">
+          <article class="card" data-kind="limit" data-demo="https://ranjanagaur-gurugram-ai-capstone-project-05-rainrouteapp-7fzucw.streamlit.app/">
             <span class="domain">Water</span>
             <h3>RainRoute</h3>
             <p>Daily rainfall for sampling zones, with IMD-style bands. The random forest does not beat yesterday’s rainfall or the historical mean. Waterlogging is a separate observation log.</p>
-            <span class="tag">Model loses to persistence</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-project-05-rainrouteapp-7fzucw.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · Model loses to persistence</span>
             <img class="shot" src="images/studios/rainroute.jpg" alt="RainRoute screen showing daily rainfall by sampling zone">
           </article>
-          <article class="card" data-kind="scored">
+          <article class="card" data-kind="scored" data-demo="https://ranjanagaur-gurugram-ai-capstone-projects-06-jaltrackapp-w8aynn.streamlit.app/">
             <span class="domain">Water</span>
             <h3>JalTrack</h3>
             <p>Central Ground Water Board levels in the Gurugram area, from the mid-1990s to 2024. Linear regression test MAE is 4.19 metres, better than the mean. Municipal supply hours are a different file, and the easier validation score is not the result to quote.</p>
-            <span class="tag">Groundwater, not supply hours</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-projects-06-jaltrackapp-w8aynn.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · Groundwater, not supply hours</span>
             <img class="shot" src="images/studios/jaltrack.jpg" alt="JalTrack screen showing mean groundwater level by sampling zone">
           </article>
-          <article class="card" data-kind="map">
+          <article class="card" data-kind="map" data-demo="https://ranjanagaur-gurugram-ai-capstone-pro-07-cleangurugramapp-vhigiq.streamlit.app/">
             <span class="domain">Waste</span>
             <h3>CleanGurugram</h3>
             <p>Seventy public bins and recycling points from OpenStreetMap, plus a log for waste the group actually sees. Those points are not a census of the city’s waste.</p>
-            <span class="tag">Amenities plus a collection form</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-pro-07-cleangurugramapp-vhigiq.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · Amenities plus a collection form</span>
             <img class="shot" src="images/studios/cleangurugram.jpg" alt="CleanGurugram screen showing public bins and a collection log">
           </article>
-          <article class="card" data-kind="map">
+          <article class="card" data-kind="map" data-demo="https://ranjanagaur-gurugram-ai-capstone-proje-08-greenmap-aiapp-qqk4h7.streamlit.app/">
             <span class="domain">Environment</span>
             <h3>GreenMap AI</h3>
             <p>Parks, grass, forest and woodland centres from OpenStreetMap. Area and NDVI were not calculated, and the application says so instead of drawing a satellite layer it does not have.</p>
-            <span class="tag">No invented green-cover percentage</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-proje-08-greenmap-aiapp-qqk4h7.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · No invented green-cover percentage</span>
             <img class="shot" src="images/studios/greenmap.jpg" alt="GreenMap AI screen showing parks and woodland from OpenStreetMap">
           </article>
-          <article class="card" data-kind="scored campus">
+          <article class="card" data-kind="scored campus" data-demo="https://ranjanagaur-gurugram-ai-capstone-projec-09-classsenseapp-odvwlx.streamlit.app/">
             <span class="domain">Campus</span>
             <h3>ClassSense</h3>
             <p>A public house-energy series from Belgium, used to practise a next-hour forecast. Test MAE is 35.39 against a baseline of 49.93. Classroom meters at school are an empty slot, not this file.</p>
-            <span class="tag">Reference series, labelled as one</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-projec-09-classsenseapp-odvwlx.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · Reference series, labelled as one</span>
             <img class="shot" src="images/studios/classsense.jpg" alt="ClassSense screen showing the next-hour energy forecast">
           </article>
-          <article class="card" data-kind="campus limit">
+          <article class="card" data-kind="campus limit" data-demo="https://ranjanagaur-gurugram-ai-capstone-projects-10-foodwiseapp-imitek.streamlit.app/">
             <span class="domain">Campus</span>
             <h3>FoodWise</h3>
             <p>Preparation, served quantity and leftovers for the canteen. No model is fitted until the school’s own rows exist.</p>
-            <span class="tag">Collection before prediction</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-projects-10-foodwiseapp-imitek.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · Collection before prediction</span>
             <img class="shot" src="images/studios/foodwise.jpg" alt="FoodWise screen for canteen preparation, served quantity and leftovers">
           </article>
-          <article class="card" data-kind="scored campus">
+          <article class="card" data-kind="scored campus" data-demo="https://ranjanagaur-gurugram-ai-capstone-proje-11-librarylensapp-ihprrx.streamlit.app/">
             <span class="domain">Campus</span>
             <h3>LibraryLens</h3>
             <p>TF-IDF recommendations over Open Library works. Precision@5 is 0.259, and “precision” here means a shared subject, not a student’s taste. The school shelf is a separate import.</p>
-            <span class="tag">Subject match, not a preference score</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-proje-11-librarylensapp-ihprrx.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · Subject match, not a preference score</span>
             <img class="shot" src="images/studios/librarylens.jpg" alt="LibraryLens screen showing book recommendations">
           </article>
-          <article class="card" data-kind="campus limit">
+          <article class="card" data-kind="campus limit" data-demo="https://ranjanagaur-gurugram-ai-capstone-project-12-aquaclassapp-p7hb9l.streamlit.app/">
             <span class="domain">Campus</span>
             <h3>AquaClass</h3>
             <p>Litres by school block, once the school records them. The city groundwater file is not reused as if it were a school meter.</p>
-            <span class="tag">Waiting on school readings</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-project-12-aquaclassapp-p7hb9l.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · Waiting on school readings</span>
             <img class="shot" src="images/studios/aquaclass.jpg" alt="AquaClass screen for litres recorded by school block">
           </article>
-          <article class="card" data-kind="limit">
+          <article class="card" data-kind="limit" data-demo="https://ranjanagaur-gurugram-ai-capstone-projects-13-binsmartapp-njiyln.streamlit.app/">
             <span class="domain">Waste</span>
             <h3>BinSmart</h3>
             <p>A waste photograph can be inspected. A class is recorded only when a student assigns it. The page does not invent a segregation label.</p>
-            <span class="tag">No accuracy until labels exist</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-projects-13-binsmartapp-njiyln.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · No accuracy until labels exist</span>
             <img class="shot" src="images/studios/binsmart.jpg" alt="BinSmart screen for inspecting a waste photograph">
           </article>
-          <article class="card" data-kind="limit">
+          <article class="card" data-kind="limit" data-demo="https://ranjanagaur-gurugram-ai-capstone-projects-14-plantpalapp-tboarj.streamlit.app/">
             <span class="domain">Environment</span>
             <h3>PlantPal</h3>
             <p>Looks at a leaf photograph and keeps the limits of that method on the page. It does not name a disease.</p>
-            <span class="tag">Description, not a diagnosis</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-projects-14-plantpalapp-tboarj.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · Description, not a diagnosis</span>
             <img class="shot" src="images/studios/plantpal.jpg" alt="PlantPal screen for looking at a leaf photograph">
           </article>
-          <article class="card" data-kind="map">
+          <article class="card" data-kind="map" data-demo="https://ranjanagaur-gurugram-ai-capstone-project-15-dustwatchapp-hwuuvm.streamlit.app/">
             <span class="domain">Environment</span>
             <h3>DustWatch</h3>
             <p>Construction land-use centres from OpenStreetMap, kept separate from AirScope’s pollutants. It is not a PM2.5 monitor.</p>
-            <span class="tag">Land use, not dust concentration</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-project-15-dustwatchapp-hwuuvm.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · Land use, not dust concentration</span>
             <img class="shot" src="images/studios/dustwatch.jpg" alt="DustWatch screen showing construction land-use centres">
           </article>
-          <article class="card" data-kind="campus limit">
+          <article class="card" data-kind="campus limit" data-demo="https://ranjanagaur-gurugram-ai-capstone-project-16-shopsmartapp-7cjqan.streamlit.app/">
             <span class="domain">Campus</span>
             <h3>ShopSmart</h3>
             <p>Weekly units from a public UK online retailer, short on purpose. The historical mean beats the regression. A Gurugram shop would need its own sales file before anyone talked about stock.</p>
-            <span class="tag">The mean wins. Not for ordering.</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-project-16-shopsmartapp-7cjqan.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · The mean wins. Not for ordering.</span>
             <img class="shot" src="images/studios/shopsmart.jpg" alt="ShopSmart screen showing weekly units against the historical mean">
           </article>
-          <article class="card" data-kind="map">
+          <article class="card" data-kind="map" data-demo="https://ranjanagaur-gurugram-ai-capstone-project-17-parkpulseapp-nkqk8g.streamlit.app/">
             <span class="domain">Environment</span>
             <h3>ParkPulse</h3>
             <p>Parks and gardens from OpenStreetMap. Visitor numbers stay at zero until the group observes them. Park centres are not footfall.</p>
-            <span class="tag">Places, not visitors</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-project-17-parkpulseapp-nkqk8g.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · Places, not visitors</span>
             <img class="shot" src="images/studios/parkpulse.jpg" alt="ParkPulse screen showing parks and gardens">
           </article>
-          <article class="card" data-kind="limit">
+          <article class="card" data-kind="limit" data-demo="https://ranjanagaur-gurugram-ai-capstone-projec-18-civicvoiceapp-hty9iy.streamlit.app/">
             <span class="domain">Civic</span>
             <h3>CivicVoice</h3>
             <p>Sorts a typed complaint with keywords the student can see. Saving it does not file anything with MCG or GMDA. It is a rule, not a trained text model.</p>
-            <span class="tag">Visible rules. Nothing is filed with an authority.</span>
+            <span class="tag"><a href="https://ranjanagaur-gurugram-ai-capstone-projec-18-civicvoiceapp-hty9iy.streamlit.app/" target="_blank" rel="noopener">Open live demo</a> · Visible rules. Nothing is filed with an authority.</span>
             <img class="shot" src="images/studios/civicvoice.jpg" alt="CivicVoice screen for sorting a typed complaint with visible keywords">
           </article>
         </div>
@@ -2351,22 +2901,30 @@
       </section>
 
       <details class="record orbit" id="record" data-orbit="record" hidden>
-        <summary>The record, if an interviewer wants it</summary>
+        <summary>Credentials</summary>
       <section id="credentials" aria-labelledby="cred-title">
         <div class="section-head">
-          <h2 id="cred-title"><span class="index-no">06</span>Credentials</h2>
-          <p>Eligibility, Microsoft, AI programmes, and the workshops named on the certificates. The scans are under Certificates.</p>
+          <h2 id="cred-title">Credentials &amp; Professional Certifications</h2>
         </div>
         <div class="cred-groups">
           <details class="fold">
-            <summary>Eligibility</summary>
+            <summary>Academic Qualifications</summary>
+            <div class="cred"><div><b>M.Ed.</b><span>Gurugram University, RLS College of Education, Sidhrawali. 80%.</span></div><time>2021</time></div>
+            <div class="cred"><div><b>B.Ed.</b><span>Maharshi Dayanand University, Rohtak. RLS College of Education. 70.4%.</span></div><time>2019</time></div>
+            <div class="cred"><div><b>M.C.A.</b><span>Maharshi Dayanand University, Government College for Girls, Gurugram. 75.8%.</span></div><time>2017</time></div>
+            <div class="cred"><div><b>B.C.A.</b><span>Maharshi Dayanand University, Government College for Girls, Gurugram. 68.9%.</span></div><time>2014</time></div>
+            <div class="cred"><div><b>Class XII</b><span>CBSE, C.C.A. School. 69.6%.</span></div><time>2011</time></div>
+            <div class="cred"><div><b>Class X</b><span>CBSE, MVM Public School. 70%.</span></div><time>2009</time></div>
+          </details>
+          <details class="fold">
+            <summary>Professional Eligibility</summary>
             <div class="cred"><div><b>CTET, CBSE</b><span>PRT 103/150 and TGT 97/150, December 2019.</span></div><time>2019</time></div>
             <div class="cred"><div><b>HTET, HBSE</b><span>TGT English, 99/150.</span></div><time>2019</time></div>
             <div class="cred"><div><b>AWES</b><span>Qualified for PRT.</span></div><time>PRT</time></div>
             <div class="cred"><div><b>OLET, M.C.A. entrance</b><span>23rd rank.</span></div><time>Rank 23</time></div>
           </details>
           <details class="fold">
-            <summary>Microsoft</summary>
+            <summary>Microsoft Certifications</summary>
             <div class="cred"><div><b>Microsoft Innovative Educator Expert</b><span>2023–24, 2024–25 and 2025–26. The 2025–26 badge is on <a href="https://credly.com/badges/0cb9be1c-045c-4a00-b2e5-2720692e75ba" rel="noopener">Credly</a>.</span></div><time>2023–2026</time></div>
             <details class="cred-line">
               <summary><div><b>21st Century Learning Design</b><span>Microsoft Learn, 7 hours.</span></div><time>25 May 2023</time></summary>
@@ -2382,7 +2940,7 @@
             </details>
           </details>
           <details class="fold">
-            <summary>Artificial intelligence</summary>
+            <summary>Artificial Intelligence &amp; Technology</summary>
             <details class="cred-line">
               <summary><div><b>Empowering Teachers with AI, and Phase II</b><span>NCERT programme. Both certificates are dated 13 January 2026.</span></div><time>Jan 2026</time></summary>
               <figure class="scan"><img src="images/certificates/01-empowering-ai.jpg" alt="NCERT certificate for Empowering Teachers with Artificial Intelligence, awarded to Ranjana Gaur on 13 January 2026"><figcaption>Empowering Teachers with AI, CIET–NCERT, 13 January 2026</figcaption></figure>
@@ -2415,7 +2973,7 @@
             </details>
           </details>
           <details class="fold">
-            <summary>School workshops</summary>
+            <summary>Professional Development &amp; Workshops</summary>
             <details class="cred-line">
               <summary><div><b>Promoting Mental Health and Wellness among Students</b><span>CBSE, one day at DPS Sushant Lok, and an earlier day at Queen’s Convent School, Rohini.</span></div><time>2026</time></summary>
               <figure class="scan"><img src="images/certificates/04-mental-health-sushant-lok.jpg" alt="CBSE certificate for Promoting Mental Health and Wellness among Students at DPS Sushant Lok"><figcaption>Promoting Mental Health and Wellness among Students, DPS Sushant Lok, 19 September 2026</figcaption></figure>
@@ -2457,7 +3015,7 @@
         <details class="fold">
           <summary>Certificates</summary>
         <div class="cert-proof">
-          <p class="cert-note">Twenty-four scans from the certificate folder. The CTET scores are listed above. That scan stays off this page, because it prints family names and a roll number. Pay slips are not here.</p>
+          <p class="cert-note">Select a certificate to preview it.</p>
           <div class="reel" id="cert-slider">
             <div class="reel-stage">
               <figure class="is-shown">
@@ -2664,6 +3222,10 @@
           <a href="mailto:gaur2693@gmail.com">gaur2693@gmail.com</a>
           <button type="button" class="copy-mail" data-mail="gaur2693@gmail.com">Copy email</button>
           <a href="https://www.linkedin.com/in/ranjanagaur/" rel="noopener">linkedin.com/in/ranjanagaur</a>
+          <a class="resume-download" href="assets/Ranjana-Gaur-Resume.pdf" download="Ranjana-Gaur-Resume.pdf">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download My Resume (PDF)
+          </a>
           <span>Gurugram, Haryana</span>
         </div>
       </section>
@@ -2998,22 +3560,57 @@
           event.preventDefault();
           showOrbit(link.dataset.orbit, true);
         }
+        more.classList.remove("open");
+        moreBtn.setAttribute("aria-expanded", "false");
         nav.classList.remove("open");
         menu.setAttribute("aria-expanded", "false");
         menu.textContent = "Menu";
       });
     });
     let selectedOrbit = "";
+    let selectedCard = "";
+    let navSyncing = false;
     const sheet = document.getElementById("sheet");
+    const homeBack = document.getElementById("home-back");
     document.querySelectorAll(".orbit, #contact").forEach((panel) => {
       panel.hidden = true;
       sheet.appendChild(panel);
     });
-    const showOrbit = (name) => {
-      selectedOrbit = name || "";
+    const navUrl = (orbit, card) => {
+      const url = new URL(location.href);
+      if (orbit) url.searchParams.set("orbit", orbit);
+      else url.searchParams.delete("orbit");
+      if (card) url.searchParams.set("card", card);
+      else url.searchParams.delete("card");
+      return url.pathname + url.search + url.hash;
+    };
+    const syncHistory = (orbit, card, push) => {
+      if (navSyncing) return;
+      const state = { orbit: orbit || "", card: card || "" };
+      const href = navUrl(orbit, card);
+      const current = history.state && typeof history.state === "object" ? history.state : {};
+      const same = (current.orbit || "") === state.orbit && (current.card || "") === state.card;
+      if (same && !push) {
+        history.replaceState(state, "", href);
+        return;
+      }
+      if (same) return;
+      if (push) history.pushState(state, "", href);
+      else history.replaceState(state, "", href);
+    };
+    const dismissIntro = () => {
+      if (!intro) return;
+      intro.classList.add("is-gone");
+      try { intro.remove(); } catch (error) {}
+    };
+    const showOrbit = (name, push = false, keepCard = false) => {
+      const next = name || "";
+      if (!keepCard) selectedCard = "";
+      selectedOrbit = next;
       const open = Boolean(selectedOrbit);
       document.body.classList.toggle("is-zoomed", open);
       if (open) {
+        dismissIntro();
         hint.classList.remove("is-open");
         help.setAttribute("aria-expanded", "false");
       }
@@ -3044,21 +3641,110 @@
         }
         if (dock && kits && kits.parentElement !== dock) dock.appendChild(kits);
       }
-      if (window.resumeOrbits) window.resumeOrbits();
+      if (window.resumeOrbits && !keepCard) window.resumeOrbits();
       if (!open) {
         sheet.classList.remove("is-open");
+        document.body.classList.remove("is-reading");
+        syncHistory("", "", push);
         return;
       }
       sheet.classList.add("is-open");
       sheet.scrollTop = 0;
+      syncHistory(selectedOrbit, selectedCard, push);
+      if (window.syncSectionBack) window.syncSectionBack();
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (window.refreshStudioRing) window.refreshStudioRing();
+        if (keepCard && selectedCard && window.openOrbitCard) window.openOrbitCard(selectedOrbit, selectedCard);
       }));
     };
-    document.getElementById("sheet-close").addEventListener("click", () => showOrbit(""));
+    const goHome = (push = true) => {
+      selectedCard = "";
+      document.getElementById("shot-lightbox")?.classList.remove("is-open");
+      const lb = document.getElementById("shot-lightbox");
+      if (lb) lb.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("is-reading");
+      document.querySelectorAll(".orbit-ring.is-reading").forEach((ring) => ring.classList.remove("is-reading"));
+      document.querySelectorAll(".orbit-ring .card.is-held, .orbit-ring .card.is-front").forEach((card) => {
+        card.classList.remove("is-held", "is-front");
+        card.style.position = "";
+        card.style.left = "";
+        card.style.top = "";
+        card.style.right = "";
+        card.style.bottom = "";
+        card.style.width = "";
+        card.style.height = "";
+        card.style.transform = "";
+        card.style.zIndex = "";
+        card.style.opacity = "";
+      });
+      showOrbit("", push);
+      if (window.syncSectionBack) window.syncSectionBack();
+    };
+    window.setOrbitCard = (cardId, push = true) => {
+      selectedCard = cardId || "";
+      syncHistory(selectedOrbit, selectedCard, push);
+    };
+    document.querySelectorAll("#about [data-orbit]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        showOrbit(link.dataset.orbit, true);
+      });
+    });
+    const stepBackFromReading = (push = true) => {
+      if (!document.body.classList.contains("is-reading")) return false;
+      if (window.resumeOrbits) {
+        window.resumeOrbits(push);
+        return true;
+      }
+      return false;
+    };
+    const syncSectionBack = () => {
+      const reading = document.body.classList.contains("is-reading");
+      const studioBack = document.getElementById("studio-play");
+      const workBack = document.getElementById("work-play");
+      if (studioBack) {
+        studioBack.textContent = "Back to Studios";
+        studioBack.setAttribute("aria-label", "Back to Studios");
+      }
+      if (workBack) {
+        workBack.textContent = "Back to Work";
+        workBack.setAttribute("aria-label", "Back to Work");
+      }
+      if (!homeBack) return;
+      homeBack.removeAttribute("aria-hidden");
+      if (reading && selectedOrbit === "studios") {
+        homeBack.textContent = "← Back to Studios";
+        homeBack.setAttribute("aria-label", "Back to Studios");
+        return;
+      }
+      if (reading && selectedOrbit === "work") {
+        homeBack.textContent = "← Back to Work";
+        homeBack.setAttribute("aria-label", "Back to Work");
+        return;
+      }
+      if (reading) {
+        homeBack.textContent = "← Back to Project Orbit";
+        homeBack.setAttribute("aria-label", "Back to Project Orbit");
+        return;
+      }
+      homeBack.textContent = "← Solar System";
+      homeBack.setAttribute("aria-label", "Back to Solar System");
+    };
+    window.syncSectionBack = syncSectionBack;
+    document.getElementById("sheet-close").addEventListener("click", () => {
+      if (stepBackFromReading(true)) return;
+      goHome(true);
+    });
+    if (homeBack) homeBack.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      // Only leave the section when not reading a project
+      if (stepBackFromReading(true)) return;
+      goHome(true);
+    });
     document.querySelector(".brand").addEventListener("click", (event) => {
       event.preventDefault();
-      showOrbit("");
+      goHome(true);
     });
     document.querySelectorAll(".planet, a[data-orbit]").forEach((control) => {
       if (control.closest("#nav")) return;
@@ -3067,8 +3753,42 @@
         showOrbit(control.dataset.orbit, true);
       });
     });
-    history.replaceState(null, "", location.pathname + location.search);
-    showOrbit("");
+    sheet.addEventListener("click", (event) => {
+      if (!sheet.classList.contains("is-open")) return;
+      if (event.target.closest("#home-back, #sheet-close, a, button, input, .card, .filters, .work-dock, .orbit-tools, .ring-controls, .cred-list, details, summary, .about-grid, .section-head, .kits, .links, .portrait, .reel-stage, .copy-mail, form, label, .turn-hint, .info")) return;
+      if (document.body.classList.contains("is-work")) {
+        const reading = document.body.classList.contains("is-reading");
+        if (reading) {
+          if (window.resumeOrbits) window.resumeOrbits(true);
+          return;
+        }
+        event.stopPropagation();
+        goHome(true);
+        return;
+      }
+      if (event.target === sheet) {
+        event.stopPropagation();
+        goHome(true);
+      }
+    });
+    window.addEventListener("popstate", (event) => {
+      navSyncing = true;
+      const state = (event.state && typeof event.state === "object") ? event.state : {};
+      const params = new URLSearchParams(location.search);
+      const orbit = state.orbit != null ? state.orbit : (params.get("orbit") || "");
+      const card = state.card != null ? state.card : (params.get("card") || "");
+      selectedCard = card || "";
+      showOrbit(orbit, false, Boolean(card));
+      if (card && window.openOrbitCard) window.openOrbitCard(orbit, card);
+      navSyncing = false;
+    });
+    const bootParams = new URLSearchParams(location.search);
+    const bootOrbit = bootParams.get("orbit") || "";
+    const bootCard = bootParams.get("card") || "";
+    history.replaceState({ orbit: bootOrbit, card: bootCard }, "", navUrl(bootOrbit, bootCard));
+    selectedCard = bootCard;
+    showOrbit(bootOrbit, false, Boolean(bootCard));
+    // Card open runs after bindRing registers window.openOrbitCard
 
     const galaxy = document.getElementById("galaxy");
     if (galaxy) {
@@ -3120,16 +3840,47 @@
         const z2 = y0 * sp + z1 * cp;
         const cx = width * 0.5;
         const cy = height * cyBias;
-        const focus = width < 900 ? 640 : 860;
+        const focus = width < 430 ? 520 : width < 900 ? 640 : 860;
         const f = focus / (focus + z2 + 180);
         return { x: cx + x1 * f, y: cy + y2 * f, f, depth: z2 };
       };
+      const isMobileSky = () => width < 720;
+      const orbitScale = () => {
+        if (width < 360) return 0.4;
+        if (width < 430) return 0.48;
+        if (width < 720) return 0.56;
+        if (width < 900) return 0.78;
+        return 1;
+      };
+      const shortLabel = (section) => {
+        if (!isMobileSky()) return section;
+        const map = {
+          "About Ranjana": "About",
+          "Beyond the timetable": "Beyond",
+          "Teaching": "Teach",
+          "Education": "Edu",
+          "Studios": "Studios",
+          "Work": "Work",
+          "Credentials": "Creds",
+          "Contact": "Contact",
+          "TEDx": "TEDx"
+        };
+        return map[section] || section;
+      };
+      let tapFlash = null;
+      let tapFlashUntil = 0;
+      let yawVelocity = 0;
       const drawGalaxy = (time) => {
+        const scaleR = orbitScale();
         const target = worlds.find((world) => world.orbit === selectedOrbit);
-        const aimX = target ? Math.cos(target.angle) * target.r : 0;
-        const aimZ = target ? Math.sin(target.angle) * target.r : 0;
-        const aimView = !selectedOrbit ? 1 : selectedOrbit === "work" ? 2.2 : 1.9;
-        const aimCy = !selectedOrbit || selectedOrbit === "work" ? 0.46 : 0.32;
+        const aimX = target ? Math.cos(target.angle) * target.r * scaleR : 0;
+        const aimZ = target ? Math.sin(target.angle) * target.r * scaleR : 0;
+        const aimView = !selectedOrbit
+          ? (isMobileSky() ? (width < 360 ? 0.88 : 0.95) : 1)
+          : selectedOrbit === "work" ? 2.05 : 1.75;
+        const aimCy = !selectedOrbit || selectedOrbit === "work" || selectedOrbit === "studios"
+          ? (isMobileSky() ? 0.5 : 0.46)
+          : (isMobileSky() ? 0.4 : 0.32);
         const ease = reduceMotion ? 1 : 0.055;
         focusX += (aimX - focusX) * ease;
         focusZ += (aimZ - focusZ) * ease;
@@ -3151,14 +3902,31 @@
         gtx.arc(0, 0, Math.min(width, height) * 0.55, 0, Math.PI * 2);
         gtx.fill();
         gtx.restore();
-        if (!reduceMotion && !dragging && !selectedOrbit) yaw += 0.00012;
+        // Continuous planetary revolution — all viewports, default never paused
+        if (!reduceMotion) {
+          worlds.forEach((world) => {
+            world.angle += world.speed * 2.2;
+          });
+        }
+        // Gentle camera yaw + inertia after drag
+        if (!reduceMotion && !selectedOrbit) {
+          if (dragging) {
+            // yaw updated in pointermove; damp later
+          } else if (Math.abs(yawVelocity) > 0.00002) {
+            yaw += yawVelocity;
+            yawVelocity *= 0.94;
+            if (Math.abs(yawVelocity) < 0.00002) yawVelocity = 0;
+          } else {
+            yaw += 0.00012;
+          }
+        }
         worlds.forEach((world) => {
-          if (!reduceMotion) world.angle += world.speed * 2.2;
           if (world.r === 0) return;
+          const wr = world.r * scaleR;
           gtx.beginPath();
           for (let step = 0; step <= 72; step += 1) {
             const t = (step / 72) * Math.PI * 2;
-            const point = project(Math.cos(t) * world.r, 0, Math.sin(t) * world.r);
+            const point = project(Math.cos(t) * wr, 0, Math.sin(t) * wr);
             if (step === 0) gtx.moveTo(point.x, point.y);
             else gtx.lineTo(point.x, point.y);
           }
@@ -3169,12 +3937,15 @@
         });
         spots.length = 0;
         const drawn = worlds.map((world) => {
-          const point = project(Math.cos(world.angle) * world.r, 0, Math.sin(world.angle) * world.r);
+          const wr = world.r * scaleR;
+          const point = project(Math.cos(world.angle) * wr, 0, Math.sin(world.angle) * wr);
           return { world, point };
         }).sort((a, b) => b.point.depth - a.point.depth);
         drawn.forEach(({ world, point }) => {
-          const radius = Math.max(4, world.size * point.f);
-          spots.push({ world, x: point.x, y: point.y, radius });
+          const sizeBoost = width < 720 ? 1.35 : 1;
+          const radius = Math.max(width < 720 ? 9 : 4, world.size * sizeBoost * point.f);
+          const hitRadius = world.ring ? radius * 2.15 : (world.orbit === "studios" || world.orbit === "work" ? radius * 1.35 : radius);
+          spots.push({ world, x: point.x, y: point.y, radius, hitRadius, depth: point.depth, label: null });
           if (world.orbit === "about") {
             const glow = gtx.createRadialGradient(point.x, point.y, radius * 0.2, point.x, point.y, radius * 7);
             glow.addColorStop(0, "rgba(255, 244, 214, 0.95)");
@@ -3205,37 +3976,98 @@
             gtx.stroke();
             gtx.restore();
           }
-          gtx.font = "600 14px Fraunces, Palatino, serif";
+          const label = shortLabel(world.section);
+          const fontSize = width < 430 ? 11 : width < 720 ? 12 : 14;
+          gtx.font = `600 ${fontSize}px Fraunces, Palatino, serif`;
           gtx.textAlign = "center";
-          const lines = world.section.length > 16 ? world.section.split(" the ") : [world.section];
-          const drawn = lines.length === 2 ? [lines[0] + " the", lines[1]] : lines;
-          drawn.forEach((line, i) => {
-            const y = point.y + radius + 18 + i * 16;
-            gtx.fillStyle = "rgba(0, 0, 0, 0.45)";
-            gtx.fillText(line, point.x + 1, y + 1);
-            gtx.fillStyle = "#f7f1e4";
-            gtx.fillText(line, point.x, y);
+          const lines = label.length > 14 && width >= 720 ? label.split(" the ") : [label];
+          const drawnLines = lines.length === 2 ? [lines[0] + " the", lines[1]] : lines;
+          const selected = world.orbit === selectedOrbit || (tapFlash === world.orbit && time < tapFlashUntil);
+          if (selected) {
+            gtx.strokeStyle = "rgba(243, 214, 150, 0.9)";
+            gtx.lineWidth = 2;
+            gtx.beginPath();
+            gtx.arc(point.x, point.y, radius + 5, 0, Math.PI * 2);
+            gtx.stroke();
+          }
+          const labelTop = point.y + radius + (isMobileSky() ? 14 : 18);
+          let labelWidth = 0;
+          drawnLines.forEach((line) => {
+            labelWidth = Math.max(labelWidth, gtx.measureText(line).width);
+          });
+          const labelHeight = drawnLines.length * (fontSize + 2) + 4;
+          const labelPadX = Math.max(14, labelWidth * 0.5 + 10);
+          let labelCx = point.x;
+          let labelCy = labelTop + labelHeight * 0.5 - 4;
+          if (isMobileSky()) {
+            labelCx = Math.max(22, Math.min(width - 22, labelCx));
+            labelCy = Math.max(56, Math.min(height - 18, labelCy));
+          }
+          const spot = spots[spots.length - 1];
+          if (spot && spot.world === world) {
+            spot.label = {
+              x: labelCx - labelPadX,
+              y: labelTop - 6,
+              w: labelPadX * 2,
+              h: labelHeight + 8
+            };
+          }
+          drawnLines.forEach((line, i) => {
+            let lx = labelCx;
+            let ly = labelTop + i * (fontSize + 2);
+            if (isMobileSky()) {
+              lx = Math.max(22, Math.min(width - 22, lx));
+              ly = Math.max(56, Math.min(height - 18, ly));
+            }
+            gtx.fillStyle = "rgba(0, 0, 0, 0.55)";
+            gtx.fillText(line, lx + 1, ly + 1);
+            gtx.fillStyle = selected ? "#fff6d8" : "#f7f1e4";
+            gtx.fillText(line, lx, ly);
           });
         });
       };
       const hit = (x, y) => {
         let found = null;
-        let best = 28;
+        let bestScore = Infinity;
+        const pad = width < 720 ? 28 : 14;
+        const minReach = width < 720 ? 48 : 32;
         spots.forEach((spot) => {
           const distance = Math.hypot(spot.x - x, spot.y - y);
-          const reach = Math.max(best, spot.radius + 10);
-          if (distance < reach && distance < (found ? Math.hypot(found.x - x, found.y - y) : 999)) found = spot;
+          const reach = Math.max(minReach, (spot.hitRadius || spot.radius) + pad);
+          let score = Infinity;
+          if (distance <= reach) {
+            // Prefer nearer hits; slight bias to front-most planets when tied
+            score = distance - Math.min(12, (spot.hitRadius || spot.radius) * 0.15);
+          } else if (spot.label) {
+            const lx = spot.label.x;
+            const ly = spot.label.y;
+            const inside = x >= lx && x <= lx + spot.label.w && y >= ly && y <= ly + spot.label.h;
+            // Label under the pointer wins — critical for Work/Studios outer orbits
+            if (inside) score = distance * 0.001;
+          }
+          if (score < bestScore) {
+            bestScore = score;
+            found = spot;
+          }
         });
         return found ? found.world : null;
       };
+      let pressWorld = null;
+      let pressX = 0;
+      let pressY = 0;
+      const clickDragThreshold = () => (width < 720 || window.matchMedia("(pointer: coarse)").matches ? 18 : 12);
       resizeGalaxy();
       window.addEventListener("resize", resizeGalaxy);
       galaxy.addEventListener("pointerdown", (event) => {
+        const rect = galaxy.getBoundingClientRect();
         dragging = true;
         moved = false;
         lastX = event.clientX;
         lastY = event.clientY;
-        galaxy.setPointerCapture(event.pointerId);
+        pressX = event.clientX;
+        pressY = event.clientY;
+        pressWorld = hit(event.clientX - rect.left, event.clientY - rect.top);
+        try { galaxy.setPointerCapture(event.pointerId); } catch (error) {}
         galaxy.style.cursor = "grabbing";
       });
       galaxy.addEventListener("pointermove", (event) => {
@@ -3243,9 +4075,13 @@
         if (dragging) {
           const dx = event.clientX - lastX;
           const dy = event.clientY - lastY;
-          if (Math.hypot(dx, dy) > 4) moved = true;
-          yaw += dx * 0.005;
-          pitch = Math.max(0.2, Math.min(1.15, pitch + dy * 0.004));
+          const total = Math.hypot(event.clientX - pressX, event.clientY - pressY);
+          if (total > clickDragThreshold()) moved = true;
+          if (moved) {
+            yaw += dx * 0.005;
+            yawVelocity = dx * 0.00035;
+            pitch = Math.max(0.2, Math.min(1.15, pitch + dy * 0.004));
+          }
           lastX = event.clientX;
           lastY = event.clientY;
         } else {
@@ -3256,10 +4092,27 @@
       galaxy.addEventListener("pointerup", (event) => {
         dragging = false;
         galaxy.style.cursor = "grab";
-        if (moved) return;
+        if (!moved) yawVelocity = 0;
+        if (moved) {
+          pressWorld = null;
+          return;
+        }
+        if (document.body.classList.contains("is-zoomed")) {
+          pressWorld = null;
+          return;
+        }
         const rect = galaxy.getBoundingClientRect();
-        const world = hit(event.clientX - rect.left, event.clientY - rect.top);
-        if (world) showOrbit(world.orbit, true);
+        const world = pressWorld || hit(event.clientX - rect.left, event.clientY - rect.top);
+        pressWorld = null;
+        if (!world) return;
+        tapFlash = world.orbit;
+        tapFlashUntil = performance.now() + 420;
+        showOrbit(world.orbit, true);
+      });
+      // pointerup is followed by a bubbled click. Work/Studios set is-work; without
+      // stopping that click, the document listener would call goHome on the same tap.
+      galaxy.addEventListener("click", (event) => {
+        event.stopPropagation();
       });
       const frame = (time) => {
         drawGalaxy(time || 0);
@@ -3298,7 +4151,7 @@
       closeOpenCards();
     }, { passive: true });
 
-    const worldSound = { ctx: null, bed: null, muted: false };
+    const worldSound = { ctx: null, bed: null, muted: sessionStorage.getItem("sound") === "off" };
     const soundButton = document.getElementById("sound");
     function worldContext() {
       if (!worldSound.ctx) worldSound.ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -3385,45 +4238,133 @@
     }
     window.__openSound = openSoundPlayers;
     if (window.__ytReady || (window.YT && YT.Player)) openSoundPlayers();
+    let fadeTimer = 0;
+    function fadeVolume(to, done) {
+      window.clearInterval(fadeTimer);
+      let current = 8;
+      if (cosmosPlayer && cosmosPlayer.getVolume) {
+        try { current = cosmosPlayer.getVolume(); } catch (error) { current = 8; }
+      }
+      fadeTimer = window.setInterval(() => {
+        const step = to > current ? 4 : -4;
+        current += step;
+        if ((step > 0 && current >= to) || (step < 0 && current <= to)) {
+          current = to;
+          window.clearInterval(fadeTimer);
+          if (done) done();
+        }
+        tell("cosmos-player", "setVolume", [Math.max(0, current)]);
+        if (cosmosPlayer && cosmosPlayer.setVolume) cosmosPlayer.setVolume(Math.max(0, current));
+      }, 40);
+    }
     function startCosmos() {
       if (worldSound.muted) return;
       cosmosWanted = true;
+      tell("cosmos-player", "setVolume", [8]);
       tell("cosmos-player", "unMute");
-      tell("cosmos-player", "setVolume", [100]);
       tell("cosmos-player", "playVideo");
-      if (!cosmosPlayer || !cosmosPlayer.unMute) return;
-      cosmosPlayer.unMute();
-      cosmosPlayer.setVolume(100);
-      const state = cosmosPlayer.getPlayerState ? cosmosPlayer.getPlayerState() : -1;
-      if (state !== 1 && state !== 3) cosmosPlayer.playVideo();
+      if (cosmosPlayer && cosmosPlayer.unMute) {
+        cosmosPlayer.setVolume(8);
+        cosmosPlayer.unMute();
+        const state = cosmosPlayer.getPlayerState ? cosmosPlayer.getPlayerState() : -1;
+        if (state !== 1 && state !== 3) cosmosPlayer.playVideo();
+      }
+      fadeVolume(32);
+      const enable = document.getElementById("enable-sound");
+      if (enable) enable.hidden = true;
     }
     function stopCosmos() {
       cosmosWanted = false;
-      if (cosmosPlayer && cosmosPlayer.pauseVideo) cosmosPlayer.pauseVideo();
+      fadeVolume(0, () => {
+        if (cosmosPlayer && cosmosPlayer.pauseVideo) cosmosPlayer.pauseVideo();
+        tell("cosmos-player", "pauseVideo");
+      });
+      tell("page-player", "pauseVideo");
+      if (pagePlayer && pagePlayer.pauseVideo) pagePlayer.pauseVideo();
     }
     function setSound(on) {
       worldSound.muted = !on;
+      sessionStorage.setItem("sound", on ? "on" : "off");
       soundButton.setAttribute("aria-pressed", on ? "true" : "false");
       soundButton.classList.toggle("is-off", !on);
-      soundButton.textContent = on ? "Sound" : "Muted";
+      soundButton.setAttribute("aria-label", on ? "Sound on" : "Sound muted");
+      soundButton.title = on ? "Sound on" : "Sound muted";
       if (on) startCosmos();
       else stopCosmos();
     }
     let soundStarted = false;
+    const enableSound = document.getElementById("enable-sound");
+    function markStarted() {
+      soundStarted = true;
+      if (enableSound) enableSound.hidden = true;
+    }
     soundButton.addEventListener("click", (event) => {
       event.stopPropagation();
       if (!soundStarted) {
-        soundStarted = true;
+        markStarted();
         setSound(true);
         return;
       }
       setSound(worldSound.muted);
     });
+    if (enableSound) {
+      enableSound.addEventListener("click", (event) => {
+        event.stopPropagation();
+        markStarted();
+        setSound(true);
+      });
+    }
     document.addEventListener("pointerdown", (event) => {
-      if (event.target.closest && event.target.closest("#sound")) return;
-      soundStarted = true;
+      if (event.target.closest && (event.target.closest("#sound") || event.target.closest("#enable-sound"))) return;
+      if (worldSound.muted) return;
+      markStarted();
       startCosmos();
     });
+    if (worldSound.muted) setSound(false);
+    else if (enableSound) enableSound.hidden = false;
+    window.setTimeout(() => {
+      if (!soundStarted && !worldSound.muted && enableSound) enableSound.hidden = false;
+    }, 1200);
+    const more = document.getElementById("more");
+    const moreBtn = document.getElementById("more-btn");
+    moreBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const open = more.classList.toggle("open");
+      moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", (event) => {
+      if (!more.contains(event.target)) {
+        more.classList.remove("open");
+        moreBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        more.classList.remove("open");
+        moreBtn.setAttribute("aria-expanded", "false");
+        const preview = document.getElementById("cred-preview");
+        if (preview) preview.hidden = true;
+      }
+    });
+    const preview = document.getElementById("cred-preview");
+    const previewImage = preview.querySelector("img");
+    document.getElementById("cred-preview-close").addEventListener("click", () => { preview.hidden = true; });
+    preview.addEventListener("click", (event) => { if (event.target === preview) preview.hidden = true; });
+    document.querySelectorAll(".scan img, #cert-slider img").forEach((image) => {
+      image.addEventListener("click", () => {
+        previewImage.src = image.currentSrc || image.src;
+        previewImage.alt = image.alt;
+        preview.hidden = false;
+      });
+    });
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add("is-in"); });
+      }, { threshold: 0.2 });
+      document.querySelectorAll(".story-card").forEach((card) => observer.observe(card));
+    } else {
+      document.querySelectorAll(".story-card").forEach((card) => card.classList.add("is-in"));
+    }
 
     function fittedImage(img, w, h) {
       const iw = img.naturalWidth || w;
@@ -3526,7 +4467,35 @@
       ctx.stroke();
       ctx.restore();
     }
-    function peelPage(stage, fromTop, oldUrl, newUrl, done) {
+    const imageCache = new Map();
+    function loadImage(url) {
+      if (!url) return Promise.reject(new Error("empty"));
+      if (imageCache.has(url)) return Promise.resolve(imageCache.get(url));
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = () => {
+          imageCache.set(url, img);
+          resolve(img);
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+    function preloadPages(list, index) {
+      [index - 1, index, index + 1].forEach((i) => {
+        if (list[i] && list[i].file) loadImage(list[i].file).catch(() => {});
+      });
+    }
+    function clearPeel(stage) {
+      stage.querySelectorAll(".page-leaf").forEach((leaf) => leaf.remove());
+    }
+    function peelPage(stage, fromTop, oldUrl, newUrl, token, isCurrent) {
+      if (!oldUrl || !newUrl || oldUrl === newUrl) return;
+      if (!imageCache.has(oldUrl) || !imageCache.has(newUrl)) return;
+      const oldImg = imageCache.get(oldUrl);
+      const newImg = imageCache.get(newUrl);
+      clearPeel(stage);
       const canvas = document.createElement("canvas");
       canvas.className = "page-leaf";
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -3534,36 +4503,120 @@
       const h = Math.max(1, stage.clientHeight);
       canvas.width = Math.round(w * ratio);
       canvas.height = Math.round(h * ratio);
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
       stage.appendChild(canvas);
       const ctx = canvas.getContext("2d");
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const oldImg = new Image();
-      const newImg = new Image();
-      let loaded = 0;
-      let started = false;
-      const fail = () => { canvas.remove(); done(); };
-      const begin = () => {
-        loaded += 1;
-        if (loaded < 2 || started) return;
-        started = true;
-        const at = performance.now();
-        const step = (now) => {
-          const t = Math.min(1, (now - at) / 1100);
-          drawPeel(ctx, w, h, oldImg, newImg, t, fromTop);
-          if (t < 1) requestAnimationFrame(step);
-          else { canvas.remove(); done(); }
-        };
-        requestAnimationFrame(step);
+      const at = performance.now();
+      const duration = 220;
+      const step = (now) => {
+        if (!isCurrent(token)) {
+          canvas.remove();
+          return;
+        }
+        const t = Math.min(1, (now - at) / duration);
+        drawPeel(ctx, w, h, oldImg, newImg, t, fromTop);
+        if (t < 1) requestAnimationFrame(step);
+        else canvas.remove();
       };
-      oldImg.onload = begin;
-      newImg.onload = begin;
-      oldImg.onerror = fail;
-      newImg.onerror = fail;
-      oldImg.src = oldUrl;
-      newImg.src = newUrl;
+      requestAnimationFrame(step);
     }
+
+    const lightbox = document.getElementById("shot-lightbox");
+    const lbImg = lightbox ? lightbox.querySelector("img") : null;
+    const lbCount = lightbox ? lightbox.querySelector(".lb-count") : null;
+    const lbDots = lightbox ? lightbox.querySelector(".shot-dots") : null;
+    const lbPrev = lightbox ? lightbox.querySelector(".lb-prev") : null;
+    const lbNext = lightbox ? lightbox.querySelector(".lb-next") : null;
+    const lbClose = lightbox ? lightbox.querySelector(".lb-close") : null;
+    let activeGallery = null;
+    let lightboxOpen = false;
+
+    const closeLightbox = () => {
+      if (!lightbox || !lightboxOpen) return;
+      lightboxOpen = false;
+      lightbox.classList.remove("is-open");
+      lightbox.setAttribute("aria-hidden", "true");
+    };
+    const syncLightbox = () => {
+      if (!lightboxOpen || !activeGallery || !lbImg) return;
+      const list = activeGallery.pages();
+      const page = list[activeGallery.index()];
+      if (!page) return;
+      lbImg.src = page.file;
+      lbImg.alt = activeGallery.alt(page);
+      if (lbCount) lbCount.textContent = `${activeGallery.index() + 1} / ${list.length}`;
+      if (lbPrev) lbPrev.disabled = activeGallery.index() === 0;
+      if (lbNext) lbNext.disabled = activeGallery.index() === list.length - 1;
+      if (lbDots) {
+        lbDots.innerHTML = "";
+        list.forEach((item, i) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.setAttribute("aria-label", `Screenshot ${i + 1}`);
+          if (i === activeGallery.index()) dot.setAttribute("aria-current", "true");
+          dot.addEventListener("click", (event) => {
+            event.stopPropagation();
+            activeGallery.goTo(i);
+          });
+          lbDots.appendChild(dot);
+        });
+      }
+      preloadPages(list, activeGallery.index());
+    };
+    const openLightbox = (gallery) => {
+      if (!lightbox || !gallery || gallery.pages().length < 1) return;
+      activeGallery = gallery;
+      lightboxOpen = true;
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      syncLightbox();
+    };
+    if (lbClose) lbClose.addEventListener("click", (event) => { event.stopPropagation(); closeLightbox(); });
+    if (lbPrev) lbPrev.addEventListener("click", (event) => { event.stopPropagation(); if (activeGallery) activeGallery.step(-1); });
+    if (lbNext) lbNext.addEventListener("click", (event) => { event.stopPropagation(); if (activeGallery) activeGallery.step(1); });
+    if (lightbox) {
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      let lbX = 0;
+      let lbY = 0;
+      let lbDrag = false;
+      lightbox.addEventListener("pointerdown", (event) => {
+        if (event.target.closest("button")) return;
+        lbDrag = true;
+        lbX = event.clientX;
+        lbY = event.clientY;
+        try { lightbox.setPointerCapture(event.pointerId); } catch (error) {}
+      });
+      lightbox.addEventListener("pointerup", (event) => {
+        if (!lbDrag) return;
+        lbDrag = false;
+        const dx = event.clientX - lbX;
+        const dy = event.clientY - lbY;
+        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
+        if (activeGallery) activeGallery.step(dx < 0 ? 1 : -1);
+      });
+    }
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && lightboxOpen) {
+        event.preventDefault();
+        closeLightbox();
+        return;
+      }
+      if (!document.body.classList.contains("is-reading") && !lightboxOpen) return;
+      if (event.target.closest && event.target.closest("input, textarea, select, a")) return;
+      const gallery = activeGallery || window.heldShotGallery;
+      if (!gallery) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        gallery.step(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        gallery.step(1);
+      }
+    });
 
     document.querySelectorAll(".orbit-ring .card, #portals .card").forEach((card) => {
       const shot = card.querySelector(".shot");
@@ -3571,20 +4624,42 @@
       const stage = document.createElement("div");
       const veil = document.createElement("div");
       const titleBlock = document.createElement("div");
-      const info = document.createElement("div");
       const bar = document.createElement("div");
       const previous = document.createElement("button");
       const next = document.createElement("button");
       const label = document.createElement("span");
+      const dots = document.createElement("div");
+      const expand = document.createElement("button");
+      const incoming = document.createElement("img");
       stage.className = "stage";
       veil.className = "veil";
       titleBlock.className = "title-block";
-      info.className = "info";
       bar.className = "shot-bar";
       previous.type = "button";
       next.type = "button";
+      previous.className = "shot-prev";
+      next.className = "shot-next";
       previous.textContent = "Previous";
       next.textContent = "Next";
+      label.className = "shot-count";
+      dots.className = "shot-dots";
+      dots.setAttribute("role", "tablist");
+      dots.setAttribute("aria-label", "Screenshots");
+      expand.type = "button";
+      expand.className = "shot-expand";
+      const demoUrl = (card.dataset.demo || "").trim();
+      if (demoUrl) {
+        expand.textContent = "Open live demo";
+        expand.setAttribute("aria-label", "Open live demo in a new tab");
+      } else {
+        expand.textContent = "Expand";
+        expand.setAttribute("aria-label", "View screenshot full screen");
+      }
+      incoming.className = "shot-incoming";
+      incoming.alt = "";
+      incoming.decoding = "async";
+      shot.decoding = "async";
+      shot.loading = "eager";
       const domain = card.querySelector(".domain");
       const title = card.querySelector("h3");
       const note = card.querySelector("p");
@@ -3597,53 +4672,274 @@
       const pair = document.createElement("span");
       pair.className = "shot-pair";
       pair.append(previous, next);
-      bar.append(pair, label);
-      stage.append(shot, veil, titleBlock);
+      bar.append(pair, label, expand, dots);
+      stage.append(shot, incoming, veil, titleBlock);
       card.append(stage, detail, bar);
 
       let index = 0;
+      let navToken = 0;
+      let navigating = false;
+      let dragPointer = null;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragDx = 0;
+      let dragLocked = null;
+      let suppressStageClick = false;
       const pages = () => {
         const extra = pagesByStudio[slug];
         if (extra && extra.length) return extra;
         return [{ file: shot.getAttribute("src"), label: "Overview" }];
       };
+      const altFor = (page) => title.textContent.trim() + " screen, " + page.label;
+      const renderDots = (list) => {
+        dots.innerHTML = "";
+        if (list.length < 2) {
+          dots.hidden = true;
+          return;
+        }
+        dots.hidden = false;
+        list.forEach((item, i) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.setAttribute("aria-label", `Go to screenshot ${i + 1}`);
+          if (i === index) dot.setAttribute("aria-current", "true");
+          dot.addEventListener("click", (event) => {
+            event.stopPropagation();
+            goTo(i);
+          });
+          dots.appendChild(dot);
+        });
+      };
+      const paint = (list, page) => {
+        shot.src = page.file;
+        shot.alt = altFor(page);
+        label.textContent = `${index + 1} / ${list.length}` + (page.label ? ` · ${page.label}` : "");
+        previous.disabled = index === 0;
+        next.disabled = index === list.length - 1;
+        expand.hidden = false;
+        bar.hidden = list.length < 2 && !demoUrl;
+        renderDots(list);
+        preloadPages(list, index);
+        if (lightboxOpen && activeGallery && activeGallery.card === card) syncLightbox();
+      };
+      const resetTransforms = () => {
+        shot.style.transition = "";
+        incoming.style.transition = "";
+        shot.style.transform = "";
+        shot.style.opacity = "";
+        incoming.style.transform = "";
+        incoming.style.opacity = "0";
+        incoming.removeAttribute("src");
+      };
+      const slideTo = (direction, oldUrl, newUrl, token, after) => {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce || !newUrl || oldUrl === newUrl) {
+          resetTransforms();
+          if (after) after();
+          return;
+        }
+        const width = Math.max(1, stage.clientWidth);
+        const outward = direction === "next" ? -1 : 1;
+        shot.src = oldUrl;
+        incoming.src = newUrl;
+        incoming.style.transition = "none";
+        shot.style.transition = "none";
+        incoming.style.transform = `translateX(${-outward * width}px)`;
+        incoming.style.opacity = "1";
+        shot.style.transform = "translateX(0)";
+        requestAnimationFrame(() => {
+          if (token !== navToken) return;
+          incoming.style.transition = "";
+          shot.style.transition = "";
+          shot.style.transform = `translateX(${outward * width}px)`;
+          incoming.style.transform = "translateX(0)";
+          window.setTimeout(() => {
+            if (token !== navToken) return;
+            if (after) after();
+            resetTransforms();
+          }, 300);
+        });
+      };
       const show = (direction) => {
         const list = pages();
         index = Math.max(0, Math.min(index, list.length - 1));
         const page = list[index];
-        const paint = () => {
-          shot.src = page.file;
-          shot.alt = `${title.textContent.trim()} screen, ${page.label}`;
-          label.textContent = `${page.label}, ${index + 1} of ${list.length}`;
-          previous.disabled = index === 0;
-          next.disabled = index === list.length - 1;
-          bar.hidden = list.length < 2;
-        };
-        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const turn = (direction === "next" || direction === "prev") && !reduce && shot.getAttribute("src");
-        if (!turn || stage.querySelector(".page-leaf")) {
-          if (turn) return;
-          paint();
+        const oldUrl = shot.getAttribute("src") || shot.currentSrc || "";
+        const animate = (direction === "next" || direction === "prev") && oldUrl && oldUrl !== page.file;
+        const token = ++navToken;
+        clearPeel(stage);
+        const finishPaint = () => paint(list, page);
+        if (!animate) {
+          resetTransforms();
+          finishPaint();
           return;
         }
         playPageTurn();
-        const fromTop = direction === "prev";
-        peelPage(stage, fromTop, shot.currentSrc || shot.src, page.file, paint);
+        // Update chrome immediately; keep current bitmap until slide ends
+        label.textContent = `${index + 1} / ${list.length}` + (page.label ? ` · ${page.label}` : "");
+        previous.disabled = index === 0;
+        next.disabled = index === list.length - 1;
+        renderDots(list);
+        preloadPages(list, index);
+        if (lightboxOpen && activeGallery && activeGallery.card === card) {
+          // defer full sync until image committed
+        }
+        const run = () => {
+          if (token !== navToken) return;
+          slideTo(direction, oldUrl, page.file, token, () => {
+            finishPaint();
+            if (lightboxOpen && activeGallery && activeGallery.card === card) syncLightbox();
+          });
+        };
+        if (imageCache.has(page.file)) run();
+        else loadImage(page.file).then(run).catch(() => { finishPaint(); resetTransforms(); });
       };
-      card.addEventListener("pagesready", () => show());
+      const stepPage = (direction) => {
+        if (navigating) return false;
+        navigating = true;
+        const list = pages();
+        const nextIndex = index + direction;
+        if (nextIndex < 0 || nextIndex >= list.length) {
+          navigating = false;
+          return false;
+        }
+        index = nextIndex;
+        show(direction > 0 ? "next" : "prev");
+        window.requestAnimationFrame(() => { navigating = false; });
+        return true;
+      };
+      const goTo = (target) => {
+        const list = pages();
+        if (target < 0 || target >= list.length || target === index) return;
+        const direction = target > index ? "next" : "prev";
+        index = target;
+        show(direction);
+      };
+      const galleryApi = {
+        card,
+        pages,
+        index: () => index,
+        step: stepPage,
+        goTo,
+        alt: altFor
+      };
+      card._shotGallery = galleryApi;
+
+      const endDrag = (event) => {
+        if (dragPointer == null || (event && event.pointerId !== dragPointer)) return;
+        stage.classList.remove("is-dragging");
+        try { if (event) stage.releasePointerCapture(event.pointerId); } catch (error) {}
+        const width = Math.max(1, stage.clientWidth);
+        const dx = dragDx;
+        const wasLocked = dragLocked;
+        dragPointer = null;
+        dragLocked = null;
+        dragDx = 0;
+        if (!wasLocked || Math.abs(dx) < 8) {
+          resetTransforms();
+          return;
+        }
+        suppressStageClick = true;
+        if (Math.abs(dx) > Math.min(72, width * 0.18)) {
+          const moved = stepPage(dx < 0 ? 1 : -1);
+          if (!moved) resetTransforms();
+        } else {
+          shot.style.transition = "";
+          incoming.style.transition = "";
+          shot.style.transform = "translateX(0)";
+          incoming.style.opacity = "0";
+          incoming.style.transform = "";
+          window.setTimeout(resetTransforms, 280);
+        }
+      };
+
+      stage.addEventListener("pointerdown", (event) => {
+        if (!card.classList.contains("is-held")) return;
+        if (event.target.closest("a, button, input")) return;
+        if (pages().length < 2) return;
+        if (event.button != null && event.button !== 0) return;
+        dragPointer = event.pointerId;
+        dragStartX = event.clientX;
+        dragStartY = event.clientY;
+        dragDx = 0;
+        dragLocked = null;
+        stage.classList.add("is-dragging");
+        try { stage.setPointerCapture(event.pointerId); } catch (error) {}
+        event.stopPropagation();
+      });
+      stage.addEventListener("pointermove", (event) => {
+        if (dragPointer == null || event.pointerId !== dragPointer) return;
+        const dx = event.clientX - dragStartX;
+        const dy = event.clientY - dragStartY;
+        if (dragLocked == null && Math.hypot(dx, dy) > 8) {
+          dragLocked = Math.abs(dx) > Math.abs(dy) * 1.1 ? "x" : "y";
+          if (dragLocked === "y") {
+            endDrag(event);
+            return;
+          }
+        }
+        if (dragLocked !== "x") return;
+        event.preventDefault();
+        event.stopPropagation();
+        dragDx = dx;
+        const width = Math.max(1, stage.clientWidth);
+        const list = pages();
+        const nextIndex = dx < 0 ? index + 1 : index - 1;
+        shot.style.transition = "none";
+        incoming.style.transition = "none";
+        shot.style.transform = `translateX(${dx}px)`;
+        if (list[nextIndex]) {
+          incoming.src = list[nextIndex].file;
+          incoming.style.opacity = "1";
+          incoming.style.transform = `translateX(${dx < 0 ? width + dx : -width + dx}px)`;
+          loadImage(list[nextIndex].file).catch(() => {});
+        } else {
+          incoming.style.opacity = "0";
+        }
+      });
+      stage.addEventListener("pointerup", endDrag);
+      stage.addEventListener("pointercancel", endDrag);
+      stage.addEventListener("click", (event) => {
+        if (suppressStageClick) {
+          suppressStageClick = false;
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      });
+
+      card.addEventListener("pagesready", () => {
+        const list = pages();
+        preloadPages(list, index);
+        show();
+      });
       show();
       previous.addEventListener("click", (event) => {
         event.stopPropagation();
-        if (stage.querySelector(".page-leaf")) return;
-        index -= 1;
-        show("prev");
+        stepPage(-1);
       });
       next.addEventListener("click", (event) => {
         event.stopPropagation();
-        if (stage.querySelector(".page-leaf")) return;
-        index += 1;
-        show("next");
+        stepPage(1);
       });
+      expand.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (demoUrl) {
+          window.open(demoUrl, "_blank", "noopener,noreferrer");
+          return;
+        }
+        activeGallery = galleryApi;
+        openLightbox(galleryApi);
+      });
+      card.addEventListener("pointerenter", () => preloadPages(pages(), index));
+      const markActive = () => {
+        if (card.classList.contains("is-held")) {
+          window.heldShotGallery = galleryApi;
+          activeGallery = galleryApi;
+        }
+      };
+      card.addEventListener("click", markActive, true);
+      const observer = new MutationObserver(markActive);
+      observer.observe(card, { attributes: true, attributeFilter: ["class"] });
     });
 
     const buttons = document.querySelectorAll(".filters button");
@@ -3652,7 +4948,143 @@
       const cards = [...ring.querySelectorAll(".card")];
       let orbitAngle = 0;
       let orbitPaused = false;
+      let userPaused = false;
       let heldCard = null;
+      let speed = 1;
+      let velocity = 0;
+      let autoEase = 0.0001;
+      let dragging = false;
+      let dragged = false;
+      let suppressClick = false;
+      let lastX = 0;
+      let lastT = 0;
+      let pointerId = null;
+      const section = ring.closest("section");
+      const pauseButton = section ? section.querySelector(".orbit-pause") : null;
+      const speedInput = section ? section.querySelector(".orbit-speed") : null;
+      const speedLabel = section ? section.querySelector(".orbit-speed-label") : null;
+      const speedName = (value) => {
+        if (value <= 0.4) return "Slow";
+        if (value < 1.6) return "Normal";
+        if (value < 2.6) return "Fast";
+        return "Maximum";
+      };
+      const setPaused = (paused) => {
+        userPaused = paused;
+        if (paused) velocity = 0;
+        if (pauseButton) {
+          pauseButton.setAttribute("aria-pressed", paused ? "true" : "false");
+          pauseButton.textContent = paused ? "Resume" : "Pause";
+        }
+      };
+      if (pauseButton) {
+        pauseButton.addEventListener("click", (event) => {
+          event.stopPropagation();
+          setPaused(!userPaused);
+        });
+      }
+      if (speedInput) {
+        speedInput.addEventListener("input", () => {
+          speed = Number(speedInput.value) || 1;
+          if (speedLabel) speedLabel.textContent = `${speed}x · ${speedName(speed)}`;
+        });
+      }
+      let pressCard = null;
+      let pressX = 0;
+      let pressY = 0;
+      const dragThreshold = () => (window.matchMedia("(pointer: coarse)").matches ? 12 : 9);
+      const gallerySelector = ".stage, .shot-bar, .shot-dots, .shot-expand, #shot-lightbox";
+      const cardFromPoint = (clientX, clientY) => {
+        const stack = document.elementsFromPoint(clientX, clientY);
+        for (const el of stack) {
+          const card = el.closest && el.closest(".card");
+          if (card && ring.contains(card) && !card.classList.contains("hidden")) return card;
+        }
+        return null;
+      };
+      ring.addEventListener("pointerdown", (event) => {
+        if (event.target.closest("a, button, input, .filters, .orbit-tools, .ring-controls, .orbit-pause, .orbit-speed")) return;
+        // While a studio is open, gallery/detail owns pointer work — do not start orbit drag there
+        if (heldCard) {
+          if (event.target.closest(gallerySelector) || event.target.closest(".detail")) return;
+          return;
+        }
+        dragging = true;
+        dragged = false;
+        pointerId = event.pointerId;
+        pressCard = event.target.closest(".card") || cardFromPoint(event.clientX, event.clientY);
+        if (pressCard && !ring.contains(pressCard)) pressCard = null;
+        pressX = event.clientX;
+        pressY = event.clientY;
+        lastX = event.clientX;
+        lastT = performance.now();
+        velocity = 0;
+        ring.classList.add("is-dragging");
+        try { ring.setPointerCapture(event.pointerId); } catch (error) {}
+      });
+      ring.addEventListener("pointermove", (event) => {
+        if (!dragging || event.pointerId !== pointerId) return;
+        const now = performance.now();
+        const dx = event.clientX - lastX;
+        const total = Math.hypot(event.clientX - pressX, event.clientY - pressY);
+        const dt = Math.max(8, now - lastT);
+        if (!dragged && total >= dragThreshold()) dragged = true;
+        if (!dragged) return;
+        event.preventDefault();
+        const delta = dx * 0.0048;
+        orbitAngle += delta;
+        velocity = delta / dt;
+        lastX = event.clientX;
+        lastT = now;
+        layout();
+      });
+      const endDrag = (event) => {
+        if (!dragging || (event && event.pointerId !== pointerId)) return;
+        const wasDragged = dragged;
+        let cardToOpen = pressCard;
+        if (!wasDragged && event && !cardToOpen) {
+          cardToOpen = cardFromPoint(event.clientX, event.clientY);
+        }
+        dragging = false;
+        dragged = false;
+        pointerId = null;
+        pressCard = null;
+        ring.classList.remove("is-dragging");
+        try { if (event) ring.releasePointerCapture(event.pointerId); } catch (error) {}
+        if (wasDragged) {
+          suppressClick = true;
+          velocity = Math.max(-0.012, Math.min(0.012, velocity * (1 + Math.min(2.4, Math.abs(velocity) * 180))));
+          return;
+        }
+        velocity = 0;
+        // Tap without meaningful movement: open that studio's detail view
+        if (!heldCard && cardToOpen && !cardToOpen.classList.contains("hidden")) {
+          suppressClick = true;
+          hold(cardToOpen, true);
+        }
+      };
+      ring.addEventListener("pointerup", endDrag);
+      ring.addEventListener("pointercancel", endDrag);
+      ring.addEventListener("lostpointercapture", (event) => {
+        if (!dragging) return;
+        // Some browsers drop capture before pointerup — treat as tap if not dragged
+        const wasDragged = dragged;
+        const cardToOpen = pressCard;
+        dragging = false;
+        dragged = false;
+        pointerId = null;
+        pressCard = null;
+        ring.classList.remove("is-dragging");
+        if (wasDragged) {
+          suppressClick = true;
+          return;
+        }
+        velocity = 0;
+        if (!heldCard && cardToOpen && !cardToOpen.classList.contains("hidden")) {
+          suppressClick = true;
+          hold(cardToOpen, true);
+        }
+      });
       const visible = () => cards.filter((card) => !card.classList.contains("hidden"));
       const layout = () => {
         const list = visible();
@@ -3662,11 +5094,11 @@
         const roomy = count <= 4;
         const narrow = ring.clientWidth < 800;
         const radiusX = narrow
-          ? Math.min(ring.clientWidth * 0.28, 150)
+          ? Math.min(ring.clientWidth * 0.34, 168)
           : (roomy ? Math.min(ring.clientWidth * 0.3, 460) : Math.min(ring.clientWidth * 0.42, 700));
-        const radiusY = narrow ? Math.max(64, radiusX * 0.34) : Math.max(110, radiusX * (roomy ? 0.22 : 0.26));
+        const radiusY = narrow ? Math.max(72, radiusX * 0.4) : Math.max(110, radiusX * (roomy ? 0.22 : 0.26));
         const thumb = narrow
-          ? Math.min(148, Math.max(96, ring.clientWidth * 0.32))
+          ? Math.min(132, Math.max(88, ring.clientWidth * 0.28))
           : Math.min(roomy ? 300 : 200, Math.max(128, radiusX * step * 0.8));
         list.forEach((card, index) => {
           const theta = orbitAngle + index * step;
@@ -3702,41 +5134,89 @@
           card.classList.toggle("is-front", held);
         });
       };
-      const hold = (card) => {
+      const cardKey = (card) => {
+        if (!card) return "";
+        if (card.dataset.pages) return card.dataset.pages;
+        const title = card.querySelector("h3");
+        return title ? title.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-") : "";
+      };
+      const hold = (card, push = true) => {
         if (!card || card.classList.contains("hidden")) return;
         heldCard = card;
         orbitPaused = true;
         ring.classList.add("is-reading");
         document.body.classList.add("is-reading");
         layout();
+        if (window.setOrbitCard) window.setOrbitCard(cardKey(card), push);
+        if (window.syncSectionBack) window.syncSectionBack();
       };
-      const resume = () => {
+      const resume = (push = true) => {
         heldCard = null;
         orbitPaused = false;
+        velocity = 0;
         ring.classList.remove("is-reading");
         if (!document.querySelector(".orbit-ring.is-reading")) document.body.classList.remove("is-reading");
         layout();
+        if (window.setOrbitCard) window.setOrbitCard("", push);
+        if (window.syncSectionBack) window.syncSectionBack();
       };
       const stepHeld = (direction) => {
         const list = visible();
         if (!list.length) return;
         const index = Math.max(0, list.indexOf(heldCard));
-        hold(list[(index + direction + list.length) % list.length]);
+        hold(list[(index + direction + list.length) % list.length], true);
       };
+      const openByKey = (key) => {
+        if (!key) return false;
+        const match = cards.find((card) => cardKey(card) === key && !card.classList.contains("hidden"));
+        if (!match) return false;
+        hold(match, false);
+        return true;
+      };
+      let swipeX = 0;
+      let swipeY = 0;
+      let swipeActive = false;
+      ring.addEventListener("touchstart", (event) => {
+        if (!heldCard || event.touches.length !== 1) return;
+        if (event.target.closest("a, button, input, .shot-bar, .stage, .shot-dots, .shot-expand, #shot-lightbox, .detail")) return;
+        swipeActive = true;
+        swipeX = event.touches[0].clientX;
+        swipeY = event.touches[0].clientY;
+      }, { passive: true });
+      ring.addEventListener("touchend", (event) => {
+        if (!swipeActive || !heldCard) return;
+        swipeActive = false;
+        const touch = event.changedTouches[0];
+        if (!touch) return;
+        const dx = touch.clientX - swipeX;
+        const dy = touch.clientY - swipeY;
+        if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+        stepHeld(dx < 0 ? 1 : -1);
+      }, { passive: true });
       ring.addEventListener("click", (event) => {
-        if (event.target.closest("a, button")) return;
-        const card = event.target.closest(".card");
-        if (card && ring.contains(card)) {
-          hold(card);
+        if (suppressClick) {
+          suppressClick = false;
+          event.preventDefault();
+          event.stopPropagation();
           return;
         }
-        if (heldCard) resume();
+        if (event.target.closest("a, button, input")) return;
+        if (heldCard) {
+          if (event.target.closest(gallerySelector + ", .detail")) return;
+          resume(true);
+          return;
+        }
+        const card = event.target.closest(".card") || cardFromPoint(event.clientX, event.clientY);
+        if (card && ring.contains(card) && !card.classList.contains("hidden")) {
+          event.stopPropagation();
+          hold(card, true);
+        }
       });
       const root = ring.closest("section") || ring.parentElement;
       const back = root.querySelector(".orbit-back");
       const prev = root.querySelector(".orbit-prev");
       const next = root.querySelector(".orbit-next");
-      if (back) back.addEventListener("click", (event) => { event.stopPropagation(); resume(); });
+      if (back) back.addEventListener("click", (event) => { event.stopPropagation(); resume(true); });
       if (prev) prev.addEventListener("click", (event) => { event.stopPropagation(); stepHeld(-1); });
       if (next) next.addEventListener("click", (event) => { event.stopPropagation(); stepHeld(1); });
       return {
@@ -3744,14 +5224,29 @@
         layout,
         resume,
         step: stepHeld,
+        hold,
+        openByKey,
         held: () => heldCard,
         open: () => {
           const section = ring.closest("section");
           return Boolean(section && !section.hidden);
         },
         spin: (dt) => {
-          if (orbitPaused) return;
-          orbitAngle += dt * 0.0001;
+          if (heldCard || orbitPaused || dragging) return;
+          if (userPaused) return;
+          if (reduceMotion) {
+            layout();
+            return;
+          }
+          if (Math.abs(velocity) > 0.000025) {
+            orbitAngle += velocity * dt;
+            velocity *= Math.pow(0.94, dt / 16.67);
+            if (Math.abs(velocity) < 0.00003) velocity = 0;
+          } else {
+            const target = 0.0001 * speed;
+            autoEase += (target - autoEase) * Math.min(1, dt / 320);
+            orbitAngle += autoEase * dt;
+          }
           layout();
         }
       };
@@ -3759,23 +5254,40 @@
     const workOrbit = bindRing(document.getElementById("work-ring"));
     const studioOrbit = bindRing(document.getElementById("projects"));
     const orbits = [workOrbit, studioOrbit].filter(Boolean);
+    window.openOrbitCard = (orbitName, cardId) => {
+      if (!cardId) return;
+      const target = orbitName === "work" ? workOrbit : orbitName === "studios" ? studioOrbit : null;
+      if (!target) return;
+      target.openByKey(cardId);
+    };
+    if (bootCard) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (window.openOrbitCard) window.openOrbitCard(bootOrbit, bootCard);
+      }));
+    }
     document.addEventListener("click", (event) => {
       if (!document.body.classList.contains("is-work")) return;
-      if (event.target.closest(".card, a, button, .filters, .work-dock")) return;
-      orbits.forEach((orbit) => { if (orbit.open()) orbit.resume(); });
+      // The click that opens Work/Studios from #galaxy must not immediately goHome
+      if (event.target.closest("#galaxy, canvas, #home-back, .card, a, button, .filters, .work-dock, .orbit-tools, .ring-controls, .orbit-ring, #sheet")) return;
+      const reading = orbits.some((orbit) => orbit.open() && orbit.held());
+      if (reading) {
+        orbits.forEach((orbit) => { if (orbit.open()) orbit.resume(true); });
+        return;
+      }
+      goHome(true);
     });
     window.addEventListener("wheel", (event) => {
       const orbit = orbits.find((item) => item.open());
       if (!orbit || !document.body.classList.contains("is-work")) return;
       const target = event.target;
-      if (target.closest && target.closest("a, button, .filters, .info")) return;
+      if (target.closest && target.closest("a, button, .filters, .info, .stage, .shot-bar, .shot-dots, .detail")) return;
       event.preventDefault();
       orbit.step(event.deltaY > 0 ? 1 : -1);
     }, { passive: false });
     window.addEventListener("resize", () => orbits.forEach((orbit) => orbit.layout()));
     orbits.forEach((orbit) => orbit.layout());
     window.refreshStudioRing = () => orbits.forEach((orbit) => orbit.layout());
-    window.resumeOrbits = () => orbits.forEach((orbit) => orbit.resume());
+    window.resumeOrbits = (push = false) => orbits.forEach((orbit) => { if (orbit.held && orbit.held()) orbit.resume(push); });
     let lastTick = 0;
     const spinCircle = (time) => {
       if (!lastTick) lastTick = time;
